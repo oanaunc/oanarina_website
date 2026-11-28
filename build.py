@@ -73,19 +73,20 @@ def cover(post):
     return f'<img src="{image_path(post)}" alt="{alt}" width="1500" height="1000" fetchpriority="high">'
 
 
-def page(site, path, title, description, main, image, article=False):
+def page(site, path, title, description, main, image, article=False, noindex=False):
     canonical = escape(site + path, quote=True)
     title = escape(title, quote=True)
     description = escape(description, quote=True)
     social_image = escape(site + image, quote=True)
     kind = 'article' if article else 'website'
+    robots = '\n    <meta name="robots" content="noindex">' if noindex else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title}</title>
-    <meta name="description" content="{description}">
+    <meta name="description" content="{description}">{robots}
     <link rel="canonical" href="{canonical}">
     <link rel="alternate" type="application/rss+xml" title="{NAME}" href="/rss.xml">
     <meta property="og:type" content="{kind}">
@@ -105,8 +106,11 @@ def page(site, path, title, description, main, image, article=False):
             <nav class="nav" aria-label="Main navigation">
                 <a href="/#archive">Archive</a>
                 <a href="{APP_CATALOG}">Apps</a>
-                <a href="/rss.xml">RSS</a>
             </nav>
+            <form class="journal-search" role="search" action="/search/" method="get">
+                <input type="search" name="q" aria-label="Search articles" placeholder="Search articles" required>
+                <button type="submit">Search</button>
+            </form>
         </div>
     </header>
     <main id="main">{main}</main>
@@ -147,6 +151,35 @@ def home(site, posts):
 
 def link_items(links):
     return ''.join(f'<li><a href="{escape(link["url"], quote=True)}">{escape(link["label"])}</a></li>' for link in links)
+
+
+def search_page(site, lead):
+    main = '''
+        <section class="wrap search-page">
+            <h1>Search the journal</h1>
+            <p id="search-status" role="status"></p>
+            <ul id="search-results" class="search-results"></ul>
+            <noscript><p>Enable JavaScript to search or <a href="/#archive">browse the archive</a>.</p></noscript>
+        </section>
+        <script type="module" src="/assets/search.js"></script>'''
+    return page(site, '/search/', f'Search · {NAME}', 'Search Oanarina Journal articles.', main,
+                image_path(lead), noindex=True)
+
+
+def search_index(posts):
+    return json.dumps([
+        {
+            'url': post_path(post),
+            'title': post['title'],
+            'category': post['category'],
+            'description': post['description'],
+            'app': post['app']['name'],
+            'body': ' '.join(
+                part for section in post['sections'] for part in (section['heading'], *section['paragraphs'])
+            ),
+        }
+        for post in posts
+    ], ensure_ascii=False, separators=(',', ':'))
 
 
 def article(site, post):
@@ -212,9 +245,11 @@ def build(site):
     if staging.exists():
         shutil.rmtree(staging)
     (staging / 'assets').mkdir(parents=True)
-    for name in {'journal.css', 'oanarina-o.png', *(post['image'] for post in posts)}:
+    for name in {'journal.css', 'search.js', 'oanarina-o.png', *(post['image'] for post in posts)}:
         shutil.copyfile(ROOT / 'assets' / name, staging / 'assets' / name)
     write(staging / 'index.html', home(site, posts))
+    write(staging / 'search' / 'index.html', search_page(site, posts[0]))
+    write(staging / 'search-index.json', search_index(posts))
     write(staging / '404.html', page(site, '/404.html', f'Page not found · {NAME}', DESCRIPTION,
                                      '<div class="wrap masthead"><h1>Page not found</h1><p><a href="/">Back to the journal</a></p></div>',
                                      image_path(posts[0])))
