@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "slug": "dress-for-the-walk-you-actually-take",
+  "category": "Everyday Life",
+  "title": "Dress for the walk you actually take",
+  "description": "Read the forecast for the hours you’ll be outside and give yourself one easy layer to add or take off.",
+  "image": "dress-for-the-walk-you-actually-take.webp",
+  "alt": "A moss-green rain jacket and scarf hang by an open doorway, with brown boots and a rust-coloured umbrella beside rain-darkened cobblestones.",
+  "image_caption": "Illustration generated for this article.",
+  "sections": [
+    {
+      "heading": "Look up the walk home",
+      "paragraphs": [
+        "Start with the part of the day you’ll actually spend outdoors. The sunny symbol on a daily forecast might describe a lunch break you’ll spend inside. Check the hours when you expect to leave, wait for a bus or walk home. If those times look different, dress for the longer stretch outside and bring one layer you can take off easily.",
+        "Imagine a dry morning and a rainy walk home. You might wear your usual clothes and put a light rain jacket by your bag. If the rain is due while you’ll be inside, look at the few hours on either side before deciding whether to bring it. The Met Office’s guide explains what an hourly chance of precipitation means and how wind and humidity can affect the ‘feels like’ temperature."
+      ]
+    },
+    {
+      "heading": "Pick one piece that earns its place",
+      "paragraphs": [
+        "Some days the shoes do more work than the coat. If your usual route has a stretch of pavement that stays wet, start with shoes you already know are comfortable there. On a breezy day, try a jacket you can close at the neck over the clothes you planned to wear. If the afternoon is warmer, a thin sweater you can fold into a bag may be easier to manage than a heavy coat you’ll carry by hand.",
+        "For a short trip, lay out one outfit you’d be happy to repeat and identify the piece you might need to swap. You can keep the same trousers and shirt across two different days, with a sweater for one and a rain jacket for the other. This gives you something specific to pack and leaves room for the things you’ll use once you arrive."
+      ]
+    },
+    {
+      "heading": "Borrow from yesterday",
+      "paragraphs": [
+        "After a walk that felt comfortable, remember what you wore and where you went. A ten-minute trip to the shop tells you something different from half an hour waiting at an exposed station. Next time a familiar forecast comes up, use the outfit that worked as a starting point. A quick look at the hours you’ll be out is usually enough to tell you what you’d change."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Met Office · What does this forecast mean?",
+      "url": "https://weather.metoffice.gov.uk/guides/what-does-this-forecast-mean"
+    }
+  ],
+  "app": {
+    "name": "Dress by the Weather",
+    "description": "Our app turns a local forecast into outfit ideas. You can also explore weather in another place, save looks you like, and use them to plan what to pack.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/dress-by-the-weather/id6839394808"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.dressbytheweather"
+      }
+    ]
+  },
+  "image_prompt": "Original cover photo for Oanarina Journal, photorealistic 3:2 landscape independent lifestyle magazine image. A tasteful European apartment entryway on a rainy autumn afternoon, with a deep moss-green cotton rain shell and oatmeal scarf hanging from simple brass hooks, worn dark brown boots on the stone threshold, and a folded rusty orange umbrella leaning against the wall. Soft daylight through an open old wooden door reveals rain-darkened cobblestones and a little warm amber reflection outside. Cool natural grays, earthy green, tan paper tones, understated domestic details, authentic practical clothing with no visible brands. Design the frame with the coat and wet threshold near the center so a later portrait crop preserves both. No faces, people, hands, lettering, logo, signage, phone or text. An imagined editorial scene."
+}
