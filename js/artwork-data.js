@@ -59,6 +59,13 @@ window.ARTWORK_DATA = {
       },
       "redbubble": "https://www.redbubble.com/shop/ap/186046843"
     },
+    "the-restlessness-of-infinity-2026": {
+      "saatchi": {
+        "url": "https://www.saatchiart.com/en-ro/art/Drawing-The-Restlessness-of-Infinity-29-7-x-42-cm-ink-on-paper-2026/806648/14473871/view",
+        "label": "Original"
+      },
+      "redbubble": "https://www.redbubble.com/shop/ap/186234769"
+    },
     "velocity-blueprint-2026": {
       "saatchi": {
         "url": "https://www.saatchiart.com/en-ro/art/Drawing-Velocity-Blueprint/806648/13810071/view",
@@ -2498,6 +2505,104 @@ window.ARTWORK_DATA = {
           "thumb": "images/artwork-details/velocity-of-desire/img-6301-thumb.webp",
           "label": "On canvas · front view"
         }
+      ]
+    },
+    "the-restlessness-of-infinity-2026": {
+      "title": "The Restlessness of Infinity",
+      "dimensions": "A3 (29.7 × 42 cm)",
+      "medium": "Ink on paper",
+      "year": "2026",
+      "images": [
+        {
+          "src": "images/desene/Waves/The Restlessness of Infinity, 29.7 × 42 cm, ink on paper, 2026.jpg",
+          "thumb": "images/desene/Waves/mici/1.jpg",
+          "label": "Full artwork"
+        },
+        {
+          "src": "images/artwork-details/waves/the-restlessness-of-infinity/drawing-in-progress.webp",
+          "thumb": "images/artwork-details/waves/the-restlessness-of-infinity/drawing-in-progress-thumb.webp",
+          "label": "Drawing in progress"
+        },
+        {
+          "src": "images/artwork-details/waves/the-restlessness-of-infinity/drawing-board.webp",
+          "thumb": "images/artwork-details/waves/the-restlessness-of-infinity/drawing-board-thumb.webp",
+          "label": "On paper · drawing board"
+        },
+        {
+          "src": "images/artwork-details/waves/the-restlessness-of-infinity/framed-right-view.webp",
+          "thumb": "images/artwork-details/waves/the-restlessness-of-infinity/framed-right-view-thumb.webp",
+          "label": "Framed artwork · right view"
+        },
+        {
+          "src": "images/artwork-details/waves/the-restlessness-of-infinity/framed-left-view.webp",
+          "thumb": "images/artwork-details/waves/the-restlessness-of-infinity/framed-left-view-thumb.webp",
+          "label": "Framed artwork · left view"
+        }
+      ],
+      "description": [
+        "The Restlessness of Infinity explores the tension between chaos and order, transforming the turbulent surface of the ocean into a metaphor for perpetual existence. The waves embody an unstoppable energy, suggesting a universe in which nothing remains static and transformation is the only constant.",
+        "Through the accumulation of intricate ink strokes, apparent disorder gradually reveals an underlying rhythm. Each line becomes part of a larger organic structure, reflecting the paradoxical relationship between unpredictability and natural harmony. The distant horizon introduces an illusion of stability, contrasting with the relentless movement unfolding beneath it.",
+        "Beyond the representation of a seascape, the drawing becomes a philosophical meditation on infinity, impermanence, and the sublime. The ocean emerges as a reflection of human consciousness—a territory of continuous becoming, where silence and turbulence coexist."
+      ],
+      "keywords": [
+        "Infinity",
+        "turbulence",
+        "ocean",
+        "chaos",
+        "movement",
+        "impermanence",
+        "energy",
+        "sublime",
+        "rhythm",
+        "transformation",
+        "consciousness",
+        "nature"
+      ],
+      "keywords30": [
+        "Infinity",
+        "turbulence",
+        "ocean",
+        "chaos",
+        "movement",
+        "impermanence",
+        "energy",
+        "sublime",
+        "rhythm",
+        "transformation",
+        "consciousness",
+        "nature",
+        "seascape",
+        "waves",
+        "ink drawing",
+        "monochrome",
+        "contemporary art",
+        "fine art",
+        "graphic art",
+        "linework",
+        "organic patterns",
+        "fluidity",
+        "entropy",
+        "natural forces",
+        "eternity",
+        "horizon",
+        "emotional landscape",
+        "philosophical art",
+        "visual complexity",
+        "perpetual motion"
+      ],
+      "hashtags": [
+        "#Infinity",
+        "#Turbulence",
+        "#Ocean",
+        "#Chaos",
+        "#Movement",
+        "#Impermanence",
+        "#Energy",
+        "#Sublime",
+        "#Rhythm",
+        "#Transformation",
+        "#Consciousness",
+        "#Nature"
       ]
     },
     "the-architecture-of-unspoken-words-2026": {
@@ -31584,6 +31689,7 @@ window.ARTWORK_DATA = {
   },
   "deviantArtLinks": {
     "velocity-of-desire-2026": "https://www.deviantart.com/oanarinaldi/art/Velocity-of-Desire%2C-120-x-80-cm%2C-oil-on-canvas%2C-2026-1411632856",
+    "the-restlessness-of-infinity-2026": "https://www.deviantart.com/oanarinaldi/art/The-Restlessness-of-Infinity%2C-29.7-%C3%97-42-cm%2C-ink-on-paper%2C-2026-1416144756",
     "the-architecture-of-unspoken-words-2026": "https://www.deviantart.com/oanarinaldi/art/The-Architecture-of-Unspoken-Words-1405120085",
     "the-weight-of-invisible-worlds-2026": "https://www.deviantart.com/oanarinaldi/art/The-Weight-of-Invisible-Worlds-1405122168",
     "where-dreams-learn-to-let-go-2026": "https://www.deviantart.com/oanarinaldi/art/Where-Dreams-Learn-to-Let-Go-1405123727",
