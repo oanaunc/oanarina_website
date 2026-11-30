@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "slug": "compare-facade-materials-one-change-at-a-time",
+  "category": "Architecture",
+  "title": "Compare façade materials one change at a time",
+  "description": "Use one photograph, two finishes and a simple comparison to see where an exterior really needs a change.",
+  "image": "compare-facade-materials-one-change-at-a-time.webp",
+  "alt": "A photograph of a cream row house lies on an oak desk alongside samples of pale render and dark ribbed timber.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Start with one view",
+      "paragraphs": [
+        "Change one surface and you can see what it does to the whole front. Choose a photograph that shows the door, the main windows and the roofline in the same frame. Print two copies or duplicate the image on a screen. Keep the crop and the light the same so you can compare the finishes without having to account for a different angle or a sunnier day.",
+        "Before you add a material, mark what you’d keep. On a plain two-storey house that might be the position of the windows, the front step and the dark frame of the door. For a structured way to look at an existing building, Historic England’s recording guide shows how photographs and drawn elevations can help document what is there."
+      ]
+    },
+    {
+      "heading": "Try the same finish in two places",
+      "paragraphs": [
+        "Suppose you’re considering dark timber beside a pale rendered wall. On the first copy, put it only inside the recessed entry. On the second, carry the same timber up the wall beside the door. Keep the windows and trim the same in both. From across the room, see where your eye goes first. The small panel might give the doorway enough emphasis. The taller version might make the entry easier to pick out from the street, or draw attention away from the windows you wanted to keep prominent.",
+        "If you’re working on paper, cut a patch of dark card for each option. A pencil line along the edge can help you see where the finish would stop. Look closely at that line around the door, at the base of the wall and where it meets a window. Those edges are often easier to discuss when you can point to them."
+      ]
+    },
+    {
+      "heading": "Take two samples outside",
+      "paragraphs": [
+        "Put the samples next to each other in shade and in daylight. Hold them upright the way they’ll sit on the wall. Compare how much of the timber grain you can see at a distance and whether the pale finish reads warmer or cooler beside it. Photograph the pairing from a few steps away. Bring that photo and your two studies to a design conversation. You’ll have a specific choice to discuss, down to where you want a material to begin and end."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Historic England · Understanding Historic Buildings",
+      "url": "https://historicengland.org.uk/images-books/publications/understanding-historic-buildings/"
+    }
+  ],
+  "app": {
+    "name": "Facade Architecture Design",
+    "description": "Our Android app lets you start from a façade photo and explore exterior finishes or sketch a measured elevation offline. AI concept generation can incur usage charges or require an in-app purchase, depending on how you connect it.",
+    "links": [
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.facadearchitecturedesign"
+      }
+    ]
+  },
+  "image_prompt": "Original photorealistic 3:2 landscape editorial cover for Oanarina Journal. A tabletop design study in a small architecture studio. Under soft overcast daylight, two modest material swatches, a rectangle of warm cream mineral render and a small piece of dark vertically ribbed timber, rest next to a printed exterior photograph of a plain two-storey cream row house with a dark recessed front doorway and simple rectangular windows. The print is recognizably a photograph with a modest white border, lies flat on the desk, and shows one complete façade. Framing from above at a slight angle, quiet tactile editorial photography, amber oak tabletop, warm gray paper and restrained black shadows. Keep the two samples and doorway image within the center area to support a portrait adaptation. Exact physical scale is unimportant. No people, hands, tools obstructing swatches, text, plans with labels, brands, watermarks or logos. The house is fictional and all art is an editorial illustration."
+}
