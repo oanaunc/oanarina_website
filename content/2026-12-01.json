@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-01",
+  "slug": "draw-the-space-inside-the-handle",
+  "category": "Creativity",
+  "title": "Draw the space inside the handle",
+  "description": "A ten-minute sketching exercise with a pitcher, a pencil and the shape the handle leaves behind.",
+  "image": "draw-the-space-inside-the-handle.webp",
+  "alt": "A cream ceramic pitcher with a loop handle stands beside an open sketchbook with pencil studies on a wood table.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Give the pitcher a plain background",
+      "paragraphs": [
+        "Put a mug or pitcher on a table and turn it until you can see cleanly through the handle. Slide a sheet of plain paper behind it if the background is busy. Sit where you can leave everything in place for ten minutes. Use whatever pencil you have and leave room for two small drawings on the page.",
+        "For the first drawing, spend two minutes on the whole silhouette. Give yourself a light line for the height and another for the widest part of the pitcher. Include the handle as you normally would. Leave out the reflections and any pattern on the ceramic. This quick version gives you something to compare with the second drawing."
+      ]
+    },
+    {
+      "heading": "Sketch what you can see through the loop",
+      "paragraphs": [
+        "The gap inside the handle has a shape of its own. Notice where it is widest, where it pinches in, and whether its top turns sharply or gently. Draw just that opening on the other side of the page. A loose patch of graphite can help you read it as one shape. Keep looking at the pitcher as you draw, especially where your eye wants to fill in a neat oval.",
+        "Now compare the opening with the one in your first drawing. If you made the first gap too round, look for the section that should be straighter. If the opening is too tall, see whether the curve begins too high or extends too far down. Make one small correction on the first sketch and check the object again."
+      ]
+    },
+    {
+      "heading": "Try the same idea between two objects",
+      "paragraphs": [
+        "Put a small bowl beside the pitcher and leave a finger-width of space between them. From your seat, sketch the gap from the table up to the bowl’s rim. Move the bowl a little closer and sketch it again. The two gaps give you a quick way to compare how the objects sit together. The Getty’s still life lesson has examples of using the background and spaces between objects to study a composition."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Getty · How to Draw a Still Life",
+      "url": "https://www.getty.edu/education/teachers/classroom_resources/curricula/arts_lang_arts/a_la_lesson28.html"
+    }
+  ],
+  "app": {
+    "name": "Draw Through",
+    "description": "Use our drawing lessons and practice pad to work from a reference or bring your own photo. The full Trace Collection is an optional in-app purchase.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/drawthrough/id6806776819"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.drawthrough"
+      }
+    ]
+  },
+  "image_prompt": "Original 3:2 landscape cover for Oanarina Journal, photoreal editorial still life in morning daylight. One matte cream ceramic pitcher with a distinct fully open loop handle sits at an angle on a weathered mid-tone walnut drawing table. Behind it a soft plaster wall. Next to it an open unruled ivory sketchbook lying flat with two small loose graphite pencil sketches of the same pitcher, one simple outline and one showing just the subtle shaded negative space inside the handle. One graphite pencil rests diagonally near the bottom of the sketchbook. Soft natural shadows, a calm home drawing practice, quiet warm grays and wood tones and no visual clutter. The pitcher and sketchbook must both be obvious in the center of the image for portrait adaptation. No hands, people, words, letters, labels, signatures, logos or devices."
+}
