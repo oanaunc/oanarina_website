@@ -68,9 +68,10 @@ def metadata(post):
     return f'<p class="meta">{escape(post["category"])} <span aria-hidden="true">·</span> {date_tag(post)}</p>'
 
 
-def cover(post):
+def cover(post, lazy=False):
     alt = escape(post['alt'], quote=True)
-    return f'<img src="{image_path(post)}" alt="{alt}" width="1500" height="1000" fetchpriority="high">'
+    loading = 'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'
+    return f'<img src="{image_path(post)}" alt="{alt}" width="1500" height="1000" {loading}>'
 
 
 def page(site, path, title, description, main, image, article=False, noindex=False):
@@ -105,19 +106,20 @@ def page(site, path, title, description, main, image, article=False, noindex=Fal
             <a href="/" class="brand"><img src="/assets/oanarina-o.png" alt="" width="26" height="26"> Oanarina Journal</a>
             <nav class="nav" aria-label="Main navigation">
                 <a href="/#archive">Archive</a>
-                <a href="{APP_CATALOG}">Apps</a>
+                <a href="{APP_CATALOG}" target="_blank" rel="noopener">Apps <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
             </nav>
             <form class="journal-search" role="search" action="/search/" method="get">
                 <input type="search" name="q" aria-label="Search articles" placeholder="Search articles" required>
                 <button type="submit">Search</button>
             </form>
         </div>
+        {'<div class="reading-progress" aria-hidden="true"></div>' if article else ''}
     </header>
     <main id="main">{main}</main>
     <footer class="footer">
         <div class="wrap">
             <small>© Oanarina Journal</small>
-            <nav aria-label="Footer navigation"><a href="https://oanarinaldi.com/">Oana Rinaldi</a><a href="{APP_CATALOG}">Explore the apps</a></nav>
+            <nav aria-label="Footer navigation"><a href="https://oanarinaldi.com/">Oana Rinaldi</a><a href="{APP_CATALOG}" target="_blank" rel="noopener">Explore the apps <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></nav>
         </div>
     </footer>
 </body>
@@ -125,27 +127,53 @@ def page(site, path, title, description, main, image, article=False, noindex=Fal
 '''
 
 
+def archive_card(post):
+    category = escape(post['category'], quote=True)
+    title = escape(post['title'])
+    return f'''
+                <li data-category="{category}">
+                    <a class="archive-card" href="{post_path(post)}" aria-labelledby="{post['slug']}-title">
+                        <div class="archive-image">{cover(post, lazy=True)}</div>
+                        {metadata(post)}
+                        <h3 id="{post['slug']}-title">{title} <span aria-hidden="true">↗</span></h3>
+                    </a>
+                </li>'''
+
+
 def home(site, posts):
     lead = posts[0]
     url = post_path(lead)
-    archive = '\n'.join(
-        f'<li><a href="{post_path(post)}">{date_tag(post)} <span>{escape(post["title"])}</span></a></li>'
-        for post in posts
+    categories = sorted({post['category'] for post in posts})
+    filters = ''.join(
+        f'<button type="button" data-filter="{escape(category, quote=True)}" aria-pressed="false">{escape(category)}</button>'
+        for category in categories
     )
+    archive = ''.join(archive_card(post) for post in posts)
     main = f'''
         <div class="wrap">
-            <header class="masthead"><h1>{NAME}</h1><p>{DESCRIPTION}</p></header>
+            <header class="masthead"><h1>Oanarina <em>Journal</em></h1><p>{DESCRIPTION}</p></header>
             <article class="lead">
-                <a href="{url}" aria-label="Read {escape(lead['title'], quote=True)}">{cover(lead)}</a>
                 <div class="lead-copy">
                     {metadata(lead)}
-                    <h2><a href="{url}">{escape(lead['title'])}</a></h2>
+                    <h2>{escape(lead['title'])}</h2>
                     <p>{escape(lead['description'])}</p>
                     <a class="read-link" href="{url}">Read the article <span aria-hidden="true">→</span></a>
                 </div>
+                <a class="lead-image" href="{url}" aria-label="Read {escape(lead['title'], quote=True)}">{cover(lead)}</a>
             </article>
-            <section class="archive" id="archive"><h2>Archive</h2><ul class="archive-list">{archive}</ul></section>
-        </div>'''
+            <section class="archive" id="archive" aria-labelledby="archive-title">
+                <header class="archive-head">
+                    <h2 id="archive-title">Archive</h2>
+                    <p class="archive-status" role="status"></p>
+                </header>
+                <div class="archive-filters" role="group" aria-label="Filter by topic" hidden>
+                    <button type="button" data-filter="" aria-pressed="true">All articles</button>
+                    {filters}
+                </div>
+                <ul class="archive-grid">{archive}</ul>
+            </section>
+        </div>
+        <script type="module" src="/assets/archive.js"></script>'''
     return page(site, '/', NAME, DESCRIPTION, main, image_path(lead))
 
 
@@ -245,7 +273,11 @@ def build(site):
     if staging.exists():
         shutil.rmtree(staging)
     (staging / 'assets').mkdir(parents=True)
-    for name in {'journal.css', 'search.js', 'oanarina-o.png', *(post['image'] for post in posts)}:
+    shared_assets = {
+        'journal.css', 'search.js', 'archive.js', 'oanarina-o.png',
+        'instrument-serif.woff2', 'instrument-serif-italic.woff2', 'instrument-serif-OFL.txt',
+    }
+    for name in shared_assets | {post['image'] for post in posts}:
         shutil.copyfile(ROOT / 'assets' / name, staging / 'assets' / name)
     write(staging / 'index.html', home(site, posts))
     write(staging / 'search' / 'index.html', search_page(site, posts[0]))
