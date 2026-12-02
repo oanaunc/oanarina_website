@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-02",
+  "slug": "mark-the-rug-before-you-buy-it",
+  "title": "Mark the rug before you buy it",
+  "category": "Interiors",
+  "description": "Four tape corners can show how a rug will sit under your furniture and where its edge will meet the way you actually use the room.",
+  "image": "mark-the-rug-before-you-buy-it.webp",
+  "alt": "Four blue tape corners mark a rug footprint on oak floorboards beside a rust-colored sofa and a pale armchair.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Give the rug four corners",
+      "paragraphs": [
+        "A rug can look modest on a product page and take over the room when you unroll it. To see the difference before ordering, note the dimensions of two sizes you’re considering. Move the coffee table aside and use a measuring tape to find where the four corners of the first size would land. If your flooring can take low-tack painter’s tape, test a scrap in an inconspicuous spot and use short pieces to mark the corners. For a delicate finish, put pieces of paper at the corners while you compare the outlines, then pick them up before walking through the room.",
+        "Look at the outline from the doorway and from your usual seat. If the rug is meant to connect the sofa and an armchair, see where the line falls relative to both sets of front feet. IKEA’s rug guide shows a few ways to arrange seating on and around different sizes. Try the one that makes sense for the furniture you already have."
+      ]
+    },
+    {
+      "heading": "Put the outline through a normal day",
+      "paragraphs": [
+        "Walk the route you take when your hands are full. Go from the doorway to the sofa or carry an empty tray from the kitchen. If you keep changing direction right where the rug’s corner would sit, try moving the outline before switching sizes. A small shift might put the edge out of the way while keeping it under the seating.",
+        "For a dining rug, pull your usual chair back as far as you do when getting up. Look where the rear feet land. Open any nearby door that swings over the marked area and check the gap beneath it against the combined thickness of the rug and its pad."
+      ]
+    },
+    {
+      "heading": "Photograph both sizes from the same spot",
+      "paragraphs": [
+        "Stand in the doorway and take a photo of each outline with the furniture in the same position. Give each photo a name with the dimensions and one observation, such as “fits both front feet” or “corner lands in the hallway route.” If a few inches make the decision, measure the space again before ordering. The photo helps you remember where the rug will sit and why you picked that size."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "IKEA · Top tips to help you choose a rug",
+      "url": "https://www.ikea.com/us/en/rooms/bedroom/how-to/top-tips-to-help-you-choose-a-rug-pub86354190/"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Plan",
+    "description": "Bring in a room plan or sketch to explore top-down furniture and floor-finish concepts. You can also browse the illustrated guides on furniture and circulation. AI generation requires paid credits or can incur usage charges, depending on platform and setup.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan/id6809520926"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitectureplan"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. Original 3:2 landscape cover photograph for independent interiors journal Oanarina Journal. A restrained, lived-in small apartment sitting room photographed at a three-quarter standing angle from the doorway. Center of scene: a large EMPTY rectangle of warm oak floorboards outlined clearly by four discreet painter's-blue L-shaped tape corner marks placed flat and aligned with the perspective of the boards. Just the four tidy corner markers, not a fully taped perimeter. No rug anywhere. A brick-red wool sofa borders the rectangle on the left, its two front feet just inside the outlined area, a simple solid ash armchair faces it from across the rectangle, and one slim side table sits well outside it. Give the open taped footprint priority and keep its marks easy to read. Soft overcast window light, limewash, rust and warm ash tones, real material texture and subtle natural contrast, interiors magazine photograph. Center important objects for later portrait adaptation. No people, hands, products, typography, logos or borders."
+}
