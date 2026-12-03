@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-03",
+  "slug": "one-warm-color-on-a-grey-day",
+  "title": "One warm color on a grey day",
+  "category": "Creativity",
+  "description": "A ten-minute photo exercise with a rust-colored mitten, a rainy window, and a simple way to compare two edits.",
+  "image": "one-warm-color-on-a-grey-day.webp",
+  "alt": "A burnt-orange knitted mitten rests on a worn blue-grey windowsill beneath rain-speckled glass.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Find one small patch of warmth",
+      "paragraphs": [
+        "Pick a warm-colored object from your coat pocket or kitchen. A rust-colored mitten, a clementine or a faded red notebook will do. Set it where an overcast window can light it from the side. If the windowsill is busy, move the other things out of the way. A little worn paint or a line of rain on the glass can give the photo a setting.",
+        "Let the warm color stay small. Step back until you can see more of the cool surface around it than of the object itself. Try one photo with the object near a lower corner and another with it nearer the center. In the first, your eye might travel along the sill before it finds the mitten. In the second, the mitten can become the first thing you see."
+      ]
+    },
+    {
+      "heading": "Keep a clue about the weather",
+      "paragraphs": [
+        "Choose the frame that still feels like the room you stood in. Keep a little rainy glass or a strip of damp pavement in the picture if it helps explain the light. On a walk, try the same exercise with a yellow gate against a grey wall. Move far enough to lose any bright signs or parked cars that pull your eye to the edge of the frame.",
+        "Take a closer version too. Look for something you can only see at that distance, such as a stitch, a chipped edge or a drop of water. When you review the two pictures, ask whether the wider one tells you more about the day or the closer one makes you notice something you would have walked past."
+      ]
+    },
+    {
+      "heading": "Compare two edits at the same size",
+      "paragraphs": [
+        "Keep the original photo. Make a cooler version and a slightly warmer one, with the same crop in both. Adobe’s white balance guide explains how changing the color balance can change the mood of a photograph. Compare the edits side by side and look at the grey areas as well as the orange. If the paint and glass both start to look yellow, dial the warm edit back a little. You can keep the felt warmth of the mitten and still leave room for the rainy day around it."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Adobe · Adjusting white balance settings",
+      "url": "https://www.adobe.com/creativecloud/photography/technique/white-balance.html"
+    }
+  ],
+  "app": {
+    "name": "Photo Filter Studio",
+    "description": "Preview different looks on your own photo, then adjust the filter strength and compare the results. The basic editing tools are free. The optional Studio subscription adds more looks and editing tools.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/photo-filter-studio-editing/id6804299525"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.photofilterstudio"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. A 3:2 landscape photograph for an independent creative-lifestyle journal about finding one warm color on a grey winter day. A solitary burnt-orange knitted wool mitten with a rounded tip, single thumb and folded cuff rests on a wide weathered slate-blue painted wooden windowsill, somewhat right of center. Cool grey daylight from rain-beaded glass and quiet blurred slate rooftops beyond. The warm orange occupies a small fraction of the scene. Delicate wool fibers, worn paint edge and soft diffuse overcast exposure, authentic everyday apartment and gentle quiet editorial still life. Keep the glove and the relationship between glass and sill evident near the center for a later portrait composition. No other bright colors, words, people, hands, screens, brands, snow or watermarks."
+}
