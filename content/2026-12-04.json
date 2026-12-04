@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-04",
+  "slug": "a-landing-spot-by-the-front-door",
+  "title": "Give your keys a landing spot",
+  "category": "Interiors",
+  "description": "A three-day test for finding a place for keys, gloves and mail in the entryway you already have.",
+  "image": "a-landing-spot-by-the-front-door.webp",
+  "alt": "A rust-colored ceramic dish holding brass keys sits on an oak console beside the handle of an olive-green front door.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Notice where the keys end up",
+      "paragraphs": [
+        "The best place to put your keys may already be visible. When you get home, look at where you set them down before you take off your coat. If they keep landing on the corner of the shoe cabinet, start there. If they always travel to the kitchen counter, check whether you pass a usable surface on the way. A landing spot should fit the first few seconds of coming home, especially when you’re carrying something.",
+        "Put the tray where your hand already goes. Borrow a shallow dish or saucer from the kitchen and try it for three days. If you have a narrow hall, choose a spot that lets you step fully inside and shut the door before you reach for the tray. Check the swing with a tote bag on your shoulder. You’ll quickly notice if the tray is too far back or too close to the route past the door."
+      ]
+    },
+    {
+      "heading": "Give the tray one job",
+      "paragraphs": [
+        "Start with the things you need again on your way out. Keys and a transit card can share the dish if both are easy to pick up. Keep bulkier things, such as a pair of gloves or a folded tote, beside it or on an existing hook. Leave room to set down a bag for a moment. That bit of clear surface can be more useful than another basket.",
+        "If mail piles up there, give incoming envelopes a separate place you’ll see later, such as a single upright slot by the desk. A letter you need to take out tomorrow can sit near the keys for one night. The rest can wait where you normally open it."
+      ]
+    },
+    {
+      "heading": "Move the tray before you buy furniture",
+      "paragraphs": [
+        "After three days, check where the keys actually landed. If they still end up beside the tray, slide it to that side and try again. Have two people using the same entrance? Put the tray where either can reach it without crossing the other person’s path, or give each person one end of the shelf.",
+        "Once the spot works, see what you can keep. A saucer that fits comfortably and still leaves room for your bag may be all you need. If you do want a narrower console, measure the space with the door open and test the depth with a cardboard outline before you shop."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Oanarina Journal · Mark the rug before you buy it",
+      "url": "https://oanarina-journal.pages.dev/articles/mark-the-rug-before-you-buy-it/"
+    }
+  ],
+  "app": {
+    "name": "AI Home Makeover",
+    "description": "Use a photo of your entryway to explore a different finish or furniture style and compare it with the original. The room and style guides are free to browse. Generating a makeover requires paid credits.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-home-makeover/id6797901802"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aihomemakeover"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. Landscape 3:2 hero photograph for an independent interiors journal article about testing a key drop by the front door. A small lived-in apartment entry, muted olive-green painted front door with aged brass lever, narrow light-oak console next to the handle side, shallow rust-brown handmade ceramic dish holding two ordinary brass keys on a ring. Cream plaster, a warm grey wool scarf hanging above the console, and soft winter daylight grazing the ceramic and wood. Authentic human-scale apartment, magazine editorial composition, gently muted warm color palette, fine realistic texture, quiet and attainable. Keep the key dish and adjacent door handle together around the center so the relationship reads in a portrait variation. No people, screens, wallets with markings, labels, typography, logos or watermarks."
+}
