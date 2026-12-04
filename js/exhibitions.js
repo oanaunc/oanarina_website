@@ -3,6 +3,22 @@
     'use strict';
 
     const galleries = {
+        "aafr-70": [
+            {"src": "images/exhibitions/web/aafr-70/IMG_6767.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6767-thumb.webp", "label": "Oana Rinaldi beside the framed photographs at the AAFR-70 opening."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6703.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6703-thumb.webp", "label": "Framed photographs displayed across two gallery walls."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6705.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6705-thumb.webp", "label": "Two rows of colour photographs lining the gallery wall."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6706.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6706-thumb.webp", "label": "A view through the gallery, with framed photographs on either side."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6707.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6707-thumb.webp", "label": "A wall of photographs ranging from landscapes to portraits."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6708.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6708-thumb.webp", "label": "A wide view of the salon’s two rows of framed photographs."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6709.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6709-thumb.webp", "label": "A brightly coloured photograph at the near end of the display."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6710.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6710-thumb.webp", "label": "A view along the frames, with a photograph of colourful ribbons in the foreground."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6711.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6711-thumb.webp", "label": "Portraits and architectural scenes on the exhibition wall."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6712.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6712-thumb.webp", "label": "An angled view from the end of the exhibition wall."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6713.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6713-thumb.webp", "label": "Framed photographs displayed around a corner of the gallery."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6722.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6722-thumb.webp", "label": "Photographs mounted on either side of the gallery corner."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6732.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6732-thumb.webp", "label": "Oana Rinaldi in front of the exhibition display."},
+            {"src": "images/exhibitions/web/aafr-70/IMG_6739.webp", "thumb": "images/exhibitions/web/aafr-70/IMG_6739-thumb.webp", "label": "Oana Rinaldi at the National Library of Romania during the opening."},
+        ],
         "romanian-graphics-2026": [
             {"src": "images/exhibitions/web/romanian-graphics-2026/IMG_5834.jpg"},
             {"src": "images/exhibitions/web/romanian-graphics-2026/IMG_6401.jpg", "label": "Observator Cultural · Grafica Românească 26 by Adrian-Silvan Ionescu — article excerpt discussing Oana Rinaldi’s The Silent Arch and Threshold of Silence, with a reproduction of Threshold of Silence."},
