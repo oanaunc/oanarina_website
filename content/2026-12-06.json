@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06",
+  "slug": "read-a-staircase-in-three-views",
+  "title": "Read a staircase in three views",
+  "category": "Architecture",
+  "description": "Photograph the approach, the landing and one small detail to see how an everyday staircase fits into its building.",
+  "image": "read-a-staircase-in-three-views.webp",
+  "alt": "A pale oak staircase rises from a rust-colored mat between cream plaster walls, with sunlight by the upper landing.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Start with the approach",
+      "paragraphs": [
+        "Pick a staircase you know well and can photograph without getting in anyone’s way. It might be the one inside your home, at the end of a shared hall or on the way to a library reading room. For the first picture, stand somewhere a person would naturally pause before going up. Hold the phone level and leave some floor in the frame.",
+        "Show where the stair begins. In a narrow hall, try including the edge of the doorway you came through. In a wider lobby, keep a bench, a mat or a change in flooring if it helps explain the approach. Notice whether you see the first step as soon as you enter, or only after turning a corner."
+      ]
+    },
+    {
+      "heading": "Look back from the landing",
+      "paragraphs": [
+        "At the top, move onto the flat part of the landing before taking the next picture. Turn back far enough to include the last few treads and whatever shares the landing, perhaps a window, two doors or the beginning of another flight. If a window draws your eye upward from the ground floor, this view can show where that light actually comes from.",
+        "Put the two pictures next to each other on your phone. On an enclosed stair, the lower view might be nearly all wall, while the top one finally shows where the hall continues. See if someone who has never been inside could point to the route from the door to the next room."
+      ]
+    },
+    {
+      "heading": "End on one detail",
+      "paragraphs": [
+        "Choose something you almost missed in the wider views. Photograph where the handrail meets the wall, the worn edge of a tread or a seam where oak gives way to stone. Move close enough to show the join, and leave enough of the surrounding surface to place it. Try captioning what you can actually see, such as a dark line where the timber ends or a patch of shinier paint beside the rail.",
+        "Keep the three images in order. If a picture still leaves the sequence confusing, give it one more try from a step to the side. For a more formal approach to deciding which views and details to capture, see Historic England’s guidance on recording buildings."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Historic England · Understanding Historic Buildings",
+      "url": "https://historicengland.org.uk/images-books/publications/understanding-historic-buildings/"
+    }
+  ],
+  "app": {
+    "name": "Datum – Architecture Guide",
+    "description": "The Android field guide covers stair geometry and other building details, with diagrams for selected references. You can read 200 complete references for free. A one-time Pro Library purchase unlocks the full collection, and the optional Ask Datum feature is sold separately.",
+    "links": [
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.architectureregulations"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. A 3:2 landscape photograph for an independent architecture journal about looking at the same staircase from three different points. In a calm ordinary apartment lobby, photograph ONE coherent straight flight of pale oak stairs at three-quarter angle from the ground-floor hall, looking toward a softly sunlit upper landing. Show the start of the stairs, the repeating treads, and the transition to the quiet landing. Cream limewashed wall and a single slim dark bronze handrail running along the wall at the stair pitch. A muted rust-colored mat near the foot of the stairs adds a small accent; a tall narrow window at the landing sends a soft rectangular patch of late-winter sunlight across the upper plaster. Natural architectural editorial photography, delicate realistic grain, 35-mm lens, verticals straight, crisp geometry, convincing joinery, soft side light, tactile finishes, palette of biscuit oak, cream, and muted red. Keep the principal visible stair and first tread within central 60 percent for a later vertical crop. No people, screens, text, ornament, branding or watermark. Ordinary believable stair rather than a monumental feature."
+}
