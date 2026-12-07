@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "slug": "give-your-reading-chair-its-own-light",
+  "title": "Give your reading chair its own light",
+  "category": "Interiors",
+  "description": "Test a reading lamp after dark using the chair, book and lighting you already have.",
+  "image": "give-your-reading-chair-its-own-light.webp",
+  "alt": "A brass floor lamp with an olive shade lights an open book on an oatmeal armchair beside a window at dusk.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Start where you actually sit",
+      "paragraphs": [
+        "Wait until the room looks the way it does when you usually read. Take a paperback or a magazine to your regular chair and open it where you naturally hold it. Keep the lights as you normally use them for the first page. Notice if you tilt the book toward the lamp, lean out of the chair or move your hand because it throws a shadow.",
+        "Try the same page with a lamp you already own. Stand it beside the chair, a little forward or back from your shoulder, and read a paragraph in each position. Keep the lamp base on a stable surface and route its cord along the wall. If the lamp is fixed, shifting the chair a little might give you enough room to try the other angle."
+      ]
+    },
+    {
+      "heading": "Find the angle with the book open",
+      "paragraphs": [
+        "Let the light fall across the page. Look at the middle of the spread as well as the outside corners. If one side goes dark as you turn a page, angle the shade a little farther across the book or move the lamp to the other side. Try the test again from your usual seated position. A lamp that looks right from the doorway may shine straight into your eyes once you sit down.",
+        "Try a glossy page too. A bright reflection can hide a line of type or part of a photograph. The Canadian Centre for Occupational Health and Safety suggests checking reflected glare from your usual position. With the book held in the same place, move the lamp to one side and see where the reflection goes."
+      ]
+    },
+    {
+      "heading": "Read for ten minutes",
+      "paragraphs": [
+        "Once you find an angle you like, switch on one of the room’s gentler lights and look up from the page. A dim lamp across the room or light bounced off the wall can help you see the space around the chair. Try the reading lamp alone and then with that second light. Keep the combination you prefer.",
+        "Use the setup for ten minutes before moving anything else. If you can read comfortably, turn a page easily and reach the switch from the chair, you have a good starting point. Note where the base sits so you can put it back tomorrow."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Canadian Centre for Occupational Health and Safety · Lighting Ergonomics",
+      "url": "https://www.ccohs.ca/oshanswers/ergonomics/lighting/lighting_survey.html"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Render",
+    "description": "Use a room photo to explore different lighting moods as concept images. The Ideas library is free to browse. Generating new images requires paid credits from a subscription or a credit pack in the standard workflow. Check a lamp’s effect in the room using the test above.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-render/id6799261681"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitecturerender"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. Original 3:2 landscape photograph for an independent interiors journal about placing a reading lamp. Intimate ordinary winter apartment reading corner at dusk, one modest oatmeal fabric armchair with a shallow open book resting on its seat, and one slim aged-brass floor lamp at the side of the chair, with an opaque wide conical dull olive shade and warm light falling down across the open book. Chair and lamp form one clear compact composition centered in the middle 55 percent, dark enough away from lit page to read the pool of light. Behind them a warm grey plaster wall and quiet wood floor with a side of window showing muted winter dusk. Architectural editorial realism, asymmetry, recognizable practical objects, soft warm highlights and cool ambient shadows, skin-free room. Natural proportions, believable shade and stand geometry, readable silhouette, no wires across floor and no lights elsewhere. No readable text, human figures, devices, logos or watermark."
+}
