@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-08",
+  "slug": "start-an-art-inventory-with-three-pieces",
+  "title": "Start an art inventory with three pieces",
+  "category": "Creativity",
+  "description": "A small studio exercise for keeping photos, measurements and locations together for the art you make.",
+  "image": "start-an-art-inventory-with-three-pieces.webp",
+  "alt": "An abstract painting with a red arch and a blue block sits on a sunlit worktable beside paper portfolios, a pencil, a ruler and an index card.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Pick three pieces you would want to find",
+      "paragraphs": [
+        "Start with three works on paper from one drawer or portfolio. Choose pieces that can come out easily and that you would like to find again, such as a study, a finished drawing and a print. This is a short session. You can come back to the rest of the drawer another day.",
+        "Photograph one work at a time in even light. For a flat piece, hold the camera parallel to the paper and leave a little space around the edges so the whole sheet is visible. Take a second image if a mark on the back, the texture or a signature helps distinguish it from another piece."
+      ]
+    },
+    {
+      "heading": "Link the artwork to its record",
+      "paragraphs": [
+        "Give each piece a number you can find again. A plain sequence such as 001, 002 and 003 is enough to start. Use the same number in the file name and the record. The Canadian Conservation Institute recommends simple, unique identifiers for collections and describes labeling a container where marking the object is unsuitable. At home, write the number on the outside of the work’s individual folder so you can match it to the record.",
+        "Add a short title, medium, dimensions and current location. An example entry could read: 001 · Red Arch Study · gouache on paper · 24 × 30 cm, height × width · grey portfolio, middle drawer. Write down what you measured. If a piece has a mount or frame, give its dimensions a separate line. A descriptive title is enough for an untitled study."
+      ]
+    },
+    {
+      "heading": "Try finding one piece next week",
+      "paragraphs": [
+        "Put the three works back and open the record for one of them. Can you find the right folder, then tell which piece you are looking for from the photo alone? If you have to guess, add one detail, such as “second sleeve from the front.” Keep a copy of the records and photos somewhere separate.",
+        "When a piece moves, update its location while the change is fresh. If you lend 002 for a show, keep its number and add the venue and expected return date. The record you started in a few minutes can still tell you where to look months later."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Canadian Conservation Institute · Dissociation",
+      "url": "https://www.canada.ca/en/conservation-institute/services/agents-deterioration/dissociation.html"
+    }
+  ],
+  "app": {
+    "name": "Artwork Inventory",
+    "description": "Save an artwork photo, medium, dimensions, inventory code and location together. On Android, the manual archive works offline and its basic backup and export tools are free. The optional paid Pro subscription adds AI suggestions and extra PDF types.",
+    "links": [
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanaunciuleanu.artworkpocketinventory"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. Original 3:2 landscape editorial photograph for Oanarina Journal, about making a small personal artwork inventory. Quiet working artist’s studio table seen from a three-quarter overhead angle, pale warm-grey plywood and late-morning window light. At center, one small unframed original abstract gouache painting on ivory paper, with a large oxide-red arch, a soft blue block and muted olive lines. Beside it are two more modest works on paper loosely peeking out of separate warm grey and kraft portfolios, one small blank cream index card placed separately at the edge, a wax pencil and a compact translucent ruler alongside the artwork without covering it. Calm asymmetry, broad quiet margins, soft directional shadows, gentle film texture and realistic paper thickness and details. Put painting, card and sleeve within the central safe region so they remain recognizable with a portrait crop. A quiet tactile still life, no people, logos, legible writing, numbers or watermarks."
+}
