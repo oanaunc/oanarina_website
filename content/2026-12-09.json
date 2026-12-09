@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-09",
+  "slug": "end-a-room-tour-with-a-still-shot",
+  "title": "End a room tour with a still shot",
+  "category": "Design Process",
+  "description": "Pick a final view of a room, film it twice, and compare what the pause gives the viewer time to see.",
+  "image": "end-a-room-tour-with-a-still-shot.webp",
+  "alt": "Seen from just inside a doorway, a round walnut dining table and two bentwood chairs sit by a tall window in winter sunlight.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Choose the view before you walk",
+      "paragraphs": [
+        "Stand in the doorway of a room you know. Before you record, decide what you want the person watching to understand. In a dining room, it might be that the table sits beside the window with room to pass behind one chair. Find a position that shows both the table and that strip of floor. A glimpse of the door jamb can help establish where the camera came from.",
+        "Take a quick still photo from that position. Look at it at phone size. Can you see the far chair and the daylight on the floor? If the near chair hides the gap, try a small step sideways before you start the clip. Remember where your feet were when the relationship became clear."
+      ]
+    },
+    {
+      "heading": "Give the movement somewhere to end",
+      "paragraphs": [
+        "Film one short take that starts just outside the room and ends at the spot you chose. Keep the floor ahead clear and walk forwards. As you reach the final position, plant your feet and keep the phone steady for a slow count of three before stopping the recording.",
+        "Let the last view hold still. In a second take, film the approach again and record the final view as a separate, steady shot. If the first take has a little wobble as you stop walking, the second gives you a clean cut you can try. Match the phone’s height and angle to the end of the approach. A wide shot can anchor a scene, and changing the length of a shot changes the pace, as Adobe’s camera guide explains."
+      ]
+    },
+    {
+      "heading": "Compare both endings",
+      "paragraphs": [
+        "Play both versions once, with the sound off. Ask what part of the room your eye found first and what you noticed by the end. You might spot the seat cushion only after noticing how the table sits under the window. Keep the version that tells the viewer what you wanted them to see.",
+        "If the final shot feels long, trim a little from the end. If its edges feel cramped, move the camera a step back and shoot the still view again. Keep the last frame as a reference for the next tour."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Adobe · Camera shots, framing and pacing",
+      "url": "https://www.adobe.com/uk/creativecloud/video/production/cinematography/camera-shots-and-angles.html"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Plan to Video",
+    "description": "Room Tour can explore a single room or a short entrance-to-living-room route. Browse the example clips and illustrated guides for free. Generating new AI pictures or videos requires an active paid subscription and uses credits. Check the resulting proportions and openings against your source.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan-to-video/id6818145793"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitectureplantovideo"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. Original 3:2 landscape architecture editorial photograph for Oanarina Journal about composing the last frame of a room walkthrough. Camera is held still just inside a modest plaster dining room, with a slim dark oak door jamb cropped at left as a quiet reminder of the approach. Clearly framed at roughly seated adult eye height is one round walnut dining table, two simple bentwood chairs, a low matte ceramic bowl, and a tall squared sash window casting a diagonal band of cold winter morning light across pale limewash and honey oak flooring. Through the window only a soft courtyard with bare branches. Warm natural shadows, slate-blue detail on one chair seat, calm unstyled European apartment, subtle film grain, faithful straight verticals. Keep tabletop, chairs and window inside the central 55 percent for portrait adaptation. No people, electronics, typography, logos or watermark."
+}
