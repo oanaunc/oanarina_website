@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-10",
+  "slug": "photograph-a-houseplant-from-three-angles",
+  "title": "Photograph a houseplant from three angles",
+  "category": "Everyday Life",
+  "description": "Take three useful photos of an unknown houseplant, from its overall shape to the spot where a leaf joins the stem.",
+  "image": "photograph-a-houseplant-from-three-angles.webp",
+  "alt": "A trailing houseplant in a terracotta pot sits on a pale windowsill, with soft light across its heart-shaped leaves.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Start with the whole plant",
+      "paragraphs": [
+        "When a cutting arrives without a label, the first photograph you take is usually of its most interesting leaf. Start a little farther back. Set the pot against a quiet background and photograph the plant from the side. Include the base of the stems at soil level, the highest leaf, and any growth that trails over the rim.",
+        "Look at the picture before you move closer. Can you tell whether the plant grows upright, spreads sideways, or hangs over the pot? If two stems overlap, walk a quarter turn around the pot and take the picture again. Use the view that makes the shape easiest to read."
+      ]
+    },
+    {
+      "heading": "Follow one leaf to the stem",
+      "paragraphs": [
+        "Leave the leaf attached for the close-up. Choose a mature leaf with an intact edge, then follow its stalk back to the main stem. Frame the leaf, its stalk, and at least one nearby leaf attachment. That second attachment gives you something to compare. For example, look for a pair of leaves that meet the stem at the same height, or two leaves that sit at different points along it.",
+        "Tap the leaf on your phone screen to focus. If the leaf looks sharp but the stem is blurred, move back slightly and try again. A small piece of plain paper behind the stem can help it stand out. Keep the paper behind the plant so it leaves the leaf edge visible."
+      ]
+    },
+    {
+      "heading": "Turn to the underside",
+      "paragraphs": [
+        "Bring the camera below a leaf you can reach without bending it. Try a position where light from the side shows the veins. Include the whole edge, from the tip back to the stalk. If the plant is flowering, take one extra close-up of a bloom. The New York Botanical Garden's photo guide explains which visible features can help tell similar plants apart.",
+        "Save the pictures together and date the set. If you have a possible name, compare a clear reference photo with each of your views. Look for an actual match in the leaf edge and the way the leaves join the stem. If those details disagree, keep the name as a possibility and revisit the photos when new growth appears."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "New York Botanical Garden · Photographing plants for identification",
+      "url": "https://libguides.nybg.org/plantidphoto"
+    }
+  ],
+  "app": {
+    "name": "AI Plant Recognize",
+    "description": "Try a clear photo to see possible matches and save a plant profile to My Garden. The basic lookup mode uses your own Pl@ntNet key. Optional paid Pro plans or credit packs provide AI scans without your own key. Use the result as a starting point for checking the plant against a botanical reference.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-plant-recognize/id6795512036"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.plantai"
+      }
+    ]
+  },
+  "image_prompt": "Original landscape 3:2 editorial photograph for Oanarina Journal, a quiet guide to photographing a houseplant for identification. A single green heart-leaf trailing houseplant in a matte terracotta pot on a warm cream windowsill, one leaf near center catching soft winter side light so its veins and smooth edge are visible, with a second smaller leaf and a visible stem junction behind it. Natural growing habit, a few trailing stems contained within central 60% so the same scene can be cropped vertically. A thin warm shadow from a window frame, pale linen curtain at the edge, muted deep green, clay, warm stone and off-white, restrained analog interiors magazine photography. The scene is real in its proportions, natural organic texture, inviting but uncomplicated. No people, hands, labels, phone, logos, text, watermarks or identification claims."
+}
