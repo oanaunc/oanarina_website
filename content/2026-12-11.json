@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "slug": "sketch-the-view-from-a-window-chair",
+  "title": "Sketch the view from a chair by the window",
+  "category": "Design Process",
+  "description": "Use a simple side-view drawing to check what you can see from a chair by the window, then try the view in the room.",
+  "image": "sketch-the-view-from-a-window-chair.webp",
+  "alt": "A moss-green chair sits beside a recessed square window with a high oak sill. A low roofline is visible outside.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Start with a side view",
+      "paragraphs": [
+        "A chair can look as if it belongs by a window until you sit down and find yourself looking at the sill. Pull up a chair you already have and decide what outside detail you would like to see from it. Pick something specific, like the top of a garden wall or a tree across the street.",
+        "On paper, draw the floor as a horizontal line and the window wall as a vertical line. Mark the top of the sill and the top of the glass, using measurements from your own room. Draw the chair in profile and leave a little space beyond the window for the view. This is a simple section, a vertical slice through the room. Aalto University's drawing guide shows how a section can bring walls, windows and furniture into the same view."
+      ]
+    },
+    {
+      "heading": "Draw the line you look along",
+      "paragraphs": [
+        "Sit as you usually would, with your feet on the floor. Ask someone to measure from the floor to your eyes, or use a low-tack tape mark on the adjacent wall as a reference. Mark the height of your eyes. On the sketch, put that dot above the part of the seat where you actually sit, then draw a line from it through the window toward the detail you picked.",
+        "Try one more line to a lower point outside. A deep sill has an inside edge and an outside edge, so sketch both and see where that second line meets them. The drawing gives you a place to look for obstructions when you sit down again."
+      ]
+    },
+    {
+      "heading": "Test one move in the room",
+      "paragraphs": [
+        "Move the chair a small step toward the window, sit down and look for the same detail. You may see more of the garden below the window, or you may prefer the view of the roofline from farther back. Sketch both chair positions on the page and circle the one you would actually use.",
+        "Check whether you can stand comfortably and still reach anything you use on the sill. Take a side photograph from across the room to keep with the sketch. That pair gives you a record of how the chair, sill and view fit together."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Aalto University · Drawing 2D and section views",
+      "url": "https://digitaldesign.aalto.fi/digital-design-workflows/vector/2d-cad-drafting/drawing-2d-section-and-projection/"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Plan",
+    "description": "Once your sketch shows the chair, sill and line of sight, you can import the section into Section Study to explore its presentation and clearer linework. AI generation requires paid credits from a subscription or one-time pack. Keep your measured sketch as the reference when checking the resulting concept image.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan/id6809520926"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?hl=en_ZA&id=com.oanarinaldi.aiarchitectureplan"
+      }
+    ]
+  },
+  "image_prompt": "Original landscape 3:2 editorial photograph for Oanarina Journal on sketching a view from a chair. An unobstructed profile of a moss-green upholstered chair beside a deeply recessed square window, in a small calm limewashed apartment. The chair faces the window and is viewed from the side, its seat and the higher pale oak sill clearly visible, with a quietly legible strip of floor beneath both. Outside, a distant low sandstone roofline and bare winter branches. Keep both chair and window grouped inside the central 60 percent for portrait adaptation. Soft overcast blue-grey daylight and warm material tones, tactile oak grain, nearly straight architectural verticals, warm cream plaster, muted moss and dusty blue palette. No people, paper, drawing, labels, typography, logos or watermark."
+}
