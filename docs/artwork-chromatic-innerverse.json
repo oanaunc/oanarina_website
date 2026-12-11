@@ -89,6 +89,20 @@
       },
       "instagramCaption": "The Geometry of Happiness, 21 x 29.7 cm, markers on paper, 2026\n\n#Happiness #Geometry #ChromaticHarmony #EmotionalExpression #Identity #Optimism #Fragmentation #Unity #ColorTheory #GeometricAbstraction #PopArt #ContemporaryDrawing #Smile #EmotionalDiversity #VisualLanguage #SymbolicArt #Positivity #ChromaticContrast #GeometricComposition #Minimalism #EmotionalBalance #HumanExperience #SelfDiscovery #InnerHarmony #PlayfulAesthetics #MarkersOnPaper #ContemporaryArt #ConceptualDrawing #VisualPerception #ColorfulArt",
       "artistNote": "The conceptual interpretation focuses on happiness as a unity of diverse emotional experiences, rather than simply a symbol of positivity."
+    },
+    {
+      "id": "the-geometry-of-inner-resonance-2026",
+      "sourceFolder": "Downloads/girl",
+      "sourceText": "Artwork metadata and links supplied by the artist on 2026-12-11",
+      "title": "The Geometry of Inner Resonance",
+      "specification": "A4 (21 × 29.7 cm), markers on paper, 2026",
+      "links": {
+        "saatchi": "https://www.saatchiart.com/en-ro/art/Drawing-The-Geometry-of-Inner-Resonance/806648/14513763/view",
+        "redbubble": "https://www.redbubble.com/shop/ap/186667520",
+        "deviantart": "https://www.deviantart.com/oanarinaldi/art/The-Geometry-of-Inner-Resonance%2C-A4-(21-%C3%97-29.7-cm)%2C-markers-on-paper%2C-2026.-1420358066"
+      },
+      "instagramCaption": "The Geometry of Inner Resonance, A4 (21 × 29.7 cm), markers on paper, 2026.\n\nFrom the Chromatic Innerverse series.\n\n#Consciousness #Geometry #Identity #Introspection #Femininity #Abstraction #ChromaticHarmony #InnerResonance #Perception #Duality #Fragmentation #EmotionalArchitecture #ChromaticInnerverse #ContemporaryArt #AbstractArt #GeometricArt #AbstractPortrait #MarkersOnPaper #OriginalArt #ContemporaryDrawing #VisualArt #FineArt #ArtCollector #GeometricAbstraction #ColorTheory #SymbolicArt #ConceptualArt #ArtOfTheDay #ModernArt #OanaRinaldi",
+      "artistNote": "I have interpreted this drawing as part of your Chromatic Innerverse series, given its geometric vocabulary and exploration of identity through color."
     }
   ],
   "images": [
@@ -449,6 +463,52 @@
       ],
       "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-presentation.webp",
       "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-presentation-thumb.webp",
+      "label": "Digital presentation · full drawing"
+    },
+    {
+      "source": "Downloads/girl/The Geometry of Inner Resonance, A4 (21 × 29.7 cm), markers on paper, 2026..jpg",
+      "artworks": [
+        "the-geometry-of-inner-resonance-2026"
+      ],
+      "src": "images/desene/Chromatic Innerverse/The Geometry of Inner Resonance.jpg",
+      "thumb": "images/desene/Chromatic Innerverse/mici/9.jpg",
+      "label": "Full artwork",
+      "shopThumb": "images/desene/Chromatic Innerverse/shop/9.jpg"
+    },
+    {
+      "source": "Downloads/girl/IMG_6682.JPG",
+      "artworks": [
+        "the-geometry-of-inner-resonance-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-board.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-board-thumb.webp",
+      "label": "On paper · drawing board"
+    },
+    {
+      "source": "Downloads/girl/IMG_6683.JPG",
+      "artworks": [
+        "the-geometry-of-inner-resonance-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-with-markers.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-with-markers-thumb.webp",
+      "label": "On paper · with colored markers"
+    },
+    {
+      "source": "Downloads/girl/IMG_6686.JPG",
+      "artworks": [
+        "the-geometry-of-inner-resonance-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/framed-on-bookshelf.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/framed-on-bookshelf-thumb.webp",
+      "label": "Gold frame · studio display"
+    },
+    {
+      "source": "Downloads/girl/Gemini_Generated_Image_pkykmrpkykmrpkyk.jpeg",
+      "artworks": [
+        "the-geometry-of-inner-resonance-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/digital-presentation.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/digital-presentation-thumb.webp",
       "label": "Digital presentation · full drawing"
     }
   ],

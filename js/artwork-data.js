@@ -66,6 +66,13 @@ window.ARTWORK_DATA = {
       },
       "redbubble": "https://www.redbubble.com/shop/ap/186667100"
     },
+    "the-geometry-of-inner-resonance-2026": {
+      "saatchi": {
+        "url": "https://www.saatchiart.com/en-ro/art/Drawing-The-Geometry-of-Inner-Resonance/806648/14513763/view",
+        "label": "Original"
+      },
+      "redbubble": "https://www.redbubble.com/shop/ap/186667520"
+    },
     "the-restlessness-of-infinity-2026": {
       "saatchi": {
         "url": "https://www.saatchiart.com/en-ro/art/Drawing-The-Restlessness-of-Infinity-29-7-x-42-cm-ink-on-paper-2026/806648/14473871/view",
@@ -2620,6 +2627,104 @@ window.ARTWORK_DATA = {
         "#GeometricAbstraction",
         "#PopArt",
         "#ContemporaryDrawing"
+      ]
+    },
+    "the-geometry-of-inner-resonance-2026": {
+      "title": "The Geometry of Inner Resonance",
+      "dimensions": "A4 (21 × 29.7 cm)",
+      "medium": "Markers on paper",
+      "year": "2026",
+      "images": [
+        {
+          "src": "images/desene/Chromatic Innerverse/The Geometry of Inner Resonance.jpg",
+          "thumb": "images/desene/Chromatic Innerverse/mici/9.jpg",
+          "label": "Full artwork"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-board.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-board-thumb.webp",
+          "label": "On paper · drawing board"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-with-markers.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/drawing-with-markers-thumb.webp",
+          "label": "On paper · with colored markers"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/framed-on-bookshelf.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/framed-on-bookshelf-thumb.webp",
+          "label": "Gold frame · studio display"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/digital-presentation.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-inner-resonance/digital-presentation-thumb.webp",
+          "label": "Digital presentation · full drawing"
+        }
+      ],
+      "description": [
+        "The Geometry of Inner Resonance explores the invisible architecture of consciousness, translating the complexity of human identity into a visual language of geometric forms and chromatic relationships. The feminine profile emerges from an intricate arrangement of concentric circles, intersecting planes, and fragmented structures, suggesting a continuous dialogue between emotional experience and rational thought.",
+        "The juxtaposition of warm and cool tones reflects the coexistence of opposing psychological forces: passion and contemplation, intuition and logic, movement and stillness. The circular structures evoke the cyclical nature of memory and thought, while the vertical elements suggest the underlying framework upon which identity is constructed.",
+        "Rather than representing a physical likeness, the drawing proposes an abstract portrait of the inner self — a multidimensional entity shaped by overlapping experiences, emotions, and perceptions. Geometry becomes a metaphor for the unseen order within human consciousness, while color articulates its emotional complexity."
+      ],
+      "keywords": [
+        "Consciousness",
+        "geometry",
+        "identity",
+        "introspection",
+        "femininity",
+        "abstraction",
+        "chromatic harmony",
+        "inner resonance",
+        "perception",
+        "duality",
+        "fragmentation",
+        "emotional architecture"
+      ],
+      "keywords30": [
+        "Contemporary art",
+        "abstract portrait",
+        "geometric abstraction",
+        "consciousness",
+        "identity",
+        "femininity",
+        "introspection",
+        "chromatic harmony",
+        "emotional architecture",
+        "inner universe",
+        "perception",
+        "duality",
+        "fragmentation",
+        "geometric composition",
+        "symbolic portraiture",
+        "human psyche",
+        "circular forms",
+        "color theory",
+        "visual philosophy",
+        "psychological landscape",
+        "abstract figurative art",
+        "markers on paper",
+        "original drawing",
+        "contemporary drawing",
+        "inner resonance",
+        "multidimensional identity",
+        "self-discovery",
+        "emotional complexity",
+        "visual symbolism",
+        "Chromatic Innerverse"
+      ],
+      "hashtags": [
+        "#Consciousness",
+        "#Geometry",
+        "#Identity",
+        "#Introspection",
+        "#Femininity",
+        "#Abstraction",
+        "#ChromaticHarmony",
+        "#InnerResonance",
+        "#Perception",
+        "#Duality",
+        "#Fragmentation",
+        "#EmotionalArchitecture"
       ]
     },
     "the-restlessness-of-infinity-2026": {
@@ -31805,6 +31910,7 @@ window.ARTWORK_DATA = {
   "deviantArtLinks": {
     "velocity-of-desire-2026": "https://www.deviantart.com/oanarinaldi/art/Velocity-of-Desire%2C-120-x-80-cm%2C-oil-on-canvas%2C-2026-1411632856",
     "the-geometry-of-happiness-2026": "https://www.deviantart.com/oanarinaldi/art/The-Geometry-of-Happiness%2C-21-x-29.7-cm%2C-markers-on-paper%2C-2026-1420353741",
+    "the-geometry-of-inner-resonance-2026": "https://www.deviantart.com/oanarinaldi/art/The-Geometry-of-Inner-Resonance%2C-A4-(21-%C3%97-29.7-cm)%2C-markers-on-paper%2C-2026.-1420358066",
     "the-restlessness-of-infinity-2026": "https://www.deviantart.com/oanarinaldi/art/The-Restlessness-of-Infinity%2C-29.7-%C3%97-42-cm%2C-ink-on-paper%2C-2026-1416144756",
     "the-architecture-of-unspoken-words-2026": "https://www.deviantart.com/oanarinaldi/art/The-Architecture-of-Unspoken-Words-1405120085",
     "the-weight-of-invisible-worlds-2026": "https://www.deviantart.com/oanarinaldi/art/The-Weight-of-Invisible-Worlds-1405122168",
