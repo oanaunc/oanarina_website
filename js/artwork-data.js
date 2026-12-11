@@ -59,6 +59,13 @@ window.ARTWORK_DATA = {
       },
       "redbubble": "https://www.redbubble.com/shop/ap/186046843"
     },
+    "the-geometry-of-happiness-2026": {
+      "saatchi": {
+        "url": "https://www.saatchiart.com/en-ro/art/Drawing-The-Geometry-of-Happiness-21-x-29-7-cm-markers-on-paper-2026/806648/14513721/view",
+        "label": "Original"
+      },
+      "redbubble": "https://www.redbubble.com/shop/ap/186667100"
+    },
     "the-restlessness-of-infinity-2026": {
       "saatchi": {
         "url": "https://www.saatchiart.com/en-ro/art/Drawing-The-Restlessness-of-Infinity-29-7-x-42-cm-ink-on-paper-2026/806648/14473871/view",
@@ -2505,6 +2512,114 @@ window.ARTWORK_DATA = {
           "thumb": "images/artwork-details/velocity-of-desire/img-6301-thumb.webp",
           "label": "On canvas · front view"
         }
+      ]
+    },
+    "the-geometry-of-happiness-2026": {
+      "title": "The Geometry of Happiness",
+      "dimensions": "21 × 29.7 cm",
+      "medium": "Markers on paper",
+      "year": "2026",
+      "images": [
+        {
+          "src": "images/desene/Chromatic Innerverse/The Geometry of Happiness.jpg",
+          "thumb": "images/desene/Chromatic Innerverse/mici/8.jpg",
+          "label": "Full artwork"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-in-progress.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-in-progress-thumb.webp",
+          "label": "Drawing in progress"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-board.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-board-thumb.webp",
+          "label": "On paper · drawing board"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-on-bookshelf.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-on-bookshelf-thumb.webp",
+          "label": "Gold frame · bookshelf view"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-close-view.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-close-view-thumb.webp",
+          "label": "Gold frame · close view"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-detail.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-detail-thumb.webp",
+          "label": "Digital detail · smiling face"
+        },
+        {
+          "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-presentation.webp",
+          "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-presentation-thumb.webp",
+          "label": "Digital presentation · full drawing"
+        }
+      ],
+      "description": [
+        "The Geometry of Happiness explores the relationship between emotional expression, chromatic diversity, and geometric order. Through the universal symbol of a smiling face, the composition transforms a familiar expression into a visual metaphor for the complexity of human happiness.",
+        "The fragmentation of the circle into contrasting chromatic fields suggests that joy is not a singular emotional state but a harmonious coexistence of different experiences, perspectives, and inner realities. Despite these divisions, the smile remains continuous, transcending the boundaries imposed by geometry and color.",
+        "The dialogue between the circular form and its rectangular surroundings reflects the tension between emotional freedom and structural order. Through playful simplicity and vibrant contrasts, the artwork proposes that happiness emerges not from uniformity, but from the ability to embrace differences within a coherent sense of self."
+      ],
+      "keywords": [
+        "Happiness",
+        "geometry",
+        "chromatic harmony",
+        "emotional expression",
+        "identity",
+        "optimism",
+        "fragmentation",
+        "unity",
+        "color theory",
+        "geometric abstraction",
+        "pop art",
+        "contemporary drawing"
+      ],
+      "keywords30": [
+        "Happiness",
+        "geometry",
+        "chromatic harmony",
+        "emotional expression",
+        "identity",
+        "optimism",
+        "fragmentation",
+        "unity",
+        "color theory",
+        "geometric abstraction",
+        "pop art",
+        "contemporary drawing",
+        "smile",
+        "emotional diversity",
+        "visual language",
+        "symbolic art",
+        "positivity",
+        "chromatic contrast",
+        "geometric composition",
+        "minimalism",
+        "emotional balance",
+        "human experience",
+        "self-discovery",
+        "inner harmony",
+        "playful aesthetics",
+        "markers on paper",
+        "contemporary art",
+        "conceptual drawing",
+        "visual perception",
+        "colorful art"
+      ],
+      "hashtags": [
+        "#Happiness",
+        "#Geometry",
+        "#ChromaticHarmony",
+        "#EmotionalExpression",
+        "#Identity",
+        "#Optimism",
+        "#Fragmentation",
+        "#Unity",
+        "#ColorTheory",
+        "#GeometricAbstraction",
+        "#PopArt",
+        "#ContemporaryDrawing"
       ]
     },
     "the-restlessness-of-infinity-2026": {
@@ -31689,6 +31804,7 @@ window.ARTWORK_DATA = {
   },
   "deviantArtLinks": {
     "velocity-of-desire-2026": "https://www.deviantart.com/oanarinaldi/art/Velocity-of-Desire%2C-120-x-80-cm%2C-oil-on-canvas%2C-2026-1411632856",
+    "the-geometry-of-happiness-2026": "https://www.deviantart.com/oanarinaldi/art/The-Geometry-of-Happiness%2C-21-x-29.7-cm%2C-markers-on-paper%2C-2026-1420353741",
     "the-restlessness-of-infinity-2026": "https://www.deviantart.com/oanarinaldi/art/The-Restlessness-of-Infinity%2C-29.7-%C3%97-42-cm%2C-ink-on-paper%2C-2026-1416144756",
     "the-architecture-of-unspoken-words-2026": "https://www.deviantart.com/oanarinaldi/art/The-Architecture-of-Unspoken-Words-1405120085",
     "the-weight-of-invisible-worlds-2026": "https://www.deviantart.com/oanarinaldi/art/The-Weight-of-Invisible-Worlds-1405122168",

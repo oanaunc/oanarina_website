@@ -75,6 +75,20 @@
         "deviantart": "https://www.deviantart.com/oanarinaldi/art/The-Geometry-of-Being%2C-21-%C3%97-29.7-cm%2C-markers-on-paper%2C-2026-1414309154"
       },
       "instagramCaption": "The Geometry of Being\n21 × 29.7 cm (A4), markers on paper, 2026\n\nFrom the Chromatic Innerverse series.\n\nWithin the mathematical architecture of the universe, a solitary living presence reminds us that freedom can exist even within the most carefully constructed order.\n\n#GeometricAbstraction #ChromaticHarmony #Consciousness #Freedom #CelestialGeometry #Existence #BirdSymbolism #VisualEquilibrium #MathematicalAesthetics #OrganicLife #UniversalOrder #ContemporaryArt #ColorTheory #GeometricComposition #Minimalism #AbstractDrawing #ConceptualArt #MarkersOnPaper #ChromaticExpression #CosmicBalance #VisualPhilosophy #SpatialRelationships #Duality #Interconnectedness #ArtisticSymbolism #InnerUniverse #GeometricRhythm #EmotionalAbstraction #NatureAndGeometry #ChromaticInnerverse"
+    },
+    {
+      "id": "the-geometry-of-happiness-2026",
+      "sourceFolder": "Downloads/happy",
+      "sourceText": "Artwork metadata and links supplied by the artist on 2026-12-11",
+      "title": "The Geometry of Happiness",
+      "specification": "21 × 29.7 cm, markers on paper, 2026",
+      "links": {
+        "saatchi": "https://www.saatchiart.com/en-ro/art/Drawing-The-Geometry-of-Happiness-21-x-29-7-cm-markers-on-paper-2026/806648/14513721/view",
+        "redbubble": "https://www.redbubble.com/shop/ap/186667100",
+        "deviantart": "https://www.deviantart.com/oanarinaldi/art/The-Geometry-of-Happiness%2C-21-x-29.7-cm%2C-markers-on-paper%2C-2026-1420353741"
+      },
+      "instagramCaption": "The Geometry of Happiness, 21 x 29.7 cm, markers on paper, 2026\n\n#Happiness #Geometry #ChromaticHarmony #EmotionalExpression #Identity #Optimism #Fragmentation #Unity #ColorTheory #GeometricAbstraction #PopArt #ContemporaryDrawing #Smile #EmotionalDiversity #VisualLanguage #SymbolicArt #Positivity #ChromaticContrast #GeometricComposition #Minimalism #EmotionalBalance #HumanExperience #SelfDiscovery #InnerHarmony #PlayfulAesthetics #MarkersOnPaper #ContemporaryArt #ConceptualDrawing #VisualPerception #ColorfulArt",
+      "artistNote": "The conceptual interpretation focuses on happiness as a unity of diverse emotional experiences, rather than simply a symbol of positivity."
     }
   ],
   "images": [
@@ -372,6 +386,70 @@
       "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-being/img_6582.webp",
       "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-being/img_6582-thumb.webp",
       "label": "Gold frame · studio display"
+    },
+    {
+      "source": "Downloads/happy/The Geometry of Happiness, 21 x 29.7 cm, markers on paper, 2026.jpg",
+      "artworks": [
+        "the-geometry-of-happiness-2026"
+      ],
+      "src": "images/desene/Chromatic Innerverse/The Geometry of Happiness.jpg",
+      "thumb": "images/desene/Chromatic Innerverse/mici/8.jpg",
+      "label": "Full artwork",
+      "shopThumb": "images/desene/Chromatic Innerverse/shop/8.jpg"
+    },
+    {
+      "source": "Downloads/happy/IMG_6876.jpg",
+      "artworks": [
+        "the-geometry-of-happiness-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-in-progress.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-in-progress-thumb.webp",
+      "label": "Drawing in progress"
+    },
+    {
+      "source": "Downloads/happy/IMG_6877.jpg",
+      "artworks": [
+        "the-geometry-of-happiness-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-board.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/drawing-board-thumb.webp",
+      "label": "On paper · drawing board"
+    },
+    {
+      "source": "Downloads/happy/IMG_6878.jpg",
+      "artworks": [
+        "the-geometry-of-happiness-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-on-bookshelf.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-on-bookshelf-thumb.webp",
+      "label": "Gold frame · bookshelf view"
+    },
+    {
+      "source": "Downloads/happy/IMG_6879.jpg",
+      "artworks": [
+        "the-geometry-of-happiness-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-close-view.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/framed-close-view-thumb.webp",
+      "label": "Gold frame · close view"
+    },
+    {
+      "source": "Downloads/happy/Gemini_Generated_Image_mnim5mnim5mnim5m.jpeg",
+      "artworks": [
+        "the-geometry-of-happiness-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-detail.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-detail-thumb.webp",
+      "label": "Digital detail · smiling face"
+    },
+    {
+      "source": "Downloads/happy/Gemini_Generated_Image_z395tsz395tsz395.jpeg",
+      "artworks": [
+        "the-geometry-of-happiness-2026"
+      ],
+      "src": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-presentation.webp",
+      "thumb": "images/artwork-details/chromatic-innerverse/the-geometry-of-happiness/digital-presentation-thumb.webp",
+      "label": "Digital presentation · full drawing"
     }
   ],
   "largeMaxSide": 1000,
