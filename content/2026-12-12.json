@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-12",
+  "slug": "try-two-colors-from-your-wardrobe",
+  "title": "Try two colors from your own wardrobe",
+  "category": "Fashion",
+  "description": "Put two pieces side by side, try them in daylight and photograph one combination you’d wear again.",
+  "image": "try-two-colors-from-your-wardrobe.webp",
+  "alt": "A plum cardigan over a cream ribbed top lies beside an olive skirt and dark brown shoes on sand-colored linen.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Give one piece the lead",
+      "paragraphs": [
+        "Pull out something you already wear a lot, like an olive skirt or a pair of dark blue trousers. Lay it on a bed or hang it where you can look at it from a few steps away. Next, pick three things you rarely wear with it. An olive skirt might get a plum cardigan, a rust shirt and a pale pink scarf as candidates.",
+        "Let one color take up more space. If the skirt gives you a broad patch of green, try the plum cardigan open over a cream shirt, or start with a plum scarf. You can always give the second color more room once you see how the two work together."
+      ]
+    },
+    {
+      "heading": "Make the comparison fair",
+      "paragraphs": [
+        "Try two colors you already own. Keep the shoes, trousers or skirt the same while you swap the top or accessory. Look in a mirror by a window and then under the light where you’ll actually wear the outfit. A plum knit that looks rich in daylight might read almost black under a warm hallway bulb. Decide which version you prefer for the place you’re going.",
+        "If the colors feel close together, change the texture of one piece. A thick knit shows its stitches against a smooth skirt. With two smooth pieces, opening the cardigan to show a narrow strip of cream gives your eye a place to separate them."
+      ]
+    },
+    {
+      "heading": "Keep a record you’ll use",
+      "paragraphs": [
+        "Take two quick photographs from the same spot. Check both at thumbnail size, where it’s easier to see how much of each color you’re wearing. Then sit down, put on the coat you’d take and check that the layers still work together.",
+        "Save the version you’d actually wear and give the photo a short name you’ll remember, like “olive skirt, plum knit.” If one piece is in the laundry next time, the photo can help you choose another with a similar color or texture. The point of the exercise is to give a familiar piece another way into your week."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "App Store · AI Fashion listing",
+      "url": "https://apps.apple.com/us/app/ai-fashion-dress-me-up/id6801808515"
+    },
+    {
+      "label": "Google Play · AI Fashion listing",
+      "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aifashion"
+    }
+  ],
+  "app": {
+    "name": "AI Fashion: Dress Me Up",
+    "description": "Use your own photo and a garment reference to explore how another color or piece could look in your outfit. AI try-ons require paid credits. The style guide is available without a purchase.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-fashion-dress-me-up/id6801808515"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aifashion"
+      }
+    ]
+  },
+  "image_prompt": "Original landscape 3:2 editorial still-life photograph for Oanarina Journal, a fashion story about trying two colors from clothes already in a wardrobe. In a small sunlit room, a generously textured plum cardigan and an olive cotton skirt are arranged side by side on sand-colored linen, one cream rib-knit top visible beneath the cardigan and plain dark brown shoes beyond the fabric. Overhead to slightly oblique view, tactile textiles rendered convincingly, garment forms recognizable, beautiful natural folds, slight crease shadows, polished independent fashion magazine styling. A quiet plaster wall or neutral linen around the edges, palette of saturated aubergine and muted olive with ivory and warm tan. Keep cardigan and skirt side by side with their meeting edge and distinctive fabric clearly visible in the central 65% to facilitate a portrait crop. Hero is the clothing and material combination. No people, letters, labels, logos or watermark."
+}
