@@ -71,7 +71,8 @@ def metadata(post):
 def cover(post, lazy=False):
     alt = escape(post['alt'], quote=True)
     loading = 'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'
-    return f'<img src="{image_path(post)}" alt="{alt}" width="1500" height="1000" {loading}>'
+    width, height = int(post.get("image_width", 1500)), int(post.get("image_height", 1000))
+    return f'<img src="{image_path(post)}" alt="{alt}" width="{width}" height="{height}" {loading}>'
 
 
 def page(site, path, title, description, main, image, article=False, noindex=False):

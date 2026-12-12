@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "slug": "oana-will-appreciate-this",
+  "title": "Oana will appreciate this",
+  "category": "Games",
+  "description": "I put my face in a GTA VI meme to ask you for a very small favor. Take my racing game for a spin.",
+  "image": "oana-will-appreciate-this.webp",
+  "image_width": 1122,
+  "image_height": 1402,
+  "alt": "A blue sports car follows a pink line along the coast. Beside Oana’s portrait, a game notification reads “Racing Speed: Meridian. +♥ Oana will appreciate this. Play in your browser or download on the App Store or Google Play.”",
+  "image_caption": "A little GTA VI fan joke for my own game, Racing Speed: Meridian. AI-assisted artwork with my illustrated portrait.",
+  "sections": [
+    {
+      "heading": "One heart for taking the scenic route",
+      "paragraphs": [
+        "My favorite part of the “Lucia will appreciate this” meme is how easily a perfectly ordinary request turns into a side mission. Put a tiny heart next to it and suddenly I’m listening.",
+        "So I gave myself a cameo. That’s me in the pink square. The little blue car is already halfway to the checkered flag, and all I’m asking is that you take one lap. If you miss a turn because you were looking at the view, I’ll take that as a compliment."
+      ]
+    },
+    {
+      "heading": "Which road would you pick?",
+      "paragraphs": [
+        "For a first drive, I’d take the Sirea GT through Pulse. Look for the row of lanterns and the streaks of color they leave on the wet road. Then try White Crest and see how different the same paint looks against the snow.",
+        "You can race four rivals or choose Tour and take your time. There are 18 cars and 12 routes, so tell me which combination you’d keep. I really will appreciate it. ♥"
+      ]
+    }
+  ],
+  "app": {
+    "name": "Racing Speed: Meridian",
+    "description": "Play free in your browser or download the game for iPhone, iPad or Android.",
+    "links": [
+      {"label": "Play in browser", "url": "https://oanarinaldi.com/racing-speed.html"},
+      {"label": "App Store", "url": "https://apps.apple.com/app/id6846496835"},
+      {"label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.racingspeed"}
+    ]
+  }
+}
