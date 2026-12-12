@@ -1,5 +1,10 @@
 /* Shared scroll-header films; Forma uses generated brand artwork, while its product walkthroughs remain real editor recordings. */
 window.OANA_MOTION = {
+  "racing-speed": {
+    "src": "media/motion/racing-speed.mp4",
+    "poster": "images/apps/racing-speed/coast.jpg",
+    "sameImage": true
+  },
   "forma": {
     "src": "videos/forma/brand-transformation-web.mp4",
     "poster": "images/apps/forma/brand-film-poster.jpg",

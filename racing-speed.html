@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Racing Speed — Oana Rinaldi</title>
+    <meta name="description" content="Play Racing Speed in your browser. Take 20 original sports cars along the coast, through alpine forests and into Nova City.">
+    <link rel="icon" href="img/core-img/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/music-navigation.css">
+    <link rel="stylesheet" href="css/experience.css">
+    <script defer src="js/motion-manifest.js?v=racing1"></script>
+    <script defer src="js/experience.js?v=racing1"></script>
+    <style>
+    .racing-film{position:relative;display:flex;align-items:center;min-height:80vh;background-size:cover;background-position:60% 50%}
+    .racing-film .container{position:relative;z-index:2}
+    .racing-film .section-heading{margin-bottom:0}
+    .racing-film p,.racing-film h2{color:#fff;text-shadow:0 2px 16px #0009}
+    .racing-play{display:inline-block;background:black;color:white;border-radius:30px;font-weight:600;padding:14px 28px;margin-top:12px}
+    .racing-play:hover,.racing-play:focus{color:white;background:#5f2eea}
+    .racing-film .racing-play{background:white;color:black}
+    .racing-film .racing-play:hover{background:#e8bed4}
+    .drive img{width:100%;height:auto;margin-bottom:24px}
+    .drive article{margin-bottom:44px}
+    .drive p{font-size:16px}
+    .drive .section-heading{margin-bottom:40px}
+    .drive .instructions{max-width:760px;margin:auto}
+    .drive .instructions a:not(.racing-play){text-decoration:underline}
+    @media(max-width:600px){.racing-film video{object-position:61% center}}
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader d-flex align-items-center justify-content-center">
+        <div class="lds-ellipsis">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- ##### Header Area Start ##### -->
+    <header class="header-area">
+        <!-- Navbar Area -->
+        <div class="oneMusic-main-menu">
+            <div class="classy-nav-container breakpoint-off">
+                <div class="container">
+                    <!-- Menu -->
+                    <nav class="classy-navbar justify-content-between" id="oneMusicNav">
+
+                        <!-- Nav brand -->
+                        <div class="brand-social-wrap"><a href="index.html" class="nav-brand"><img src="img/core-img/logo.png" alt=""></a><a class="nav-social-icon nav-social-ig" href="https://www.instagram.com/oanarinaldi" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a><a class="nav-social-icon nav-social-tt" href="https://www.tiktok.com/@oanarinaldi?lang=en" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></div>
+
+                        <!-- Navbar Toggler -->
+                        <div class="classy-navbar-toggler">
+                            <span class="navbarToggler"><span></span><span></span><span></span></span>
+                        </div>
+
+                        <!-- Menu -->
+                        <div class="classy-menu">
+
+                            <!-- Close Button -->
+                            <div class="classycloseIcon">
+                                <div class="cross-wrap"><span class="top"></span><span class="bottom"></span></div>
+                            </div>
+
+                            <!-- Nav Start -->
+                            <div class="classynav">
+                                <ul>
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="paintings.html">Art</a>
+                                        <ul class="dropdown">
+                                            <li><a href="artbio.html">Art Bio</a></li>
+											<li><a href="aiart.html">AI Art</a></li>
+                                            <li><a href="paintings.html">Paintings</a></li>
+                                            <li><a href="drawings.html">Drawings</a></li>
+                                            <li><a href="shop.html">Shop</a></li>
+                                            <li><a href="exhibitions.html">Exhibitions</a></li>
+                                            <li><a href="albums.html">Albums &#38; Books</a></li>
+                                            <li><a href="photography.html">Photography</a></li>
+                                            <li><a href="graphicdesign.html">Graphic Design</a></li>
+                                            <li><a href="artvideos.html">Videos</a></li>
+                                            <li><a href="aiartvideos.html">AI Art Videos</a></li>
+                                            <li><a target="_blank" href="https://arthistory101.blog/">Art History 101</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="musicvideos.html">Music</a>
+                                        <ul class="dropdown music-dropdown">
+                                            <li><a href="musicvideos.html">Music Videos</a></li>
+                                            <li><a target="_blank" href="https://rockfest.blog/">Rock Music Blog</a></li>
+                                            <li><a target="_blank" href="https://thepoeticpage.com/">Poetry Blog</a></li>
+                                            <li><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/show/5EHOfrYOGfUSAWzCk8MwGg">Art History 101 Podcast</a></li>
+                                            <li><a target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/cw/ArtHistory101">Art History 101 — Subscribe</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="jackets.html">Fashion</a>
+                                        <ul class="dropdown">
+                                            <li><a href="jackets.html">Jackets</a></li>
+                                            <li><a href="purses.html">Purses</a></li>
+                                            <li><a href="shoes.html">Shoes</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="apps.html">Algorithms</a>
+                                        <ul class="dropdown">
+                                            <li><a href="itbio.html">IT Bio</a></li>
+											<li><a href="algorithmsbook.html">Algorithms</a></li>
+                                            <li><a href="apps.html">Apps Online</a></li>
+                                            <li><a href="racing-speed.html">Racing Speed</a></li>
+                                            <li><a href="photo-editor.html">Photo Editor for Mac</a></li>
+                                            <li><a href="forma.html">Forma</a></li>
+                                            <li><a href="https://aetherfold4d.com" target="_blank" rel="noopener">Aetherfold 4D</a></li>
+                                            <li><a href="code.html">Code Samples</a></li>
+                                            <li><a target="_blank" href="https://artofcoding.blog/">Art of Coding</a></li>
+                                            <li><a href="https://oanarina-journal.pages.dev/" target="_blank" rel="noopener">Oanarina Journal</a></li>
+                                            <li><a target="_blank" href="https://oanarinaldi.com/4d_chess/">4D Chess</a></li>
+                                            <li><a target="_blank" href="https://oanarinaldi.com/rubik_4D/">Magic Cube 4D</a></li>
+                                            <li><a target="_blank" href="https://oanarinaldi.com/car_quiz/">Car Quiz</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="architecture.html">Architecture</a>
+                                        <ul class="dropdown">
+                                            <li><a href="archibio.html">Archi Bio</a></li>
+                                            <li><a href="architecture.html">Projects</a></li>
+                                            <li><a href="furniture.html">Furniture</a></li>
+                                            <li><a href="architectureapps.html">Architecture Apps</a></li>
+                                            <li><a href="3dmodels.html">3D Models</a></li>
+                                            <li><a href="origami.html">Origami Polyhedra</a></li>
+                                            <li><a href="archipublications.html">Publications</a></li>
+                                            <li><a href="archi-tool.html">Archi Tool</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="index.html#contact">Contact</a></li>
+                                </ul>
+
+                                <!-- Login/Register & Cart Button -->
+                                <div class="login-register-cart-button d-flex align-items-center">
+                                    <!-- Login/Register -->
+                                    <div class="login-register-btn mr-50">
+                                         <a target="_blank" href="https://arthistory101.blog/" id="blogBtn" class="tooltip-btn" data-tooltip="Visit my Art History Blog"> <i class="fa fa-rss"></i></a>
+                                    </div>
+
+                                    <div class="login-register-btn mr-50">
+                                         <a target="_blank" href="https://www.saatchiart.com/en-ro/oanaunciuleanu" id="saatchiBtn" class="tooltip-btn" data-tooltip="Buy my Art on Saatchi Art" aria-label="Saatchi Art"><svg class="saatchi-art-icon" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false" style="vertical-align:middle"><circle cx="50" cy="50" r="50" fill="var(--saatchi-background, #e00000)"/><image href="img/core-img/saatchi-art-wordmark.svg" width="100" height="100"></image></svg></a>
+                                    </div>
+
+<div class="login-register-btn mr-50">
+                                         <a target="_blank" href="https://artofcoding.blog/" id="codingBlogBtn" class="tooltip-btn" data-tooltip="Visit my Coding Blog"><i class="fa fa-code"></i></a>
+                                    </div>
+
+                                    <div class="login-register-btn mr-50">
+                                         <a target="_blank" href="https://rockfest.blog/" id="rockfestBtn" class="tooltip-btn" data-tooltip="Visit my Rock Music Blog"><i class="fa fa-music"></i></a>
+                                    </div>
+
+                                    <div class="login-register-btn mr-50">
+                                         <a target="_blank" href="https://oanarinaldi.com/4d_chess/" id="chessBtn" class="tooltip-btn" data-tooltip="Play my 4D Chess Game"><i class="fa fa-chess-piece"></i></a>
+                                    </div>
+
+                                    <div class="login-register-btn mr-50">
+                                         <a target="_blank" href="https://oanarinaldi.com/rubik_4D/" id="rubikBtn" class="tooltip-btn" data-tooltip="Play my Magic Cube 4D"><i class="fa fa-rubik-cube"></i></a>
+                                    </div>
+                                    <div class="login-register-btn mr-50">
+                                         <a target="_blank" href="https://oanarinaldi.com/car_quiz/" id="carQuizBtn" class="tooltip-btn" data-tooltip="Play my Car Logo Quiz"><i class="fa fa-car"></i></a>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!-- Nav End -->
+
+                                      <div class="col-6 col-xl-2 text-right" data-aos="fade-down">
+
+                        </div>
+                        </div>
+                    </nav>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ##### Header Area End ##### -->
+
+
+    <section class="contact-area section-padding-100 bg-img bg-overlay has-bg-img racing-film" style="background-image:url(images/apps/racing-speed/coast.jpg)">
+        <div class="container"><div class="section-heading white">
+            <p>Games · Browser preview</p>
+            <h2>Racing Speed</h2>
+            <a class="racing-play" href="play/racing-speed/">Play now →</a>
+        </div></div>
+    </section>
+    <main class="drive container section-padding-100">
+        <div class="section-heading"><p>One circuit, four landscapes</p><h2>Choose your drive</h2></div>
+        <div class="row">
+            <article class="col-md-6"><img src="images/apps/racing-speed/race.jpg" width="1280" height="720" loading="lazy" alt="Driving through Solana Bay in Racing Speed"><h4>Solana Bay</h4><p>Take the coastal road at sunset. Watch for the first turn as the turbines come into view.</p></article>
+            <article class="col-md-6"><img src="images/apps/racing-speed/cedar.jpg" width="1280" height="720" loading="lazy" alt="Driving through Cedar Ridge in Racing Speed"><h4>Cedar Ridge</h4><p>Climb through the pines and hold your line through the stone gallery.</p></article>
+            <article class="col-md-6"><img src="images/apps/racing-speed/alba.jpg" width="1280" height="720" loading="lazy" alt="Driving through Alba Pass in Racing Speed"><h4>Alba Pass</h4><p>Brake early on the descent. The snow takes some grip away from the tyres.</p></article>
+            <article class="col-md-6"><img src="images/apps/racing-speed/nova.jpg" width="1280" height="720" loading="lazy" alt="Driving through Nova City in Racing Speed"><h4>Nova City</h4><p>Follow the lights through the night district and save a little boost for the finish.</p></article>
+        </div>
+        <div class="instructions">
+            <h3>At the wheel</h3>
+            <p>Open the grid in the garage to compare 20 cars. Tap the location to choose a 1.1 km sprint, a 4.8 km circuit or a continuous tour. Both races put you up against four other drivers.</p>
+            <p>On a touch screen, steer with your left thumb and hold Gas with your right. Tap the lightning bolt for a burst of speed. On a keyboard, use the arrows or WASD, Space for boost, C for the camera and Escape to pause.</p>
+            <a class="racing-play" href="play/racing-speed/">Open the garage →</a>
+            <h4 class="mt-50" id="support">Support</h4>
+            <p>Use a browser with WebGL 2 enabled. If the track fails to load, refresh the game. For help, <a href="index.html#contact">contact Oana</a> with your device, browser and a description of what happened.</p>
+            <h4 class="mt-30" id="privacy">Privacy</h4>
+            <p>Racing Speed saves your settings, car colours, discoveries and best times on this device. The game has no account, ads or analytics. Clearing the game’s site data or deleting the iOS app removes local progress. The browser version requests its files from this website.</p>
+        </div>
+    </main>
+    <footer class="footer-area">
+        <div class="container">
+            <div class="row d-flex flex-wrap align-items-center">
+                <div class="col-12 col-md-6">
+                    <a href="#"><img src="img/core-img/logo.png" alt=""></a>
+                    <p class="copywrite-text"><a href="#">Copyright &copy; 2019 All rights reserved | Oana Rinaldi Art, Algorithms &#38; Architecture</a></p>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="paintings.html">Art</a></li>
+                            <li><a href="apps.html">Algorithms</a></li>
+                            <li><a href="architecture.html">Architecture</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ##### Footer Area Start ##### -->
+
+    <!-- ##### All Javascript Script ##### -->
+    <!-- jQuery-2.2.4 js -->
+    <script src="js/jquery/jquery-2.2.4.min.js"></script>
+    <!-- Popper js -->
+    <script src="js/bootstrap/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <!-- All Plugins js -->
+    <script src="js/plugins/plugins.js"></script>
+    <!-- Active js -->
+    <script src="js/active.js"></script>
+</body>
+
+</html>

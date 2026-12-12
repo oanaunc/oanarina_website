@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:,"><title>Racing Speed</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="world"></canvas>
+<div id="loading"><div class="logo">Racing <i>Speed</i></div><p>Preparing the garage…</p></div>
+<main id="garage" hidden>
+<header><div class="logo">Racing <i>Speed</i></div><div class="row"><button id="audio" aria-label="Toggle sound"></button><button id="settings" aria-label="Settings"></button></div></header>
+<div id="spec">
+ <div class="tag"><b id="num"></b> &nbsp; / &nbsp; 20 &nbsp; &nbsp; <span id="family"></span></div>
+ <h1 id="model"></h1>
+ <div class="stats"><div><strong id="top"></strong> KM/H<small>Top speed</small></div><div><strong id="engine"></strong><small>Engine</small></div><div><strong id="zero"></strong> S<small>0–100 km/h</small></div></div>
+ <div class="row" id="colors"></div>
+ <div class="row"><button id="prev" aria-label="Previous car"></button><button id="next" aria-label="Next car"></button><button id="collection" aria-label="All cars"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></button></div>
+</div>
+<div id="rotate">⟷ &nbsp; DRAG TO ROTATE</div>
+<footer><button id="event"><svg id="mini" viewBox="0 0 110 90"></svg><div><small id="type"></small><b id="location"></b></div><span>⌃</span></button><button id="go" class="primary">Start race</button></footer>
+</main>
+<main id="race" hidden>
+<header><div class="tele"><div><small id="posLabel">Position</small><strong id="pos"></strong></div><div><small id="distLabel">Remaining</small><strong id="distance"></strong></div></div><div class="row"><button id="camera" aria-label="Change camera"></button><button id="pause" aria-label="Pause"></button></div></header>
+<div class="line"><div id="progress"></div></div><div id="clock"></div>
+<div id="speed"><strong id="km"></strong><small>km/h</small><div id="energy"></div></div>
+<svg id="map" viewBox="0 0 110 90"></svg><div id="toast"></div><div id="count"></div>
+<footer id="drive"><div class="row"><button data-key="left" aria-label="Steer left"></button><button data-key="right" aria-label="Steer right"></button></div><div class="row"><button data-key="boost" aria-label="Boost"></button><button data-key="brake">Brake</button><button data-key="gas">Gas</button></div></footer>
+</main>
+<div id="cover" hidden><section><button id="close" aria-label="Close"></button><div id="panel"></div></section></div>
+<script src="game.js"></script>
+</body></html>

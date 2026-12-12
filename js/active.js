@@ -19,6 +19,13 @@
     setTimeout(hidePreloader, 1200);
 
     // :: 2.0 Nav Active Code
+    // Keep Racing Speed available in pages that still carry the older static menu.
+    $('.classynav .dropdown a[href="apps.html"]').each(function () {
+        var item = $(this).closest('li');
+        if (this.textContent.trim() === 'Apps Online' && !item.siblings().find('a[href="racing-speed.html"]').length) {
+            item.after('<li><a href="racing-speed.html">Racing Speed</a></li>');
+        }
+    });
     if ($.fn.classyNav) {
         $('#oneMusicNav').classyNav();
     }
