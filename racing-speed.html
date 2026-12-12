@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Racing Speed: Meridian — Oana Rinaldi</title>
-    <meta name="description" content="Race 18 sports cars across 12 routes in Racing Speed. Play in your browser and watch a different car on every circuit.">
+    <meta name="description" content="Race 18 sports cars across 12 routes in Racing Speed. Play free in your browser or get Racing Speed: Meridian on Google Play.">
     <link rel="icon" href="img/core-img/favicon.ico">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/music-navigation.css">
@@ -21,6 +21,10 @@
     .racing-play:hover,.racing-play:focus{color:white;background:#5f2eea}
     .racing-play svg{width:18px;height:18px}
     .racing-launch{display:flex;align-items:center;justify-content:center;gap:28px;padding:34px 16px;background:#f3f3fe;text-align:center}
+    .racing-launch .app-store-link{display:inline-block;padding:11px 22px;border-radius:24px;color:#fff;background:#000;font-weight:600}
+    .racing-launch .app-store-link:hover,.racing-launch .app-store-link:focus{color:white;background:#5f2eea}
+    .racing-launch .racing-play{padding:11px 22px;font-size:inherit;border-radius:24px;background:black}
+    .racing-launch .racing-play:is(:hover,:focus){background:#5f2eea}
     .racing-launch p{margin:0;color:#282838;font-size:15px}
     .racing-film .racing-play{margin-top:32px;padding:12px 24px;border:1px solid #fff9;background:#080e1f70;backdrop-filter:blur(12px);font-size:15px}
     .racing-film .racing-play:hover,.racing-film .racing-play:focus-visible{background:white;color:#10121c}
@@ -214,6 +218,7 @@
     </section>
     <div class="racing-launch">
         <a class="racing-play" href="play/racing-speed/?build=bc94403028bf" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="app-store-link" href="https://play.google.com/store/apps/details?id=com.oanarinaldi.racingspeed" target="_blank" rel="noopener">Get it on Google Play</a>
         <p>18 cars · 12 routes · Free to play</p>
     </div>
     <main class="drive container section-padding-100">
