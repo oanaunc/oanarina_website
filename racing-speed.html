@@ -3,23 +3,49 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Racing Speed — Oana Rinaldi</title>
+    <title>Racing Speed: Meridian — Oana Rinaldi</title>
     <meta name="description" content="Race 18 sports cars across 12 routes in Racing Speed. Play in your browser and watch a different car on every circuit.">
     <link rel="icon" href="img/core-img/favicon.ico">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/music-navigation.css">
     <link rel="stylesheet" href="css/experience.css">
-    <script defer src="js/motion-manifest.js?v=racing1"></script>
-    <script defer src="js/experience.js?v=racing1"></script>
+    <script defer src="js/motion-manifest.js?v=meridian2"></script>
+    <script defer src="js/experience.js?v=meridian2"></script>
     <style>
-    .racing-film{position:relative;display:flex;align-items:center;min-height:80vh;background-size:cover;background-position:60% 50%}
+    .racing-film{position:relative;display:flex;align-items:center;min-height:84svh;background:center / cover url(images/apps/racing-speed/azzurra-pulse-wide.jpg)}
+    .racing-film.bg-overlay::after{z-index:1;background:linear-gradient(90deg,#050615da,transparent 58%),linear-gradient(180deg,#060718a8,transparent 32%,transparent 80%,#06071880)}
     .racing-film .container{position:relative;z-index:2}
-    .racing-film .section-heading{margin-bottom:0}
-    .racing-film p,.racing-film h2{color:#fff;text-shadow:0 2px 16px #0009}
-    .racing-play{display:inline-block;background:black;color:white;border-radius:30px;font-weight:600;padding:14px 28px;margin-top:12px}
+    .racing-film h1{color:white;line-height:.98;font-size:clamp(48px,6.6vw,112px);font-weight:800;letter-spacing:-.05em;text-shadow:0 2px 20px #0005;margin:0}
+    .racing-film h1 span{display:block;color:#a6ffe8;font-size:.26em;line-height:1.6;letter-spacing:.55em;text-transform:uppercase;margin:16px 0 0 4px}
+    .racing-play{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:#10121c;color:white;border-radius:32px;font-size:16px;font-weight:600;padding:16px 30px}
     .racing-play:hover,.racing-play:focus{color:white;background:#5f2eea}
-    .racing-film .racing-play{background:white;color:black}
-    .racing-film .racing-play:hover{background:#e8bed4}
+    .racing-play svg{width:18px;height:18px}
+    .racing-launch{display:flex;align-items:center;justify-content:center;gap:28px;padding:34px 16px;background:#f3f3fe;text-align:center}
+    .racing-launch p{margin:0;color:#282838;font-size:15px}
+    .racing-film .racing-play{margin-top:32px;padding:12px 24px;border:1px solid #fff9;background:#080e1f70;backdrop-filter:blur(12px);font-size:15px}
+    .racing-film .racing-play:hover,.racing-film .racing-play:focus-visible{background:white;color:#10121c}
+    #motion-content{display:block;scroll-margin-top:84px}
+    #scrollUp{bottom:82px}
+    @media(max-width:767px){#scrollUp{bottom:118px;right:14px}}
+    .drive{padding-top:70px}
+    @media(max-aspect-ratio:6/5){
+      .racing-film{background-image:url(images/apps/racing-speed/azzurra-pulse-portrait.jpg);align-items:flex-start;padding-top:max(130px,21svh);text-align:center}
+      .racing-film.bg-overlay::after{background:linear-gradient(180deg,#060718ce,#06071875 32%,transparent 55%,transparent 71%,#060718a8)}
+      .racing-film h1{font-size:clamp(40px,11vw,86px)}
+      .racing-film h1 span{margin:10px 0 0 .55em}
+      .racing-film .racing-play{margin-top:16px}
+      .racing-launch{flex-direction:column;gap:12px;padding:26px 12px}
+    }
+    @media(min-aspect-ratio:2/3) and (max-aspect-ratio:6/5){
+      .racing-film{padding-top:max(90px,18svh)}
+      .racing-film h1{font-size:clamp(34px,7vw,68px)}
+      .racing-film .racing-play{margin-top:8px}
+    }
+    @media(max-height:500px) and (orientation:landscape){
+      .racing-film{padding:80px 0 60px}
+      .racing-film h1{font-size:6vw}
+      .racing-film h1 span,.racing-film .racing-play{margin-top:8px}
+    }
     .drive .car{letter-spacing:.15em;font-size:13px;font-weight:600;text-transform:uppercase;margin-bottom:8px}
     .drive video{display:block;aspect-ratio:16/9;background:#10151d;width:100%;height:auto;margin-bottom:24px}
     .drive article{margin-bottom:44px}
@@ -27,7 +53,6 @@
     .drive .section-heading{margin-bottom:40px}
     .drive .instructions{max-width:760px;margin:auto}
     .drive .instructions a:not(.racing-play){text-decoration:underline}
-    @media(max-width:600px){.racing-film video{object-position:61% center}}
     </style>
 </head>
 <body>
@@ -181,13 +206,16 @@
     <!-- ##### Header Area End ##### -->
 
 
-    <section class="contact-area section-padding-100 bg-img bg-overlay has-bg-img racing-film" style="background-image:url(images/apps/racing-speed/coast.jpg)">
-        <div class="container"><div class="section-heading white">
-            <p>18 cars · 12 routes</p>
-            <h2>Racing Speed</h2>
-            <a class="racing-play" href="play/racing-speed/">Play now →</a>
-        </div></div>
+    <section class="section-padding-100 bg-overlay racing-film">
+        <div class="container">
+            <h1>Racing Speed<span>Meridian</span></h1>
+            <a class="racing-play" href="play/racing-speed/?build=bc94403028bf" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
     </section>
+    <div class="racing-launch">
+        <a class="racing-play" href="play/racing-speed/?build=bc94403028bf" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <p>18 cars · 12 routes · Free to play</p>
+    </div>
     <main class="drive container section-padding-100">
         <div class="section-heading"><p>A different car on every route</p><h2>Choose your drive</h2></div>
         <div class="row">
@@ -244,7 +272,7 @@
             <h3>At the wheel</h3>
             <p>Choose your paint and finish in the garage. Open the map for a stage, a full circuit against four rivals or a tour at your own pace.</p>
             <p>Hold Gas and steer with the arrows. Tap the lightning bolt for a burst or hold it for a longer boost. On a keyboard use WASD or the arrows, Space for boost, C for the camera and Escape to pause.</p>
-            <a class="racing-play" href="play/racing-speed/">Open the garage →</a>
+            <a class="racing-play" href="play/racing-speed/?build=bc94403028bf" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <p class="mt-50"><a id="support" href="racingspeedsupport.html">Game support</a> · <a id="privacy" href="racingspeedprivacy.html">Privacy policy</a> · <a href="play/racing-speed/credits.txt">Credits and licences</a></p>
         </div>
     </main>

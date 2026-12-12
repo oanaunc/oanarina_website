@@ -1,8 +1,9 @@
 /* Shared scroll-header films; Forma uses generated brand artwork, while its product walkthroughs remain real editor recordings. */
 window.OANA_MOTION = {
   "racing-speed": {
-    "src": "media/motion/racing-speed.mp4",
-    "poster": "images/apps/racing-speed/coast.jpg",
+    "src": "media/motion/azzurra-pulse-wide.mp4",
+    "portraitSrc": "media/motion/azzurra-pulse-portrait.mp4",
+    "poster": "images/apps/racing-speed/azzurra-pulse-wide.jpg",
     "sameImage": true
   },
   "forma": {

@@ -105,6 +105,19 @@
     });
     videos.push(item);
   });
+  if (config.portraitSrc) {
+    const portraitFilm = matchMedia('(max-aspect-ratio: 6/5)');
+    function chooseFilm() {
+      const item = videos[0];
+      releaseHeader(item);
+      item.failed = false;
+      item.video.dataset.src = portraitFilm.matches ? config.portraitSrc : config.src;
+      load();
+      measure();
+    }
+    portraitFilm.addEventListener('change', chooseFilm);
+    chooseFilm();
+  }
   function measure() {
     const height = stage.getBoundingClientRect().height;
     const extended = !disabled && !saveData && !videos.every(v => v.failed);
