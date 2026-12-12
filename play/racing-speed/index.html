@@ -1,28 +1,134 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="icon" href="data:,"><title>Racing Speed</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<canvas id="world"></canvas>
-<div id="loading"><div class="logo">Racing <i>Speed</i></div><p>Preparing the garage…</p></div>
-<main id="garage" hidden>
-<header><div class="logo">Racing <i>Speed</i></div><div class="row"><button id="audio" aria-label="Toggle sound"></button><button id="settings" aria-label="Settings"></button></div></header>
-<div id="spec">
- <div class="tag"><b id="num"></b> &nbsp; / &nbsp; 20 &nbsp; &nbsp; <span id="family"></span></div>
- <h1 id="model"></h1>
- <div class="stats"><div><strong id="top"></strong> KM/H<small>Top speed</small></div><div><strong id="engine"></strong><small>Engine</small></div><div><strong id="zero"></strong> S<small>0–100 km/h</small></div></div>
- <div class="row" id="colors"></div>
- <div class="row"><button id="prev" aria-label="Previous car"></button><button id="next" aria-label="Next car"></button><button id="collection" aria-label="All cars"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></button></div>
-</div>
-<div id="rotate">⟷ &nbsp; DRAG TO ROTATE</div>
-<footer><button id="event"><svg id="mini" viewBox="0 0 110 90"></svg><div><small id="type"></small><b id="location"></b></div><span>⌃</span></button><button id="go" class="primary">Start race</button></footer>
-</main>
-<main id="race" hidden>
-<header><div class="tele"><div><small id="posLabel">Position</small><strong id="pos"></strong></div><div><small id="distLabel">Remaining</small><strong id="distance"></strong></div></div><div class="row"><button id="camera" aria-label="Change camera"></button><button id="pause" aria-label="Pause"></button></div></header>
-<div class="line"><div id="progress"></div></div><div id="clock"></div>
-<div id="speed"><strong id="km"></strong><small>km/h</small><div id="energy"></div></div>
-<svg id="map" viewBox="0 0 110 90"></svg><div id="toast"></div><div id="count"></div>
-<footer id="drive"><div class="row"><button data-key="left" aria-label="Steer left"></button><button data-key="right" aria-label="Steer right"></button></div><div class="row"><button data-key="boost" aria-label="Boost"></button><button data-key="brake">Brake</button><button data-key="gas">Gas</button></div></footer>
-</main>
-<div id="cover" hidden><section><button id="close" aria-label="Close"></button><div id="panel"></div></section></div>
-<script src="game.js"></script>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>Racing Speed</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="loading">
+      <div class="logo">Racing <i>Speed</i></div>
+      <p>Preparing the garage…</p>
+    </div>
+    <main id="garage" hidden>
+      <header>
+        <div class="logo">Racing <i>Speed</i></div>
+        <div class="row">
+          <button id="openMap">Map</button><button id="audio" aria-label="Toggle sound"></button
+          ><button id="settings" aria-label="Settings"></button>
+        </div>
+      </header>
+      <div id="spec">
+        <div class="tag">
+          <b id="num"></b> &nbsp; / &nbsp; <b id="fleetCount"></b> &nbsp; &nbsp;
+          <span id="family"></span>
+        </div>
+        <h1 id="model"></h1>
+        <div class="stats">
+          <div><strong id="top"></strong> <span class="unit">km/h</span><small>Top speed</small></div>
+          <div><strong id="engine"></strong><small>Engine</small></div>
+          <div><strong id="zero"></strong> <span class="unit">s</span><small>0–100 <span class="unit">km/h</span></small></div>
+        </div>
+        <div class="row" id="colors"></div><div id="finishes" class="row"></div>
+        <div class="row">
+          <button id="prev" aria-label="Previous car"></button
+          ><button id="next" aria-label="Next car"></button
+          ><button id="collection">All cars</button><button id="inspect">Inspect</button>
+        </div>
+      </div>
+      <div id="inspection" hidden>
+        <button id="exitInspect">Back</button>
+        <div class="row"><button id="front">Front</button><button id="side">Side</button><button id="rear">Rear</button></div>
+      </div>
+      <div id="rotate" role="status">⟷ &nbsp; DRAG TO ROTATE</div>
+      <footer>
+        <button id="event">
+          <svg id="mini" viewBox="0 0 110 90"></svg>
+          <div><small id="type"></small><b id="location"></b></div>
+          <span>⌃</span></button
+        ><button id="go" class="primary">Start race</button>
+      </footer>
+    </main>
+    <main id="race" hidden>
+      <header>
+        <div class="tele">
+          <div>
+            <small id="posLabel">Position</small><strong id="pos"></strong>
+          </div>
+          <div>
+            <small id="distLabel">Remaining</small
+            ><strong id="distance"></strong>
+          </div>
+        </div>
+        <div class="row">
+          <div id="views" role="group" aria-label="Driving view">
+          <button aria-label="Close chase" title="Close chase (1)">Chase</button>
+          <button aria-label="High chase" title="High chase (2)">High</button>
+          <button aria-label="Bumper" title="Bumper, road only (3)">Bumper</button>
+        </div><button id="pause" aria-label="Pause"></button>
+        </div>
+      </header>
+      <output id="waypoint"></output><output id="viewName" aria-live="polite"></output>
+      <div class="line"><div id="progress"></div></div>
+      <div id="clock"></div>
+      <div id="speed">
+        <svg id="tach" viewBox="0 0 220 78" aria-hidden="true">
+          <g id="ticks" stroke="#fff" stroke-width="1"/>
+          <path id="rpm" d="M19.15 66.45 A103 103 0 0 1 200.85 66.45" stroke-width="6" fill="none" pathLength="100"/>
+        </svg>
+        <span id="gear"></span><strong id="km"></strong><small class="unit">km/h</small>
+      </div>
+      <svg id="map" viewBox="0 0 180 130" aria-hidden="true">
+        <defs>
+          <linearGradient id="smoke" x1="20%" y1="0%" x2="53%" y2="100%">
+            <stop stop-color="#b9c9d7" stop-opacity=".85"/>
+            <stop offset=".17" stop-color="#60717e" stop-opacity=".76"/>
+            <stop offset=".48" stop-color="#34414f" stop-opacity=".77"/>
+            <stop offset=".49" stop-color="#263341" stop-opacity=".76"/>
+            <stop offset=".92" stop-color="#13202b" stop-opacity=".79"/>
+            <stop offset="1" stop-color="#354451" stop-opacity=".86"/>
+          </linearGradient>
+          <linearGradient id="edge" x2="0" y2="1">
+            <stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity=".32"/>
+          </linearGradient>
+          <linearGradient id="roadInk" x2="0" y2="130" gradientUnits="userSpaceOnUse">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".35" stop-color="white" stop-opacity=".58"/>
+            <stop offset=".54" stop-color="var(--signal)"/>
+            <stop offset=".86" stop-color="var(--signal)"/>
+            <stop offset="1" stop-color="var(--signal)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="routeLine" fill="none" stroke="url(#roadInk)" stroke-linejoin="round" stroke-width="4"/>
+        <g id="finishMark"><path d="M0 0v-15h14v9H0" fill="#fff" stroke="#111"/><path d="M0-15h7v4H0zm7 4h7v5H7z"/></g>
+        <path d="M90 90 80 112 90 108 100 112Z" fill="white" stroke="#0005"/>
+      </svg>
+      <div id="guide"></div><div id="toast"></div>
+      <div id="count"></div>
+      <footer id="drive">
+        <div class="row">
+          <button data-key="left" aria-label="Steer left"></button
+          ><button data-key="right" aria-label="Steer right"></button>
+        </div>
+        <div class="row">
+          <button data-key="boost" aria-label="Boost"></button
+          ><button data-key="brake" aria-label="Brake"></button
+          ><button data-key="gas" aria-label="Gas"></button>
+        </div>
+      </footer>
+    </main>
+    <div id="cover" hidden>
+      <section>
+        <button id="close" aria-label="Close"></button>
+        <div id="panel"></div>
+      </section>
+    </div>
+    <script src="game.js"></script>
+  </body>
+</html>

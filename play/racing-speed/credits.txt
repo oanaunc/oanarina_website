@@ -1,6 +1,6 @@
 Racing Speed • Oana Rinaldi
 
-Original vehicle geometry generated with tools/cars.py in Blender. Environments combine procedural geometry, original graphics and CC0 Poly Haven photography. The game synthesizes audio locally.
+Environments combine procedural geometry, original graphics and CC0 Poly Haven models, textures and photography. The game synthesizes audio locally.
 
 https://polyhaven.com/a/qwantani_sunset
 https://polyhaven.com/a/alps_field
@@ -11,9 +11,142 @@ https://polyhaven.com/a/rock_face_03
 https://polyhaven.com/a/grass_ground
 https://polyhaven.com/a/snow_02
 
-Three.js and Barlow license texts are bundled in credits.txt.
 https://polyhaven.com/a/qwantani_night_puresky
 https://polyhaven.com/a/sunset_forest
+
+https://polyhaven.com/a/coastal_cliff_01
+https://polyhaven.com/a/flower_gazania
+https://polyhaven.com/a/wild_rooibos_bush
+https://polyhaven.com/a/street_lamp_02
+https://polyhaven.com/a/grass_medium_01
+https://polyhaven.com/a/rock_moss_set_01
+https://polyhaven.com/a/fir_tree_01
+https://polyhaven.com/a/concrete_panels
+https://polyhaven.com/a/qwantani_dusk_2_puresky
+https://polyhaven.com/a/horn-koppe_snow
+
+Three.js, meshoptimizer and Barlow license texts are bundled in credits.txt.
+
+Vehicle credits for the development build
+
+Changes include alignment to the road, animation pivots, custom paint, game lighting, texture conversion, compression and reduced detail for traffic. Names in the garage and vehicle performance are fictional. Each credit pairs the in-game name with the original title and creator.
+
+Vespera · FREE Ai based ConceptCar 050 public domain (CC0) by unityfan777
+https://sketchfab.com/3d-models/free-ai-based-conceptcar-050-public-domain-cc0-3f7a98a53efe48068adddf0c0f3ddbae
+Free Standard on Sketchfab · https://sketchfab.com/licenses · artist also states CC0
+
+Corvino R · 2026 Kralzfiller Trackday V10 by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/2026-kralzfiller-trackday-v10-d486b2662d314db8b5afc71bd1488c3c
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Alabastro · Kralzfiller Intercollecto Intercorrência GTR by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/kralzfiller-intercollecto-intercorrencia-gtr-b98d1e5281f04025a06617b9b534e061
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Sirea GT · Type 4 by Jorgeferrer
+https://blendswap.com/blend/33230
+CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Tempesta S · Kralzfiller Bicktacollecto Trackday Supersport by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/kralzfiller-bicktacollecto-trackday-supersport-a02acd75e3cb4813a0f5ea79c6fec9a7
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Nerofilo · 2026 Kralzfiller Vendettacollecto SVT.50R Evo II by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/2026-kralzfiller-vendettacollecto-svt50r-evo-ii-a816f59a4a88406cb9783a8e12e6f02c
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Scarlatta · 2026 Kralzfiller Trackday Evo Êxctessiôneé by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/2026-kralzfiller-trackday-evo-exctessionee-1ff53e5d1be2416098071e42a91a42ea
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Kestrel LM · 2026 Kralzfiller Oxeontrocollecto XSR Èspectraul by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/2026-kralzfiller-oxeontrocollecto-xsr-espectraul-1044aee9457c4245b95c6f3877c82af1
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Umbra IX · Kralzfiller Oxeontrocollecto XSR Oprettòrium by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/kralzfiller-oxeontrocollecto-xsr-oprettorium-61502e501b85485dae3fa5a2cbb6aa7b
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Bellacosta · Orion Skylark GT by dark_igorek
+https://sketchfab.com/3d-models/orion-skylark-gt-b1cc3110ed6e41248b0ccadb28e41e54
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Orovento · 2026 Kralzfiller Leptocollecto DLR LM project by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/2026-kralzfiller-leptocollecto-dlr-lm-project-6717d730e5324f348e9712b4a534da79
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Petalo RS · Kralzfiller IC20 Evorevoluzioneé by Qwertyazzertyx
+https://sketchfab.com/3d-models/kralzfiller-ic20-evorevoluzionee-3ba875dac3e24b50b616d7c134b2862f
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Braciere · 2026 Kralzfiller Project Deoversity Aeromaxx by Tyler_Dave · Design credits include Qwertyazzertyx
+https://sketchfab.com/3d-models/2026-kralzfiller-project-deoversity-aeromaxx-e8900d76bba64627a97144f340db17dd
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Azzurra X · Kralzfiller Bicktacollecto TSS Nassaurux Edition by Qwertyazzertyx
+https://sketchfab.com/3d-models/kralzfiller-bicktacollecto-tss-nassaurux-edition-e151d8d04b184e59aea11c75d16e0c1a
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Aliseo 16 · Furai Eclipse GT-W16 by fiendishfarlander76
+https://sketchfab.com/3d-models/furai-eclipse-gt-w16-c4c7c8381b6244af8ba221ec843c1758
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Viola Nera · Kralzfiller Authocollecto LT XSR Hyperspecialeé by Qwertyazzertyx
+https://sketchfab.com/3d-models/kralzfiller-authocollecto-lt-xsr-hyperspecialee-e195a8f833b54fa8a7ba1fb8caeeb6a5
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Solstice LT · im back!!!  (finally) by Qwertyazzertyx
+https://sketchfab.com/3d-models/im-back-finally-7b5c2f3741d2464b873bb4f7163e208c
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Auric XII · Kralzfiller Authoollecto XSR Finaleé by Qwertyazzertyx
+https://sketchfab.com/3d-models/kralzfiller-authoollecto-xsr-finalee-fbef1654c836417facd6676b214c997c
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Additional scenery
+
+Broadleaf geometry and leaf atlases were adapted in Blender for instanced roadside vegetation.
+https://polyhaven.com/a/island_tree_02
+https://polyhaven.com/a/island_tree_03
+https://polyhaven.com/a/tree_small_02
+
+Daylight and storm skies
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+https://polyhaven.com/a/kloofendal_overcast_puresky
+https://polyhaven.com/license
+
+Additional CC0 materials and street furniture. Textures were resized, models simplified for roadside placement and pivots adjusted.
+https://polyhaven.com/a/concrete_road_barrier_02
+https://polyhaven.com/a/fire_hydrant
+https://polyhaven.com/a/utility_box_01
+https://polyhaven.com/a/painted_wooden_bench
+https://polyhaven.com/a/planter_box_02
+https://polyhaven.com/a/street_lamp_01
+https://polyhaven.com/a/shrub_02
+https://polyhaven.com/a/shrub_03
+https://polyhaven.com/a/flower_heliophila
+https://polyhaven.com/a/modular_electricity_poles
+https://polyhaven.com/a/modular_chainlink_fence
+https://polyhaven.com/a/asphalt_track
+https://polyhaven.com/a/flower_scattered_gravel
+https://polyhaven.com/a/aerial_grass_rock
+https://polyhaven.com/a/forest_ground_04
+https://polyhaven.com/a/dark_brick_wall
+https://polyhaven.com/a/aerial_rocks_02
+https://polyhaven.com/a/asphalt_snow
+https://polyhaven.com/a/gravelly_sand
+
+Original artwork made for Racing Speed with OpenAI image generation
+
+The generated texture sheet assets/industrial.png supplies warehouse windows, factory cladding, loading doors and lantern shopfronts. The Pulse city art uses assets/pulse.png for the sixteen signs and assets/entrances.png for storefronts. Generated port panoramas in assets/port-day.png and assets/port-night.png wrap around the daylight and night districts behind the 3D skyline. The distant winter panorama uses assets/alpine.png behind the terrain mesh. These images were generated from original descriptions. The mark and name review before commercial release includes signs and vehicle liveries. The reference screenshots and design studies stay outside the app.
+
+The circuit index background in assets/relief.jpg is original generated artwork made with OpenAI image generation. It illustrates the regions. The local map lines come from the simulation. All 12 instrumental cues in src/score.js use locally synthesized notes and percussion.
+
+The garage and road models retain the credited bodies. Conversion adjusts wheel pivots, paint masks and material assignments. Exterior lettering was omitted from several wings and rear panels. Some trim and tyre materials were replaced. The creator and original model credits are retained here. Racing Speed adds six sets of aerodynamic wheel faces, contact shadows and rain spray at runtime.
+
+The twenty panoramas in assets/reflections are in-engine captures of the circuits using the scenery, signs and sky textures credited above. They supply local reflections on paint and glazing. The moving petal field, packed snow and tyre marks are rendered procedurally.
+
+Solana Bay uses assets/solana.png, an original horizon generated with OpenAI image generation. The headland, sailing yachts and motorboats are original procedural geometry in src/coast.js and src/boats.js. The windows in Skyline use the existing daylight port panorama and procedural interiors.
 
 
 The MIT License
@@ -227,3 +360,26 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2016-2026 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
