@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-13",
+  "slug": "sketch-the-rhythm-of-a-facade",
+  "title": "Sketch the rhythm of a street facade",
+  "category": "Architecture",
+  "description": "Draw the windows, the spaces between them and the one opening that changes the pattern.",
+  "image": "sketch-the-rhythm-of-a-facade.webp",
+  "alt": "Two rows of sage-framed windows repeat above a dark green arched door in an ochre brick facade.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Find one face of the building",
+      "paragraphs": [
+        "On a familiar street, pick one building you can look at safely from across the pavement. A row of windows above a shop or a small brick townhouse is enough. Find a position where you can see the front nearly straight on. Notice the building’s edges and the line where it meets the pavement before you look at any one window.",
+        "Draw those edges and the main horizontal lines on paper. This is a quick observation sketch. An architectural elevation, as the City Tech drawing guide explains, is a scaled view of one face of a building. Borrow its straight-on viewpoint for this exercise and use a familiar feature such as the width of one window to estimate the other proportions."
+      ]
+    },
+    {
+      "heading": "Draw the spaces between the windows",
+      "paragraphs": [
+        "Pick one row of windows and mark their centers with small dots. Draw each opening as a plain rectangle. Look at the brick or stone between one window and the next. Is that space about as wide as a window, or closer to half? Adjust the rectangles until the gaps look like the ones you see.",
+        "Draw a light line across the tops of the windows and a second one along their sills. Now compare that row with the floor above. The upper windows might share the same center lines even when they are shorter. A faint vertical pencil line through each pair lets you see the alignment in one glance."
+      ]
+    },
+    {
+      "heading": "Find the change at street level",
+      "paragraphs": [
+        "Mark where the pattern breaks. A tall arched doorway might sit between two upper windows, or a shopfront might span the width of several. On the ochre facade in the illustration, the regular upper grid gives way to a lower window, a wide arch and a stretch of plain brick. Shade the opening that drew your eye first.",
+        "Make one more thumbnail beside the first and draw that door as a rectangle. Then compare the two sketches at arm’s length. Did changing the top of the door alter how quickly you found the entrance? The comparison gives you something specific to look for on the next building."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "New York City College of Technology · Architectural drawings guide",
+      "url": "https://openlab.citytech.cuny.edu/christo-arch1101-spring2022/files/2021/09/Architectural-Drawings_Plan-Section-Elevation.pdf#page=6"
+    }
+  ],
+  "app": {
+    "name": "Oanarina Archi Tool",
+    "description": "Redraw your street sketch with lines and rectangles in the 2D drafting workspace. Use layers to keep the guide lines separate from the openings. The app is free for Mac and Windows.",
+    "links": [
+      {
+        "label": "Mac and Windows downloads",
+        "url": "https://oanarinaldi.com/archi-tool.html"
+      },
+      {
+        "label": "Mac App Store",
+        "url": "https://apps.apple.com/de/app/oanarina-archi-tool/id6823133541?mt=12"
+      }
+    ]
+  },
+  "image_prompt": "Original landscape 3:2 editorial architecture photograph for Oanarina Journal, composed from a straight-on position facing one modest urban facade. A warm ochre brick townhouse against a flat grey winter sky, framed from sidewalk through cornice, with two upper rows of regularly spaced deep-set tall windows with sage-green frames, pale stone lintels and sills. On the ground floor a single dark green arched doorway rises higher than the nearby rectangular opening and stands out as the change of rhythm. The repetition and the doorway should read at once. Gentle winter sidelight emphasizes the shallow shadow around each opening. Carefully controlled verticals, calm surface texture, understated editorial colors, tighter subject grouped near the middle so it adapts well to portrait. A small amount of surrounding brick and bare twig at far left, no people, no ordinary cars, no legible letters, plaques, watermark, diagrams or logos.",
+  "image_revision_prompt": "Extend this landscape editorial architectural photograph fully edge to edge, replacing the large white margins at left and right with actual same-scene photographic details. The image must be a full-bleed natural 3:2 photograph with zero white borders or matting. Extend the visible brick and sidewalk and add slivers of slightly darker adjacent buildings, behind a small bare tree at left. Keep the central ochre facade, its two repeated rows of sage-framed rectangular windows, and the single dark green arched door exactly like the supplied image. No text or signs. Keep photographic perspective straight on. Maintain warm brick, pale brown stone, subtle winter light."
+}
