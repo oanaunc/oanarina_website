@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "slug": "keep-a-photo-notebook-of-dinners",
+  "title": "Keep a photo notebook of dinners you’d make again",
+  "category": "Food",
+  "description": "A quick photo and one cooking note can turn a good dinner into a weeknight idea you can find again.",
+  "image": "keep-a-photo-notebook-of-dinners.webp",
+  "alt": "A bowl of roasted squash, chickpeas and lemon yogurt sits beside an open notebook on a burgundy kitchen table.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Take the photo before you clear the table",
+      "paragraphs": [
+        "Some dinners are barely recipes. You open a tin of chickpeas, roast the last of the squash and stir lemon into yogurt. It tastes good, but a week later the details have blurred. Save one quick photo before you clear the table. Take it close enough to recognize the ingredients, then put the phone away and eat.",
+        "Create an album called “Make again.” Give each dinner a short name you could remember on a Tuesday, such as “squash and chickpeas” or “tomato toast.” Add the date if you like to cook by season. An overhead shot works well for a plate with several components. For a soup or a sandwich, try a lower angle to catch the things that would disappear from above."
+      ]
+    },
+    {
+      "heading": "Write the detail the photo can’t show",
+      "paragraphs": [
+        "Write down the one thing you’d do again. A picture of squash tells you little about the lemon zest in the yogurt, or that you roasted the squash on a separate tray so the chickpeas didn’t get buried under it. A useful note can be as short as “smoked paprika on the squash, lemon zest in the yogurt.”",
+        "If you want to change something, write it as a decision you can make while you cook. “Cut the wedges thinner” gives you more to work with than “improve the squash.” When dinner borrowed from a recipe, save its link alongside your note so you can find the starting point."
+      ]
+    },
+    {
+      "heading": "Look at your own dinners before you plan the next one",
+      "paragraphs": [
+        "The next time you need a weeknight idea, open your album before searching for a recipe. Look for an ingredient you already have, or a method you feel like repeating. A photo of roast squash might suggest using the same yogurt with carrots, or adding leftover chickpeas to toast.",
+        "Try keeping just three dinners at first. The album is doing its job if, after a long day, you can pick a meal and remember what made it worth cooking again."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "AI Meal Tracker",
+    "description": "If you also want a structured meal diary, AI Meal Tracker lets you log food by hand and save favorites to record again. Manual logging is free. Photo-based nutrition estimates require a paid Plus or Pro subscription.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-meal-food-tracker/id6788454875"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aimealtracker"
+      }
+    ]
+  },
+  "image_prompt": "Original full-bleed landscape 3:2 editorial food photograph for Oanarina Journal, composed with the main objects centered for companion portrait crops. An ordinary home-cooked dinner worth repeating: a shallow handmade ivory dish of roasted squash wedges and chickpeas with a few curly parsley leaves, and a tiny ceramic cup of lemon yogurt. To the side of the plate, in the central area, one open cream notebook with a few unobtrusive faint pencil marks that never resolve into letters and one graphite pencil. Deep plum and burgundy table linen, tactile matte natural material, winter side light from a kitchen window, one folded warm neutral napkin, three-quarter angle. The food looks real and imperfectly plated, with golden roast edges and distinct chickpeas. Modern independent food magazine, rich restrained palette, ample context around the main objects. No people, hands, phone, logos, legible text, charts, watermark, decorative border or matting."
+}
