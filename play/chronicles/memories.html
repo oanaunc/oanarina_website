@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101312">
+  <title>Chronicles of the Thirteenth Bell</title>
+  <meta name="description" content="Play a hidden-object mystery in six enchanted places. Find a forgotten ferryman, solve the old bell’s puzzles and choose how the town remembers.">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/memories-CbqkWPVj.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/sound-TMSrmt22.js">
+  <link rel="stylesheet" crossorigin href="./assets/memories-hbLc-liZ.css">
+</head>
+<body>
+  <main>
+    <canvas id="world" aria-label="Search the scene. Drag to pan and pinch or scroll to zoom."></canvas>
+    <header>
+      <button id="menu">Menu</button>
+      <strong id="place"></strong>
+      <button id="map">Map</button>
+      <button id="sound">Sound</button>
+    </header>
+    <output id="message" aria-live="polite"></output>
+    <footer>
+      <button id="zoom" aria-label="Zoom or reset view">Zoom</button>
+      <div id="items"></div>
+      <button id="action" hidden>Puzzle</button>
+      <button id="hint">Hint</button>
+    </footer>
+    <dialog aria-labelledby="heading">
+      <article>
+        <canvas id="portrait" hidden></canvas>
+        <section>
+          <small id="label"></small>
+          <h1 id="heading"></h1>
+          <p id="prose"></p>
+          <div id="board"></div>
+          <p id="status" role="status"></p>
+          <nav></nav>
+        </section>
+      </article>
+    </dialog>
+  </main>
+</body>
+</html>

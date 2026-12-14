@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101312">
+  <title>Chronicles of the Thirteenth Bell</title>
+  <meta name="description" content="Explore a lakeside kingdom as Mara, a clockmaker who wields time. Cast spells, fight wraiths and discover why the same day keeps returning.">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/game-rLU4oU-b.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/sound-TMSrmt22.js">
+  <link rel="stylesheet" crossorigin href="./assets/game-BJ5nw0OH.css">
+</head>
+<body>
+  <canvas id="realm" aria-label="Mara's adventure"></canvas>
+  <main hidden>
+    <div id="vitals">
+      <div id="seal"></div>
+      <div><meter id="life" min="0" max="100" value="100" aria-label="Health"></meter><meter id="mana" min="0" max="100" value="100" aria-label="Magic"></meter><span id="rank"></span></div>
+    </div>
+    <div id="objective"><strong></strong><span></span></div>
+    <button id="journal">Journal <kbd>J</kbd></button>
+    <div id="foe" hidden><span></span><meter min="0" max="1" value="1" aria-label="Enemy health"></meter></div>
+    <output id="say" aria-live="polite"></output>
+    <div id="stick" aria-label="Move"><i></i></div>
+    <div id="actions">
+      <button id="dash">Dash <kbd>⇧</kbd></button>
+      <button id="heal">Heal <kbd>R</kbd></button>
+      <button id="frost">Frost <kbd>F</kbd></button>
+      <button id="bolt">Bolt <kbd>Space</kbd></button>
+    </div>
+    <button id="use" hidden></button>
+    <aside id="instructions">WASD to move · Drag to turn · Click to cast · E to interact</aside>
+  </main>
+  <dialog>
+    <article>
+      <img id="image" hidden alt="">
+      <section>
+        <small></small><h1></h1><p></p><nav></nav>
+      </section>
+    </article>
+  </dialog>
+  <div id="loading">Entering the lake district…</div>
+</body>
+</html>

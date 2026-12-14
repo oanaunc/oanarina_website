@@ -26,6 +26,13 @@
             item.after('<li><a href="racing-speed.html">Racing Speed</a></li>');
         }
     });
+    // Keep the Algorithms submenu consistent on pages with older navigation.
+    $('.classynav .dropdown a[href="racing-speed.html"]').each(function () {
+        var item = $(this).closest('li');
+        if (!item.siblings().find('a[href="play/chronicles/"]').length) {
+            item.after('<li><a href="play/chronicles/">Chronicles of the Thirteenth Bell</a></li>');
+        }
+    });
     if ($.fn.classyNav) {
         $('#oneMusicNav').classyNav();
     }
