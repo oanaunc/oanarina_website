@@ -370,6 +370,13 @@ section p {
   );
   text-shadow: 0 1px 5px #0b101a91;
 }
+#race[aria-busy] > :not(#toast) {
+  visibility: hidden;
+}
+#race[aria-busy] #toast {
+  top: 45%;
+  white-space: nowrap;
+}
 #race header {
   align-items: flex-start;
 }
@@ -1111,7 +1118,7 @@ section:has(#itinerary) {
     max-width: 90vw;
   }
   #garage #spec {
-    top: calc(var(--v) + 8.3vh);
+    top: calc(max(var(--v), env(safe-area-inset-top)) + max(50px, 7vh));
     transform: none;
   }
   #garage #colors {
@@ -1635,6 +1642,18 @@ section:has(#itinerary) {
   border: 1px solid color-mix(in srgb, var(--signal) 53%, transparent);
   color: var(--signal-light);
   padding-inline: 14px;
+}
+#rotateScreen {
+  min-width: max(44px, 6.4vh);
+  min-height: 44px;
+}
+@media (orientation: portrait) and (max-width: 500px) {
+  #garage header .row {
+    gap: 1.5vw;
+  }
+  #garage .logo {
+    font-size: min(5.2vw, 23px);
+  }
 }
 @media (max-width: 740px) {
   #race .line {
