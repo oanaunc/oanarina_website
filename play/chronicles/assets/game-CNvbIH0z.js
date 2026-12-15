@@ -727,10 +727,46 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
       #endif
       ${Br[o]||``}
       ${Hr(o)}
+      // The scans still contain the studio's one-sided key outside the
+      // frontal projection. Match cheek pigment through the side plane
+      // before applying district lighting, down to the angle of the jaw.
+      float cheekSide=0.;
+      #ifndef MARA
+        float cheekDepth=restPoint.z-facePlane;
+        float lateral=abs(offset.x);
+        float cheekEdgeMask=max(smoothstep(27.,54.,lateral),1.-smoothstep(-4.,23.,cheekDepth));
+        float skinSide=cheekEdgeMask*smoothstep(15.,36.,lateral)*smoothstep(-117.,-85.,offset.y)
+          *(1.-smoothstep(-12.,15.,offset.y))*smoothstep(-72.,-34.,cheekDepth);
+        ${o===`Della`?`
+          // Della's right cheek was in deep shade at capture. Fade
+          // into the upper neck below her earring, clear of the collar.
+          float throatSide=smoothstep(14.,42.,-offset.x)*smoothstep(-146.,-103.,offset.y)
+            *(1.-smoothstep(-92.,-63.,offset.y))*smoothstep(-83.,-47.,cheekDepth)
+            *smoothstep(.005,.032,diffuseColor.r-diffuseColor.b);
+          skinSide=max(skinSide,throatSide*.42);
+          skinSide*=1.-smoothstep(67.,78.,lateral);
+          skinSide*=1.-.56*smoothstep(18.,51.,offset.x);
+        `:o===`Linn`?`
+          skinSide*=smoothstep(8.,45.,restPoint.z)*(1.-smoothstep(63.,78.,lateral))
+            *smoothstep(.005,.025,diffuseColor.r-diffuseColor.b)*smoothstep(-97.,-74.,offset.y);
+        `:o===`Ves`?`
+          skinSide*=(1.-smoothstep(58.,69.,lateral))*smoothstep(.004,.023,diffuseColor.r-diffuseColor.b)
+            *smoothstep(-101.,-79.,offset.y+.41*min(0.,cheekDepth));
+        `:o===`Remy`?`
+          skinSide*=smoothstep(-47.,-20.,offset.y)*(1.-smoothstep(54.,73.,lateral));
+        `:o===`Ivo`?`
+          skinSide*=smoothstep(-68.,-31.,offset.y)*(1.-smoothstep(64.,83.,lateral))*.56;
+        `:``}
+        cheekSide=skinSide*(1.-max(repair,max(oral,cornea)));
+        float pigmentValue=dot(diffuseColor.rgb,vec3(.29,.55,.16));
+        float contrast=clamp(sqrt(max(0.,pigmentValue)/(lidTone.g*1.35))-.65,-.45,.75);
+        vec3 evenTone=lidTone*vec3(1.03,1.08,1.035)*(1.+.26*contrast);
+        diffuseColor.rgb=mix(diffuseColor.rgb,evenTone,cheekSide*.94);
+      #endif
     `),e.fragmentShader=e.fragmentShader.replace(`#include <normal_fragment_maps>`,`
       vec3 surfaceNormal=normal;
       #include <normal_fragment_maps>
-      normal=normalize(mix(normal,surfaceNormal,.93*faceWeight));
+      normal=normalize(mix(normal,surfaceNormal,max(.93*faceWeight,.87*cheekSide)));
       roughnessFactor=mix(roughnessFactor,.63+.34*cornea-.12*lipSheen,faceWeight);
       roughnessFactor=mix(roughnessFactor,.72,repair);
       normal=normalize(mix(normal,surfaceNormal,.91*repair));
@@ -788,7 +824,7 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
       #ifdef VILLAGER
         // Anchor skin and lip detail to the undeformed scan. Preserve
         // the eye film and the moving outline of the mouth at every pose.
-        float flesh=faceWeight*(1.-max(repair,max(cornea,oral)));
+        float flesh=max(cheekSide,faceWeight)*(1.-max(repair,max(cornea,oral)));
         vec2 stubble=(offset+restPoint.z*vec2(.34,-.16))/23.;
         vec3 pore=texture2D(pores,stubble).rgb-.502;
         vec2 mouthPoint=relativeTo(restPoint,lipLine);
@@ -802,7 +838,7 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
           roughnessFactor-=.054*flesh;
         #endif
         normal=normalize(normal+flesh*(rightAxis*slopes.x+upAxis*slopes.y));
-        diffuseColor.rgb*=1.+flesh*(.36*pore.z+.029*striation);
+        diffuseColor.rgb*=1.+flesh*((.36+.56*cheekSide)*pore.z+.029*striation);
         roughnessFactor+=flesh*(.13*pore.z-.074*bow);
         // Keep the soft reflection broken across the wet lower lip.
         sheen+=lipSheen*(.029+.019*striation)*flesh;
@@ -811,7 +847,8 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         normal=normalize(mix(normal,surfaceNormal,.91*mass));
         roughnessFactor=mix(roughnessFactor,.88,mass);
       `:``}
-      metalnessFactor*=1.-max(faceWeight,repair);
+      roughnessFactor=mix(roughnessFactor,.64,cheekSide);
+      metalnessFactor*=1.-max(cheekSide,max(faceWeight,repair));
     `).replace(`#include <opaque_fragment>`,`
       // Remove the scan's hard varnish from the eyes. Tear-film reflections
       // already include the curve of the iris and the angle of the camera.
@@ -866,6 +903,7 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         outgoingLight+=vec3(.004,.003,.003)*faceWeight*cornea;
         outgoingLight+=vec3(.35,.47,.56)*faceWeight*cornea*sheen;
       #endif
+      outgoingLight+=diffuseColor.rgb*cheekSide*(1.-faceWeight)*vec3(.155,.135,.135);
       #include <opaque_fragment>
     `)};let S=e=>{_.set(e.open,e.shape,e.brow,+(l===jr.Mara)),y.set(e.smile??0,e.inner??0,e.squint??0,0),v.set(e.blink,e.gaze,e.lift,.42)};return Ur.set(e,S),S}var z=e=>e<=0?0:e>=1?1:e*e*(3-2*e);function Kr(e,t=0,n,r){let i=[],a=0,o;for(let[t]of e.toLowerCase().matchAll(/[aeiouy]+|[bmp]+|[.,!?…;:]+|./g)){let e=/[aeiouy]/.test(t),n=/[ou]/.test(t),r=/[.,!?…;:]/.test(t),s=r?t===`,`?3.5:5:e?2.36:t===` `?.56:1,c=r||/[bmp]/.test(t)?0:e?/[a]/.test(t)?.96:n?.74:.55:.125,l=n?1:e?-.38:0;r&&a>9&&o===void 0&&(o=a+s*.4),i.push({t:a+s*.48,open:c,shape:l}),a+=s}n??=Math.max(1.05,a*.044);let s=n/(a+2);for(let e of i)e.t=(e.t+1)*s;i.unshift({t:0,open:0,shape:0}),i.push({t:n,open:0,shape:0});let c=e.endsWith(`?`);return{start:t,duration:n,cues:i,question:c,mood:r??(c?`ask`:`plain`),breath:o===void 0?null:(o+1)*s}}function qr(e,t=0,n,r=1){let i=e+t,a=e=>z((e+.087)/.081)*(1-z((e-.027)/.146)),o=i%13.76,s=a(o-2.77)+a(o-6.64)+.68*a(o-7.06)+a(o-12.31),c={blink:s,gaze:.67*Math.tanh(Math.sin(i*2.15)*12)+.36*Math.tanh(Math.sin(i*3.1)*12),lift:.31*Math.sin(i*1.72),open:0,shape:0,nod:0,brow:0,lean:0,smile:0,inner:0,squint:0,aside:0};if(!n)return c;let l=e-n.start,{duration:u,cues:d,question:f}=n;if(l<=0||l>=u)return c;let p=d.findIndex(e=>e.t>l),m=d[p-1],h=d[p],g=z((l-m.t)/(h.t-m.t));c.open=m.open+(h.open-m.open)*g,c.shape=m.shape+(h.shape-m.shape)*g;let _=z(l/.27),v=z((u-l)/.35),y=f?z((l-u+.94)/.53):0,b=n.beats?n.beats.reduce((e,t)=>Math.max(e,z((l-t+.18)/.21)*z((t+.32-l)/.29)),0)*1.5-.55:Math.sin(4.4*l+.64*Math.sin(l*2.75));c.nod=_*v*(.032*b-.076*y),c.brow=_*v*(.31+.24*b+.55*y),c.lean=_*v*(.66+.34*Math.cos(2.42*l));let x=_*v,S=n.breath==null?0:z((l-n.breath+.24)/.16)*(1-z((l-n.breath-.12)/.28));switch(n.mood){case`worried`:c.inner=x*(.67+.26*S),c.smile=-.56*x,c.aside=-1.24*S*x,c.nod+=.046*S*x,c.squint=x*(.17+.29*S);break;case`warm`:c.smile=x*(.81+.15*b),c.inner=.16*x,c.squint=.41*x;break;case`guarded`:c.inner=-.53*x,c.squint=.57*x,c.aside=.74*S*x;break;case`ask`:c.inner=(.36+.45*y)*x,c.smile=-.31*x,c.squint=.2*x}if(n.file===`tomorrow`){let e=z((l-1.74)/.61)*z((3.45-l)/.41),t=z((l-3.66)/.74)*z((5.48-l)/.62),n=z((l-8.13)/.8)*v;c.smile+=1.02*e+.74*n,c.inner+=.24*n,c.nod+=.123*t-.043*n,c.aside+=1.36*t,c.turn=-.195*t,c.blink=Math.max(s,a(l-4.91),a(l-8.23))}if(n.file===`upstream`){let e=z((l-.36)/.75)*z((4.55-l)/.52);c.nod+=.113*e,c.aside+=1.36*e,c.turn=.156*e,c.shoulders=.102*e,c.smile+=.44*z((l-4.1)/.92)*v}if(n.file===`afloat`){let e=z((l-.36)/.75);c.smile*=1-1.42*e,c.inner+=.63*e*x,c.lean+=.41*z((l-1.89)/.32)*v}if(n.file===`old-channel`){let e=z((l-2.06)/.52)*z((4.25-l)/.62);c.smile*=.19,c.aside-=1.26*e,c.nod+=.113*e,c.inner+=.41*x,c.blink=Math.max(s,a(l-3.85)),c.lean+=.49*z((l-4)/.86)*v}if(n.file===`northwest`||n.file===`glass-lens`){let e=n.file===`northwest`?4.7:2.72,t=Math.max(-1,Math.min(1,r/1.1)),i=z((l-.18)/.21)*z((e-.42-l)/.28),o=z((l-.32)/.72)*z((e-l)/.8);c.turn=.61*t*o,c.shoulders=.15*t*o,c.focus=t*(4.1*i-1.42*o),c.nod-=.065*o,c.blink=Math.max(s,a(l-e+.56))}if(n.file===`take-crown`){let e=z((l-3.84)/.57)*z((7.07-l)/.66);c.turn=-.13*e,c.nod+=.23*e,c.aside=-3.87*z((l-3.64)/.2)*z((6.82-l)/.41),c.lean+=.76*e,c.inner+=.52*e,c.blink=Math.max(s,a(l-3.85))}if(n.file===`your-promise`){let e=z((l-6.57)/.78)*v;c.inner+=.93*e,c.nod+=.079*e,c.lean+=.62*e,c.squint*=1-.83*e,c.blink=Math.max(s,a(l-7.31))}if(n.file===`mill-key`){let e=z((l-2.46)/.51)*z((6.41-l)/.44),t=z((l-.17)/.54)*z((3.41-l)/.83);c.nod+=.176*e-.047*t,c.brow+=.52*t,c.smile*=.48+.85*t,c.lean+=.63*e,c.turn=.13*e,c.aside=-3.6*z((l-2.27)/.2)*z((6.5-l)/.51),c.blink=Math.max(s,a(l-2.54),a(l-6.21))}if(n.file===`surge`||n.file===`home`||n.file===`lost-mill`){let e=n.file===`home`?2.74:1.04,t=z((l-e)/.46)*z((e+1.86-l)/.64)*x;c.turn=-.26*t,c.shoulders=-.082*t,c.nod+=.079*t,c.smile=-.57*x,c.inner+=.43*t,c.focus=-1.52*t,c.blink=Math.max(s,a(l-e-.31))}if(n.file===`window`||n.file===`mill-creaks`){let e=l-(n.file===`window`?2.31:3.85),t=Math.max(-1,Math.min(1,r/.97)),i=z((e-.15)/.76)*z((3.34-e)/.74);c.focus=t*(3.28*z(e/.18)*z((2.8-e)/.25)-1.21*i),c.turn=.35*i*t,c.shoulders=.082*i*t,c.blink=Math.max(s,a(e-.21))}if(n.file===`no-voice`||n.file===`pulls-cord`){let e=n.file===`no-voice`?1.02:1.75,t=z((l-e)/.41)*z((e+1.66-l)/.52);c.nod+=.124*t,c.blink=Math.max(s,a(l-e-.31)),c.aside+=1.17*t}if(n.file===`laughing`){let e=z((l-5.31)/.74)*v;c.smile*=.48+.92*e,c.squint+=.39*e,c.nod-=.053*e}if(n.file===`whistles`){let e=z((l-2.86)/.16)*z((4.63-l)/.21),t=z((l-2.96)/.57)*z((5.13-l)/.66),n=z((l-3.1)/.7)*z((5.36-l)/.82),i=Math.max(-1,Math.min(1,r/.97));c.grip=z((l-2.59)/.58)*z((5.94-l)/.8),c.turn=.468*i*t,c.shoulders=.112*i*n,c.focus=i*(4.32*e-1.6*t),c.nod+=.046*t,c.blink=Math.max(s,a(l-3.02));let o=z((l-5.22)/.48)*z((6.53-l)/.43);c.inner+=.27*o,c.nod-=.061*o,c.lean+=.32*o}if(n.file===`old-well`||n.file===`dance`){let e=z((l-.59)/.34)*z((1.91-l)/.52);c.grip=z((l-.28)/.55)*z((2.29-l)/.81),c.blink=Math.max(s,a(l-.93)),c.nod+=.086*e,c.aside+=.87*e;let t=z((l-(n.file===`dance`?4.51:6.42))/.81)*v;c.smile+=.61*t,c.squint+=.19*t}if(n.file===`coat`&&(c.grip=z((l-1.08)/.84)*z((3.96-l)/.66)),n.file===`birds`){c.grip=z((l-2.59)/.81)*z((5.39-l)/.91);let e=z((l-3.55)/1.08);c.smile*=1.22*e-.22,c.squint*=e,c.inner+=x*.54*(1-e)}return c}function Jr(e,t){let n=Math.max(-.26,Math.min(.26,t)),r=e.nod+.7*n;return{...e,nod:r,listening:!0,gaze:e.gaze*.36+(e.focus??0),lift:e.lift*.45+12*Math.sin(r-n)+e.aside}}function Yr(e,t,n,r=0){let i=qr(e);if(!t)return Jr(i,n);let a=e-t.start,o=z(a/.48)*z((t.duration-a)/.52),s=t.mood===`worried`?1:t.mood===`guarded`?.62:0;if(i.inner=o*s*.41,i.smile=o*(t.mood===`warm`?.36:-.37*s),i.squint=o*(t.mood===`guarded`?.47:.09),i.lean=o*.23,(t.file===`old-well`||t.file===`dance`)&&(i.nod+=.049*z((a-1.09)/.34)*z((1.87-a)/.37),i.smile+=.39*o*z((a-5.67)/1.14)),t.file===`two-cups`){let e=z((a-6.94)/.74)*z((9.72-a)/.5);i.blink=Math.max(i.blink,z((a-7.22)/.052)*z((7.47-a)/.139)),n+=.15*e,i.inner+=.44*e,i.smile-=.32*e}else if(t.file===`note-late`){let e=z((a-5.36)/1.07)*o;i.nod+=.051*z((a-6.23)/.33)*z((7.16-a)/.38),i.smile=.86*e,i.squint+=.38*e}else if(t.file===`old-channel`||t.file===`afloat`){let e=t.file===`old-channel`?z((a-1.78)/.73)*z((4.36-a)/.58):0;i.smile=-.36*o,i.inner=.75*o,i.brow=.32*e,i.lean-=.44*e,i.blink=Math.max(i.blink,z((a-2.52)/.062)*z((2.77-a)/.14)),n+=.153*z((a-2.44)/.41)*z((3.91-a)/.45)*e}else if(t.file===`upstream`||t.file===`right-key`){let e=t.file===`upstream`,r=a-(e?5.29:3.06),o=z(r/.48)*z((1.91-r)/.38),s=o*z((r-.22)/.31)*z((1.47-r)/.53);i.smile+=(e?.94:-.46)*o,i.inner+=.47*o,i.squint+=(e?.38:-.13)*o,i.aside=-.82*s,i.nod+=.088*s,n+=.13*s}else if(t.file===`your-promise`){let e=z((a-.57)/.63)*z((3.86-a)/.97),t=z((a-1.58)/.44)*z((3.47-a)/.38);i.inner+=.56*e,i.squint*=1-e,i.brow=.78*e,i.lean-=1.1*e,i.nod-=.063*e,i.aside=-1.42*t,n+=.236*t,i.blink=Math.max(i.blink,z((a-1.65)/.069)*z((1.91-a)/.14))}else if(t.file===`coat`){let e=z((a-5.73)/.69)*z((8.96-a)/.88),t=z((a-6.58)/.57),o=Math.max(r,e*(1-t));i.inner+=.68*e,i.brow=.52*e,i.smile-=.49*e,i.lean+=.58*e,i.nod+=.063*e*(1-t)-.068*e*t,i.aside=-1.24*o-.62*e*(1-t),i.blink=Math.max(i.blink,z((a-6.66)/.078)*z((6.91-a)/.134)),n+=.266*o}else if(t.file===`birds`){let e=z((a-4.02)/1.49);i.inner+=.58*o*(1-e),i.smile=o*(.88*e-.42),i.squint+=.36*e*o,i.nod+=.052*z((a-6.52)/.36)*z((7.42-a)/.44),n+=.26*r}else t.file===`route`&&(i.nod+=.088*z((a-5.62)/.33)*z((6.47-a)/.48));return Jr(i,n)}var Xr=Sr(),Zr={value:0},Qr={value:new D},$r={value:new D};function ei(e){e.uniforms.guide={value:Xr.offsets},e.uniforms.moment=Zr,e.uniforms.restFall=$r,e.vertexShader=`uniform mat4 restFall; uniform float moment; uniform vec3 guide[27];
 `+e.vertexShader.replace(`#include <begin_vertex>`,`
