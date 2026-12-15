@@ -286,6 +286,17 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
    float corner=smoothstep(.35,1.,abs(u));
    vec3 pearl=mix(vec3(.31,.28,.249),vec3(.327,.103,.08),duct);
    pearl*=1.-.51*corner;
+   #ifdef VILLAGER
+     // The whites curve away under the lids. A warm inner corner and the
+     // faint shadow of the limbus keep them from reading as a flat disk.
+     float sclera=smoothstep(.87,1.56,r);
+     float vein=abs(q.y-.49*q.x*signX-.55*sin(q.x*1.14)-4.5);
+     pearl*=mix(vec3(.71,.71,.76),vec3(.92,.82,.84),sclera);
+     pearl*=1.-vec3(.02,.18,.13)*sclera*(1.-smoothstep(.07,.32,vein));
+     iris*=1.16-.17*fibres;
+     float halo=smoothstep(.32,.68,r)*(1.-smoothstep(.67,.94,r));
+     iris+=irisTone*halo*max(0.,-.1-.132*gaze.y)*.45;
+   #endif
    vec3 globe=mix(iris,pearl,smoothstep(.91,1.065,r));
    globe*=.19+.78*smoothstep(-.27,5.75,upper-q.y);
    globe*=.66+.34*smoothstep(-.24,2.1,q.y-lower);
@@ -294,6 +305,16 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
    // reflection under the upper lid and let the lower tear line catch light.
    vec2 spec=gaze-vec2(-1.85,1.77)-viewpoint*4.86;
    spec.y+=.092*spec.x*spec.x;
+   #ifdef VILLAGER
+     // Ray to a small bright patch of sky. The reflection travels across
+     // both eyes as the actor turns relative to the district's key light.
+     #if NUM_DIR_LIGHTS > 0
+       vec3 sunDirection=directionalLights[0].direction;
+       spec-=vec2(dot(rightAxis,sunDirection),dot(upAxis,sunDirection))*vec2(1.38,.73);
+       spec.y+=1.24;
+     #endif
+     spec.x+=.39*signX;
+   #endif
    float sky=1.-smoothstep(.23,1.,length(spec*vec2(.21,.76)));
    float glint=1.-smoothstep(.19,1.11,length(spec));
    float pin=1.-smoothstep(.13,.62,length(spec-vec2(2.06,.36)));
@@ -331,6 +352,14 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
    #ifdef VILLAGER
      // The water line stays just outside the white of the eye. Raise
      // the roll of the lid and let it flatten against the cheek on a blink.
+     // A broken reflection, with the brightest point on the edge of the
+     // opening. Cut off the highlight under the upper lashes.
+     float strip=length((spec+vec2(.55,.21))*vec2(.34,1.85));
+     float canopy=(1.-smoothstep(.19,1.12,strip))*(.51+.27*cos(3.2*spec.x));
+     float teardrop=1.-smoothstep(.18,.83,length((spec-vec2(.38,-.31))*vec2(1.17,1.)));
+     sheen=wet*((.54*teardrop+.104*pin+.157*canopy+.041*sky)
+        *smoothstep(.01,.94,upper-q.y)+.066*rim);
+     sheen+=dome*water*(.027+.024*cos(q.x*1.32))*(1.-blink);
      float rimDistance=q.y-lower;
      float foldHeight=q.y-upper;
      float hood=smoothstep(.04,2.1,foldHeight)*(1.-smoothstep(2.1,5.9,foldHeight));
@@ -342,7 +371,19 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
      float bag=exp(-.38*(rimDistance+2.56)*(rimDistance+2.56));
      lidSlope=dome*(.24*hood-.26*creaseDepth+.22*bag-.25*margin)*(1.-.71*blink);
      sheen+=.032*margin*dome*(1.-blink);
-     stroke*=.86;
+     #ifdef SCULPT
+       // Let the sitter's own socket and fine lines show at the edge of
+       // the lid. Keep the centre fully procedural for speech and blinks.
+       float orbital=smoothstep(3.6,10.6,abs(q.y))*(1.-.84*blink);
+       lid=mix(lid,diffuseColor.rgb,.52*orbital);
+       float roll=exp(-pow(abs(rimDistance+1.48),2.)*.86);
+       lid*=1.+dome*(.19*roll-.14*bag);
+       lidSlope+=dome*.13*(roll-bag);
+       float taper=1.-smoothstep(.4,1.12,abs(u));
+       float meniscus=1.-smoothstep(.09,.48,abs(rimDistance+.25));
+       sheen+=.048*meniscus*taper*(1.-blink);
+     #endif
+     stroke*=.74;
    #endif
    float lash=(1.-smoothstep(stroke,stroke+.81,abs(q.y-upper-.35)))
        *smoothstep(-1.07,-.38,u)*(1.-smoothstep(.83,1.13,u));
@@ -519,7 +560,12 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
     float parting=abs(hp.x-8.-.28*(hp.z-112.));
     float crownLine=1632.-1.21*parting-.56*max(0.,62.-hp.z);
     float mass=smoothstep(max(1537.,crownLine-6.),max(1551.,crownLine+5.),hp.y);
-    float leftLock=smoothstep(118.,126.,hp.z)*smoothstep(1560.,1570.,hp.y)*smoothstep(8.,20.,-hp.x);
+    // The overlap at Linn's left temple turns underneath her swept lock.
+    // Carry auburn fibres around the return, stopping before the brow.
+    float leftLock=smoothstep(101.,115.,hp.z)*smoothstep(1547.,1562.,hp.y)*smoothstep(11.,27.,-hp.x);
+    float turn=smoothstep(24.,38.,-hp.x)*smoothstep(1541.,1556.,hp.y)
+      *smoothstep(82.,99.,hp.z);
+    leftLock=max(leftLock,turn);
     mass=max(max(leftLock,curl),max(underEar,mass));
     mass=max(mass,smoothstep(60.,76.,-hp.x)*smoothstep(1497.,1509.,hp.y)*smoothstep(-2.,23.,hp.z));
     vec3 baseColour=vec3(.081,.031,.016);
@@ -594,6 +640,9 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         *(1.-smoothstep(34.,59.,offset.y));
       float lidSlope=0.;
       float sheen=0.,cornea=0.,lipSheen=0.,repair=0.,oral=0.;
+      #if defined(SCULPT) && defined(VILLAGER)
+        vec2 fineSlope=vec2(0.);
+      #endif
       #ifdef SCULPT
         vec2 gradient=vec2(0.);
         float skinGloss=0.;
@@ -605,14 +654,26 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         vec2 uv=vec2(256.5,211.5)+offset*vec2(2.5,-2.5);
         uv=(uv/512.+vec2(${u%3}.,${Math.floor(u/3)}.))/vec2(3.,2.);
         vec4 portrait=texture2D(portraits,vec2(uv.x,1.-uv.y));
+        #if defined(SCULPT) && defined(VILLAGER)
+          // Sample the same bind-space pigment mip for a shallow relief.
+          // Positive Y in head space points up the atlas. Keep the frame
+          // from crossing onto a projecting lock at a depth discontinuity.
+          vec2 pos=vec2(uv.x,1.-uv.y);
+          vec4 east=textureOffset(portraits,pos,ivec2(1,0));
+          vec4 north=textureOffset(portraits,pos,ivec2(0,1));
+          vec3 luma=vec3(.31,.53,.16);
+          fineSlope=vec2(dot(portrait.rgb-east.rgb,luma),dot(portrait.rgb-north.rgb,luma));
+          fineSlope*=1.-smoothstep(vec2(.012),vec2(.036),abs(portrait.a-vec2(east.a,north.a)));
+        #endif
         float fit=1.-smoothstep(4.,13.,abs(portrait.a*255.-restPoint.z));
         ${o===`Linn`?`
           // The side wall of Linn's nose is nearly parallel to a frontal
           // ray. Keep its tint continuous through the depth discontinuity.
-          float flank=(1.-smoothstep(3.,10.,abs(offset.x-16.5)))*
-            (1.-smoothstep(6.,16.,abs(offset.y+28.)));
+          float flank=(1.-smoothstep(5.,11.,abs(offset.x-20.)))*
+            (1.-smoothstep(10.,19.,abs(offset.y+29.)));
           fit=max(fit,flank);
-          portrait.rgb=mix(portrait.rgb,lidTone*vec3(1.11,1.19,1.28),flank*.69);
+          vec3 ala=lidTone*vec3(1.13,1.135,1.18);
+          portrait.rgb=mix(portrait.rgb,ala,flank*.82);
         `:``}
         faceWeight*=fit;
         diffuseColor.rgb=mix(diffuseColor.rgb,portrait.rgb,faceWeight);
@@ -683,6 +744,21 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         region*=smoothstep(-96.,-81.,offset.y)*(1.-smoothstep(5.,22.,offset.y));
         normal=normalize(mix(normal,sculpted,skin*region*${o===`Mara`?`.036`:`.91`}));
         roughnessFactor-=skinGloss*skin;
+        #ifdef VILLAGER
+          // Tangent texels on the steep side of a nostril cover very
+          // little of the atlas. Blend back to the smoothed scan there.
+          float flankGrazing=1.-smoothstep(.06,.32,dot(sculpted,normalize(cross(rightAxis,upAxis))));
+          float alar=1.-smoothstep(.68,1.32,length((offset-vec2(lipLine.x-.5*(eyeL.x+eyeR.x),-35.))/vec2(21.,14.)));
+          normal=normalize(mix(normal,surfaceNormal,.39*flankGrazing*alar*skin));
+          ${o===`Linn`?`
+            // The narrow crease below Linn’s nostril crosses a UV split.
+            // Use one tangent plane on its two walls at high incidence.
+            vec2 wall=(offset-vec2(21.,-36.))/vec2(6.7,7.1);
+            float join=1.-smoothstep(.42,1.21,length(wall));
+            vec3 wing=normalize(.81*rightAxis-.14*upAxis+.76*cross(rightAxis,upAxis));
+            normal=normalize(mix(normal,wing,.8*join));
+          `:``}
+        #endif
       #endif
       ${o===`Della`?`
         // A flat strip in Della’s scan runs from the outer corner of her
@@ -721,11 +797,15 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         float ridge=sin(3.41*mouthPoint.x+.22*mouthPoint.y+1.86*sin(mouthPoint.x));
         float striation=bow*detail*ridge;
         vec2 slopes=pore.xy*.41+vec2(.053*striation,lidSlope);
+        #ifdef SCULPT
+          slopes+=clamp(fineSlope*1.17,vec2(-.059),vec2(.059))*detail;
+          roughnessFactor-=.054*flesh;
+        #endif
         normal=normalize(normal+flesh*(rightAxis*slopes.x+upAxis*slopes.y));
         diffuseColor.rgb*=1.+flesh*(.36*pore.z+.029*striation);
         roughnessFactor+=flesh*(.13*pore.z-.074*bow);
         // Keep the soft reflection broken across the wet lower lip.
-        sheen+=lipSheen*(.021+.012*striation)*flesh;
+        sheen+=lipSheen*(.029+.019*striation)*flesh;
       #endif
       ${Vr[o]?`
         normal=normalize(mix(normal,surfaceNormal,.91*mass));
@@ -756,6 +836,11 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         #endif
         outgoingLight+=flesh*(fill*diffuseColor.rgb-.32*(1.-bounce)*reflectedLight.directDiffuse);
         outgoingLight+=faceWeight*cornea*(vec3(.005,.004,.004)+.27*sheen);
+        ${o===`Linn`?`
+          float temple=smoothstep(21.,34.,-restPoint.x)*smoothstep(1537.,1550.,restPoint.y)
+            *(1.-smoothstep(1577.,1598.,restPoint.y))*smoothstep(73.,94.,restPoint.z);
+          outgoingLight+=temple*(1.-cornea)*vec3(.023,.007,.003);
+        `:``}
       #endif
       #ifdef MARA
         // Soften the transition into shade at the cheek and nose. The
@@ -3045,7 +3130,7 @@ varying vec3 pane;
         vec3 peel=mix(vec3(.497,.478,.071),vec3(.993,.566,.049),smoothstep(.16,.54,flecks.r));
         peel=mix(peel,vec3(.95,.18,.035),ripe*.69);
         diffuseColor.rgb=peel*(.61+flecks.g*.7)*(.76+.33*smoothstep(.153,.32,pores));
-      `)}),e.name===`FeastFlax`&&(e.side=2,Uo(e,`linen`))}function qg({group:e,blocks:t,put:n,prefab:r,shadow:i,cyl:a,orb:o,mapped:s,warm:c,bush:l}){let u=s(`flax`,0xffddaa);function d(s,d,f){r(`FeastLinen`,s,0,d);for(let e=-1;e<=1;e++)t.push([s+e*.94,d,.762,1.22]);i(s,d,4.81,2.64);for(let e of[-1,1]){let n=e*f,a=s+.64*e;r(`FeastSetting`,a,.91,d+.324*n,n>0?0:Math.PI),r(`FeastCup`,a+.183*n,.91,d+.067*n);let o=d+(e<0?1.103:.943)*n;r(`FeastChair`,a,0,o,(n>0?Math.PI:0)+e*(e<0?.36:.083)),i(a,o,1.42),t.push([a,o,.336,1.16])}r(`FeastEwer`,s,.91,d,.42),l(s,1.42,d,.251,69,!0);for(let e=0;e<4;e++){let t=s-1.11+.089*Math.cos(e*2.39),r=d+.086*Math.sin(e*2.39),i=.17+.058*e;n(a,u,t,.91+i*.5,r,.033,i,.033),n(o,c,t,.95+i,r,.016,.047,.016)}for(let e=0;e<4;e++)r(`FeastPear`,s+1.09+.085*Math.cos(e*1.57),1.004,d+.097*Math.sin(e*1.57),e,.56);let p=new b(0xffbb60,2.15,2.8,1.8);p.position.set(s-1.11,1.34,d),e.add(p)}d(-4.4,11.38,-1),d(6.18,-10.51,1);for(let e of[-1,1])for(let n of[-17,-7,4.8,15.2]){let a=e*5.25;r(`Lamp`,a,.014,n,0,.87),i(a,n,1.49),t.push([a,n,.34])}}var Jg=new Be().setMeshoptDecoder(n),Yg=new Fe,Xg=(e=0,t=0,n=0)=>new F(e,t,n),Zg=Math.PI*2,Qg=`monastery_stone_floor`,$g=`marble_cliff_02`,e_=`old_sandstone_02`,t_=`leafy_grass`,n_=`bark_brown_01`,r_=`quatrefoil_jacquard_fabric`,i_=`velour_velvet`,a_=`white_sandstone_bricks_03`,o_=`worn_mossy_plasterwall`,s_={Claret:i_,SleeveVelvet:i_,Travertine:o_,Lime:o_,Ashlar:a_,Velvet:i_,Brocade:`gilt`},c_=[`Shade`,`Warden`,`Automaton`],l_=[`Ivo`,`Della`,`Remy`,`Ves`,`Linn`],u_=new Set([`Winding`,`Rosette`,`Narrows`,`Pavilions`,`Headland`,`Briar`,`Feast`,`Vigil`,`Reliquary`,`Aria`,`Bath`,`Archive`,`Fern`,`Lancets`,`Conservatory`,...l_,...c_,`Hamlet`,`Mara`,`Arc`,`Pier`,`Basin`,`Spire`,`Sentinel`]);async function d_(e,t=!1,n){let r={},i={},a=[...Wg,`mossy_cobblestone`,`weathered_brown_planks`,`roof_slates_02`,Qg,i_,a_,o_,`gilt`,`flax`,`antique`,`quill`],o=[...t?[`goldwork`]:[],`enamel`,`rider`,`needlework`,`relief`,`portraits`,`workrooms`,`meadow`,`sprays`,`pear-leaves`,`orchard`,`ripples`,`fir_tree_01`,`island_tree_01`],s=Promise.all([li(),Wf().then(e=>i.branchTips=e),...[...a,`ganges_river_pebbles`,$g,e_,t_,n_,r_,`swallows`,...o].flatMap(e=>(o.includes(e)?[``]:a.includes(e)?[``,`-n`,`-r`]:[``,`-n`]).map(async t=>{let n=await Yg.loadAsync(`./textures/`+e+t+`.webp`+(e===`sprays`?`?v=pear1`:e===`portraits`?`?v=arches1`:e===`relief`?`?v=relief2`:``));!t&&e!==`ripples`&&e!==`relief`&&e!==`goldwork`&&e!==`enamel`&&(n.colorSpace=ot),n.wrapS=n.wrapT=ft,n.anisotropy=4,i[e+t]=n})),...[`clouds`,`skyline`].map(async e=>{let t=await Yg.loadAsync(`./textures/`+e+`.webp`);t.wrapS=ft,e===`skyline`&&(t.generateMipmaps=!1,t.minFilter=Ve),i[e]=t}),Yg.loadAsync(`./textures/alps.webp`).then(e=>{e.wrapS=ft,e.mapping=303,e.colorSpace=ot,i.sky=e})]),c=Vf(r,async n=>{let r=e&&u_.has(n)?`-compact`:``,a=n===`Mara`&&t?`Rider`:n,o=n===`Mara`||l_.includes(n),c=n===`Della`?`?v=jaw1`:n===`Linn`?`?v=ashore1`:a===`Rider`?`?v=filigree1`:n===`Mara`?`?v=court9`:n===`Remy`?`?v=whiskers1`:o?`?v=portrait2`:{Warden:`?v=dial1`,Shade:`?v=dusk1`,Hand:`?v=grip1`,Hamlet:`?v=swallow1`,Crossing:`?v=swallows1`,Feast:`?v=sun2`,Vigil:`?v=paper2`,Reliquary:`?v=moon2`,Archive:`?v=globe2`,Conservatory:`?v=turned3`,Bath:`?v=plumes2`,Aria:`?v=rests2`}[a]||``,l=n===`Lancets`?`snowdrops`:n===`Bath`?`lunettes`:n===`Reliquary`?`vespers`:n===`Pavilions`?`panes`:null,[{scene:u,animations:d},f]=await Promise.all([Jg.loadAsync(`./world/`+encodeURIComponent(a)+r+`.glb`+c),l?Yg.loadAsync(`./textures/`+l+r+`.webp`):null]);f&&(f.colorSpace=ot,f.anisotropy=4,i[l]=f),(a===`Rider`||l_.includes(a))&&(u.animations=d),u.traverse(e=>{e.isMesh&&(e.castShadow=!0,e.receiveShadow=e.name!==`Cameo`)});let[p]=await s;if(f_(n,u,i,t),o){let r={[n]:u};mi(r,p,e,t),fp(r,e,t)}return u});return await Promise.all([s,c(n)]),{models:r,tex:i,prepare:c,shade:Xo()}}function f_(e,t,n,r){let i={Claret:0xf7c7b1,SleeveVelvet:0xffe6da,Travertine:0xe9d9c5,Lime:0xfff8ea,Ashlar:0xf5ebd8,Velvet:0xffe6da,Brocade:0xffd691};t.traverse(t=>{if(!t.isMesh)return;let a=t.material;if(e===`Pavilions`)return Ih(a,n);if(e===`Rosette`){yg(a,n),a.name===`Copper`&&(a.color.set(5407866),a.emissiveMap=n.flax,a.emissive.set(1588795),a.normalScale.setScalar(.42),a.roughness=.34),a.name===`LeafGold`&&(a.color.set(0xffcc79),a.metalness=.68,a.roughness=.41,a.emissiveMap=n.antique,a.emissive.set(8868389));return}if(e===`Headland`||e===`Narrows`)return yg(a,n);if(e===`Briar`)return bf(t,n);if(e===`Della`&&Qu(a,n))return;if((e===`Feast`||e===`Winding`)&&Kg(a,n),(e===`Vigil`||e===`Reliquary`)&&hp(a,n),e===`Aria`&&yp(a,n),e===`Bath`&&Tp(a,n),e===`Archive`&&Em(a,n),e===`Conservatory`&&Ah(a,n),e===`Hamlet`){a.name===`Velvet`&&(a.side=2),a.name===`MidnightEnamel`&&pa(a);let e={Wellstone:e_,LilyIvory:`flax`,LilyRose:`flax`,LilyPollen:`flax`,VesperSlate:`marble_cliff_02`,ChasedCopper:`antique`,LeafGold:`antique`,Kingfisher:`antique`,LostSilk:`flax`,RoseRibbon:i_,Oilskin:`brown_leather`,Folds:`flax`,LinnWax:`flax`,OrchardBark:n_,HeartRing:`weathered_brown_planks`,Hemp:`flax`,Cotta:`worn_mossy_plasterwall`,ChestnutPlank:`weathered_brown_planks`,MarinePaint:`weathered_brown_planks`,WinePaint:`weathered_brown_planks`,Canvas:`flax`,CanvasStripe:`flax`,Heartwood:`weathered_brown_planks`,Freestone:e_,Patina:`metal_plate`,Amberglass:`antique`,Honeyglass:`flax`}[a.name];if(e){let r={LostSilk:.139,RoseRibbon:.175,Kingfisher:.19,LeafGold:.24};if(p(t.geometry,r[a.name]||1.26,a.name===`OrchardBark`),a.map=n[e],a.normalMap=n[e+`-n`],a.roughnessMap=n[e+`-r`]||null,r[a.name]&&(a.side=2,a.normalScale.setScalar(a.name===`LostSilk`?.49:.22),a.name===`LeafGold`&&(a.color.set(0xf1ad52),a.roughness=.47,a.normalScale.setScalar(.41)),a.name===`LostSilk`&&a.color.set(2516061)),a.name===`OrchardBark`&&(a.color.set(0xc2af99),a.normalScale.setScalar(.81),a.onBeforeCompile=e=>{e.uniforms.moss={value:n.leafy_grass},e.vertexShader=`varying vec3 wood;
+      `)}),e.name===`FeastFlax`&&(e.side=2,Uo(e,`linen`))}function qg({group:e,blocks:t,put:n,prefab:r,shadow:i,cyl:a,orb:o,mapped:s,warm:c,bush:l}){let u=s(`flax`,0xffddaa);function d(s,d,f){r(`FeastLinen`,s,0,d);for(let e=-1;e<=1;e++)t.push([s+e*.94,d,.762,1.22]);i(s,d,4.81,2.64);for(let e of[-1,1]){let n=e*f,a=s+.64*e;r(`FeastSetting`,a,.91,d+.324*n,n>0?0:Math.PI),r(`FeastCup`,a+.183*n,.91,d+.067*n);let o=d+(e<0?1.103:.943)*n;r(`FeastChair`,a,0,o,(n>0?Math.PI:0)+e*(e<0?.36:.083)),i(a,o,1.42),t.push([a,o,.336,1.16])}r(`FeastEwer`,s,.91,d,.42),l(s,1.42,d,.251,69,!0);for(let e=0;e<4;e++){let t=s-1.11+.089*Math.cos(e*2.39),r=d+.086*Math.sin(e*2.39),i=.17+.058*e;n(a,u,t,.91+i*.5,r,.033,i,.033),n(o,c,t,.95+i,r,.016,.047,.016)}for(let e=0;e<4;e++)r(`FeastPear`,s+1.09+.085*Math.cos(e*1.57),1.004,d+.097*Math.sin(e*1.57),e,.56);let p=new b(0xffbb60,2.15,2.8,1.8);p.position.set(s-1.11,1.34,d),e.add(p)}d(-4.4,11.38,-1),d(6.18,-10.51,1);for(let e of[-1,1])for(let n of[-17,-7,4.8,15.2]){let a=e*5.25;r(`Lamp`,a,.014,n,0,.87),i(a,n,1.49),t.push([a,n,.34])}}var Jg=new Be().setMeshoptDecoder(n),Yg=new Fe,Xg=(e=0,t=0,n=0)=>new F(e,t,n),Zg=Math.PI*2,Qg=`monastery_stone_floor`,$g=`marble_cliff_02`,e_=`old_sandstone_02`,t_=`leafy_grass`,n_=`bark_brown_01`,r_=`quatrefoil_jacquard_fabric`,i_=`velour_velvet`,a_=`white_sandstone_bricks_03`,o_=`worn_mossy_plasterwall`,s_={Claret:i_,SleeveVelvet:i_,Travertine:o_,Lime:o_,Ashlar:a_,Velvet:i_,Brocade:`gilt`},c_=[`Shade`,`Warden`,`Automaton`],l_=[`Ivo`,`Della`,`Remy`,`Ves`,`Linn`],u_=new Set([`Winding`,`Rosette`,`Narrows`,`Pavilions`,`Headland`,`Briar`,`Feast`,`Vigil`,`Reliquary`,`Aria`,`Bath`,`Archive`,`Fern`,`Lancets`,`Conservatory`,...l_,...c_,`Hamlet`,`Mara`,`Arc`,`Pier`,`Basin`,`Spire`,`Sentinel`]);async function d_(e,t=!1,n){let r={},i={},a=[...Wg,`mossy_cobblestone`,`weathered_brown_planks`,`roof_slates_02`,Qg,i_,a_,o_,`gilt`,`flax`,`antique`,`quill`],o=[...t?[`goldwork`]:[],`enamel`,`rider`,`needlework`,`relief`,`portraits`,`workrooms`,`meadow`,`sprays`,`pear-leaves`,`orchard`,`ripples`,`fir_tree_01`,`island_tree_01`],s=Promise.all([li(),Wf().then(e=>i.branchTips=e),...[...a,`ganges_river_pebbles`,$g,e_,t_,n_,r_,`swallows`,...o].flatMap(e=>(o.includes(e)?[``]:a.includes(e)?[``,`-n`,`-r`]:[``,`-n`]).map(async t=>{let n=await Yg.loadAsync(`./textures/`+e+t+`.webp`+(e===`sprays`?`?v=pear1`:e===`portraits`?`?v=sittings2`:e===`relief`?`?v=relief2`:``));!t&&e!==`ripples`&&e!==`relief`&&e!==`goldwork`&&e!==`enamel`&&(n.colorSpace=ot),n.wrapS=n.wrapT=ft,n.anisotropy=4,i[e+t]=n})),...[`clouds`,`skyline`].map(async e=>{let t=await Yg.loadAsync(`./textures/`+e+`.webp`);t.wrapS=ft,e===`skyline`&&(t.generateMipmaps=!1,t.minFilter=Ve),i[e]=t}),Yg.loadAsync(`./textures/alps.webp`).then(e=>{e.wrapS=ft,e.mapping=303,e.colorSpace=ot,i.sky=e})]),c=Vf(r,async n=>{let r=e&&u_.has(n)?`-compact`:``,a=n===`Mara`&&t?`Rider`:n,o=n===`Mara`||l_.includes(n),c=n===`Della`?`?v=jaw1`:n===`Linn`?`?v=ashore1`:a===`Rider`?`?v=filigree1`:n===`Mara`?`?v=court9`:n===`Remy`?`?v=whiskers1`:o?`?v=portrait2`:{Warden:`?v=dial1`,Shade:`?v=dusk1`,Hand:`?v=grip1`,Hamlet:`?v=swallow1`,Crossing:`?v=swallows1`,Feast:`?v=sun2`,Vigil:`?v=paper2`,Reliquary:`?v=moon2`,Archive:`?v=globe2`,Conservatory:`?v=turned3`,Bath:`?v=plumes2`,Aria:`?v=rests2`}[a]||``,l=n===`Lancets`?`snowdrops`:n===`Bath`?`lunettes`:n===`Reliquary`?`vespers`:n===`Pavilions`?`panes`:null,[{scene:u,animations:d},f]=await Promise.all([Jg.loadAsync(`./world/`+encodeURIComponent(a)+r+`.glb`+c),l?Yg.loadAsync(`./textures/`+l+r+`.webp`):null]);f&&(f.colorSpace=ot,f.anisotropy=4,i[l]=f),(a===`Rider`||l_.includes(a))&&(u.animations=d),u.traverse(e=>{e.isMesh&&(e.castShadow=!0,e.receiveShadow=e.name!==`Cameo`)});let[p]=await s;if(f_(n,u,i,t),o){let r={[n]:u};mi(r,p,e,t),fp(r,e,t)}return u});return await Promise.all([s,c(n)]),{models:r,tex:i,prepare:c,shade:Xo()}}function f_(e,t,n,r){let i={Claret:0xf7c7b1,SleeveVelvet:0xffe6da,Travertine:0xe9d9c5,Lime:0xfff8ea,Ashlar:0xf5ebd8,Velvet:0xffe6da,Brocade:0xffd691};t.traverse(t=>{if(!t.isMesh)return;let a=t.material;if(e===`Pavilions`)return Ih(a,n);if(e===`Rosette`){yg(a,n),a.name===`Copper`&&(a.color.set(5407866),a.emissiveMap=n.flax,a.emissive.set(1588795),a.normalScale.setScalar(.42),a.roughness=.34),a.name===`LeafGold`&&(a.color.set(0xffcc79),a.metalness=.68,a.roughness=.41,a.emissiveMap=n.antique,a.emissive.set(8868389));return}if(e===`Headland`||e===`Narrows`)return yg(a,n);if(e===`Briar`)return bf(t,n);if(e===`Della`&&Qu(a,n))return;if((e===`Feast`||e===`Winding`)&&Kg(a,n),(e===`Vigil`||e===`Reliquary`)&&hp(a,n),e===`Aria`&&yp(a,n),e===`Bath`&&Tp(a,n),e===`Archive`&&Em(a,n),e===`Conservatory`&&Ah(a,n),e===`Hamlet`){a.name===`Velvet`&&(a.side=2),a.name===`MidnightEnamel`&&pa(a);let e={Wellstone:e_,LilyIvory:`flax`,LilyRose:`flax`,LilyPollen:`flax`,VesperSlate:`marble_cliff_02`,ChasedCopper:`antique`,LeafGold:`antique`,Kingfisher:`antique`,LostSilk:`flax`,RoseRibbon:i_,Oilskin:`brown_leather`,Folds:`flax`,LinnWax:`flax`,OrchardBark:n_,HeartRing:`weathered_brown_planks`,Hemp:`flax`,Cotta:`worn_mossy_plasterwall`,ChestnutPlank:`weathered_brown_planks`,MarinePaint:`weathered_brown_planks`,WinePaint:`weathered_brown_planks`,Canvas:`flax`,CanvasStripe:`flax`,Heartwood:`weathered_brown_planks`,Freestone:e_,Patina:`metal_plate`,Amberglass:`antique`,Honeyglass:`flax`}[a.name];if(e){let r={LostSilk:.139,RoseRibbon:.175,Kingfisher:.19,LeafGold:.24};if(p(t.geometry,r[a.name]||1.26,a.name===`OrchardBark`),a.map=n[e],a.normalMap=n[e+`-n`],a.roughnessMap=n[e+`-r`]||null,r[a.name]&&(a.side=2,a.normalScale.setScalar(a.name===`LostSilk`?.49:.22),a.name===`LeafGold`&&(a.color.set(0xf1ad52),a.roughness=.47,a.normalScale.setScalar(.41)),a.name===`LostSilk`&&a.color.set(2516061)),a.name===`OrchardBark`&&(a.color.set(0xc2af99),a.normalScale.setScalar(.81),a.onBeforeCompile=e=>{e.uniforms.moss={value:n.leafy_grass},e.vertexShader=`varying vec3 wood;
 `+e.vertexShader.replace(`#include <begin_vertex>`,`
               #include <begin_vertex>
               wood=position;
