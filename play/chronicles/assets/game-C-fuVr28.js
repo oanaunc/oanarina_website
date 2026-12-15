@@ -857,6 +857,18 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         skinField*=smoothstep(.08,.27,base.r)*(1.-max(cornea,oral));
         float detail=skinField*fine*fleck*.71;
         diffuseColor.rgb*=1.+detail*vec3(.69,.98,1.12);
+        // The scan's right cheek is 20–30 sRGB levels darker than
+        // the left at matching depths. Lift the pigment in linear space
+        // before lighting, keeping the pores, freckles and lip corners.
+        float hollow=smoothstep(14.,33.,-offset.x)*smoothstep(40.,68.,restPoint.z)
+          *smoothstep(-86.,-58.,offset.y)*(1.-smoothstep(-22.,-7.,offset.y))
+          *smoothstep(.88,1.42,length((restPoint.xy-lipLine.xy)/vec2(27.,14.)));
+        diffuseColor.rgb*=1.+hollow*vec3(.261,.285,.215);
+        // Roll the fading outer cheek into the jaw below the ear.
+        float rim=smoothstep(29.,50.,-offset.x)*smoothstep(29.,54.,restPoint.z)
+          *(1.-smoothstep(69.,95.,restPoint.z))*smoothstep(-88.,-63.,offset.y)
+          *(1.-smoothstep(-22.,-4.,offset.y));
+        diffuseColor.rgb=mix(diffuseColor.rgb,lidTone*vec3(.87,.98,1.08)*(1.+detail),rim*.59);
         // Stray hairs sit just ahead of the forehead. Fade the contact
         // into the roots at the ridge where the two scans meet.
         float ridge=offset.y+.0033*offset.x*offset.x;
@@ -885,7 +897,7 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
       // before applying district lighting, down to the angle of the jaw.
       float cheekSide=0.;
       #ifdef MARA
-        cheekSide=hinge;
+        cheekSide=max(hinge,.47*rim);
       #else
         float cheekDepth=restPoint.z-facePlane;
         float lateral=abs(offset.x);
@@ -1150,12 +1162,13 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
       float shelter=smoothstep(.001,.069,jawPoint.y+.21*jawPoint.z);
       outgoingLight*=mix(vec3(1.),vec3(.29,.215,.187),shelter);
       #include <opaque_fragment>
-    `)})}var Ai={Della:4792858,Remy:0xada293,Linn:4990232,Ves:2169885,Ivo:1643800,Mara:2562066,Gown:2758674},ji=new Set([`Della`,`Linn`,`Ves`]),Mi=new WeakMap;function Ni(){return new Ke().setResponseType(`arraybuffer`).loadAsync(new URL(new URL(`grooms-1y7s2_JC.bin`,import.meta.url).href,``+import.meta.url).href)}function Pi(){let e=new Uint8Array(65536);for(let t=0;t<128;t++)for(let n=0;n<128;n++){let r=4*(t*128+n),i=t/128,a=n+.83*Math.sin(i*7+n*.047)+i*i*2.4*Math.cos(n*.17+i*4),o=.56+.26*Math.cos(a*.77)+.17*Math.sin(a*1.63+Math.sin(a*.32)),s=.23*Math.sin(a*2.27)+.49*Math.cos(a*.72)+.28*Math.cos(a*.37),c=Math.round(175+79*s),l=z.smoothstep(Math.min(n,127-n)/128,.008,.24);e.set([c,c,c,Math.round(255*l*(.16+.84*o))],r)}let t=new Ce(e,128,128);return t.generateMipmaps=!0,t.magFilter=Be,t.minFilter=r,t.needsUpdate=!0,t}function Fi(e,t,n){let r=new Et({name:e+` strands`,color:Ai[e],map:t,roughness:.72,alphaTest:.14,transparent:!0,forceSinglePass:!0,side:2}),i=e===`Gown`?`waves`:e===`Mara`?`rider`:`short`;(i===`rider`||i===`short`)&&(r.depthWrite=!1),i===`short`&&(r.alphaTest=.034);let a=ji.has(e);return a&&(r.depthWrite=!0,r.alphaTest=.105),r.customProgramCacheKey=()=>(a?`ringlets`:i)+`-hair`,r.onBeforeCompile=e=>{e.uniforms.elapsed=n,e.uniforms.restFall=Ci,e.uniforms.guide={value:bi.offsets};let t=i===`waves`;e.vertexShader=`
+    `)})}var Ai={Della:4792858,Remy:0xada293,Linn:4990232,Ves:2169885,Ivo:1643800,Mara:2562066,Gown:2758674},ji=new Set([`Della`,`Linn`,`Ves`]),Mi=new WeakMap;function Ni(){return new Ke().setResponseType(`arraybuffer`).loadAsync(new URL(new URL(`grooms-1y7s2_JC.bin`,import.meta.url).href,``+import.meta.url).href)}function Pi(){let e=new Uint8Array(65536);for(let t=0;t<128;t++)for(let n=0;n<128;n++){let r=4*(t*128+n),i=t/128,a=n+.83*Math.sin(i*7+n*.047)+i*i*2.4*Math.cos(n*.17+i*4),o=.56+.26*Math.cos(a*.77)+.17*Math.sin(a*1.63+Math.sin(a*.32)),s=.23*Math.sin(a*2.27)+.49*Math.cos(a*.72)+.28*Math.cos(a*.37),c=Math.round(175+79*s),l=z.smoothstep(Math.min(n,127-n)/128,.008,.24);e.set([c,c,c,Math.round(255*l*(.16+.84*o))],r)}let t=new Ce(e,128,128);return t.generateMipmaps=!0,t.magFilter=Be,t.minFilter=r,t.needsUpdate=!0,t}function Fi(e,t,n){let r=new Et({name:e+` strands`,color:Ai[e],map:t,roughness:.72,alphaTest:.14,transparent:!0,forceSinglePass:!0,side:2}),i=e===`Gown`?`waves`:e===`Mara`?`rider`:`short`;(i===`rider`||i===`short`)&&(r.depthWrite=!1),i===`rider`&&(r.alphaTest=.11),i===`short`&&(r.alphaTest=.034);let a=ji.has(e);return a&&(r.depthWrite=!0,r.alphaTest=.105),r.customProgramCacheKey=()=>(a?`ringlets`:i)+`-hair`,r.onBeforeCompile=e=>{e.uniforms.elapsed=n,e.uniforms.restFall=Ci,e.uniforms.guide={value:bi.offsets};let t=i===`waves`;e.vertexShader=`
       attribute vec3 bundle;
       uniform float elapsed;
       uniform mat4 restFall;
       uniform vec3 guide[27];
       varying float dye;
+      ${i===`rider`?`varying float phase;`:``}
     `+e.vertexShader.replace(`#include <begin_vertex>`,`
       #include <begin_vertex>
       dye=bundle.y;
@@ -1169,6 +1182,7 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
       float moment=elapsed;
       vec3 p=position;
       ${i===`rider`?`
+        phase=bundle.z;
         float fallWeight=(1.-2.*step(0.,p.z))*(1.-smoothstep(1.45,1.556,p.y));
       `:``}
       ${i===`waves`?qr:i===`rider`?Jr:``}
@@ -1196,7 +1210,7 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
       vec2 side=vec2(-transformedNormal.y,transformedNormal.x);
       mvPosition.xy+=side/max(.08,length(side))*bundle.x;
       gl_Position=projectionMatrix*mvPosition;
-    `),e.fragmentShader=`varying float dye;
+    `),e.fragmentShader=(i===`rider`?`varying float phase;`:``)+`varying float dye;
 `+e.fragmentShader.replace(`#include <map_fragment>`,`
       #include <map_fragment>
       diffuseColor.rgb*=dye;
@@ -1215,7 +1229,7 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
         // scan show through along the taper of each overlapping wisp.
         diffuseColor.a*=smoothstep(.0,.34,vMapUv.y)*(1.-smoothstep(.67,1.,vMapUv.y));
       `:``}
-      diffuseColor.a=min(.91,diffuseColor.a*${t?`1.04`:`1.22`});
+      diffuseColor.a=min(.91,diffuseColor.a*${t?`1.04`:i===`rider`?`1.46`:`1.22`});
       ${t?`diffuseColor.a*=.37+.63*smoothstep(.01,.21,vMapUv.y);`:``}
     `).replace(`#include <normal_fragment_begin>`,`
       #include <normal_fragment_begin>
@@ -1250,9 +1264,14 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
           float sunlit=clamp(dot(barrel,directionalLights[0].direction),0.,1.);
           vec3 gleam=vec3(1.,.79,.64)*band*(.0011+.0035*sunlit);
           ${i===`rider`?`
-            float secondary=exp(-92.*(tilt-.12)*(tilt-.12));
-            gleam*=.52+.87*sunlit;
-            gleam+=vec3(.0036,.003,.0024)*secondary;
+            // Each lock reflects the key light at a slightly different angle.
+            // Filter subpixel threads with the same footprint as the dye.
+            float pitch=tilt+.081*sin(phase)+detail*.037*cos(fibre);
+            float primary=exp(-118.*pitch*pitch);
+            float secondary=exp(-61.*(pitch-.18)*(pitch-.18));
+            gleam*=.63+.87*sunlit;
+            gleam+=(vec3(.013,.011,.009)*primary+vec3(.007,.0038,.0022)*secondary)
+              *(.68+.32*cos(phase))*(.47+.53*sunlit);
           `:``}
           gleam+=vec3(.014,.007,.0029)*back*(.35+.65*band);
           vec3 skySheen=vec3(.014,.011,.009)*exp(-9.*tilt*tilt);
@@ -1262,8 +1281,8 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,Cn as o,Ct as s,Dt as c,E as
             // when the camera orbits. Use the actual shaft tangent instead.
             vec3 tint=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;
             vec3 shaft=(directionalLights[0].color*gleam+skySheen)*dye*thread;
-            vec3 light=tint*.91+shaft*.73;
-            outgoingLight=light/(1.+8.*light);
+            vec3 light=tint+shaft*.92+vec3(.0032,.0016,.001)*dye*thread;
+            outgoingLight=light/(1.+5.*light);
           `:`outgoingLight=outgoingLight*.75+(directionalLights[0].color*gleam+skySheen)*dye;`}
         `}
       #endif
@@ -3287,7 +3306,7 @@ varying vec3 pane;
         vec3 peel=mix(vec3(.497,.478,.071),vec3(.993,.566,.049),smoothstep(.16,.54,flecks.r));
         peel=mix(peel,vec3(.95,.18,.035),ripe*.69);
         diffuseColor.rgb=peel*(.61+flecks.g*.7)*(.76+.33*smoothstep(.153,.32,pores));
-      `)}),e.name===`FeastFlax`&&(e.side=2,ps(e,`linen`))}function c_({group:e,blocks:t,put:n,prefab:r,shadow:i,cyl:a,orb:o,mapped:s,warm:c,bush:l}){let u=s(`flax`,0xffddaa);function d(s,d,f){r(`FeastLinen`,s,0,d);for(let e=-1;e<=1;e++)t.push([s+e*.94,d,.762,1.22]);i(s,d,4.81,2.64);for(let e of[-1,1]){let n=e*f,a=s+.64*e;r(`FeastSetting`,a,.91,d+.324*n,n>0?0:Math.PI),r(`FeastCup`,a+.183*n,.91,d+.067*n);let o=d+(e<0?1.103:.943)*n;r(`FeastChair`,a,0,o,(n>0?Math.PI:0)+e*(e<0?.36:.083)),i(a,o,1.42),t.push([a,o,.336,1.16])}r(`FeastEwer`,s,.91,d,.42),l(s,1.42,d,.251,69,!0);for(let e=0;e<4;e++){let t=s-1.11+.089*Math.cos(e*2.39),r=d+.086*Math.sin(e*2.39),i=.17+.058*e;n(a,u,t,.91+i*.5,r,.033,i,.033),n(o,c,t,.95+i,r,.016,.047,.016)}for(let e=0;e<4;e++)r(`FeastPear`,s+1.09+.085*Math.cos(e*1.57),1.004,d+.097*Math.sin(e*1.57),e,.56);let p=new b(0xffbb60,2.15,2.8,1.8);p.position.set(s-1.11,1.34,d),e.add(p)}d(-4.4,11.38,-1),d(6.18,-10.51,1);for(let e of[-1,1])for(let n of[-17,-7,4.8,15.2]){let a=e*5.25;r(`Lamp`,a,.014,n,0,.87),i(a,n,1.49),t.push([a,n,.34])}}var l_=new ze().setMeshoptDecoder(n),u_=new Pe,d_=(e=0,t=0,n=0)=>new I(e,t,n),f_=Math.PI*2,p_=`monastery_stone_floor`,m_=`marble_cliff_02`,h_=`old_sandstone_02`,g_=`leafy_grass`,__=`bark_brown_01`,v_=`quatrefoil_jacquard_fabric`,y_=`velour_velvet`,b_=`white_sandstone_bricks_03`,x_=`worn_mossy_plasterwall`,S_={Claret:y_,SleeveVelvet:y_,Travertine:x_,Lime:x_,Ashlar:b_,Velvet:y_,Brocade:`gilt`},C_=[`Shade`,`Warden`,`Automaton`],w_=[`Ivo`,`Della`,`Remy`,`Ves`,`Linn`],T_=new Set([`Winding`,`Rosette`,`Narrows`,`Pavilions`,`Headland`,`Briar`,`Feast`,`Vigil`,`Reliquary`,`Aria`,`Bath`,`Archive`,`Fern`,`Lancets`,`Conservatory`,...w_,...C_,`Hamlet`,`Mara`,`Arc`,`Pier`,`Basin`,`Spire`,`Sentinel`]);async function E_(e,t=!1,n){let r={},i={},a=[...a_,`mossy_cobblestone`,`weathered_brown_planks`,`roof_slates_02`,p_,y_,b_,x_,`gilt`,`flax`,`antique`,`quill`],o=[...t?[`goldwork`]:[],`enamel`,`rider`,`needlework`,`relief`,`portraits`,`workrooms`,`meadow`,`sprays`,`pear-leaves`,`orchard`,`ripples`,`fir_tree_01`,`island_tree_01`],s=Promise.all([Ni(),cp().then(e=>i.branchTips=e),...[...a,`ganges_river_pebbles`,m_,h_,g_,__,v_,`swallows`,...o].flatMap(e=>(o.includes(e)?[``]:a.includes(e)?[``,`-n`,`-r`]:[``,`-n`]).map(async t=>{let n=await u_.loadAsync(`./textures/`+e+t+`.webp`+(e===`sprays`?`?v=pear1`:e===`portraits`?`?v=sittings2`:e===`relief`?`?v=relief2`:``));!t&&e!==`ripples`&&e!==`relief`&&e!==`goldwork`&&e!==`enamel`&&(n.colorSpace=at),n.wrapS=n.wrapT=dt,n.anisotropy=4,i[e+t]=n})),...[`clouds`,`skyline`].map(async e=>{let t=await u_.loadAsync(`./textures/`+e+`.webp`);t.wrapS=dt,e===`skyline`&&(t.generateMipmaps=!1,t.minFilter=Be),i[e]=t}),u_.loadAsync(`./textures/alps.webp`).then(e=>{e.wrapS=dt,e.mapping=303,e.colorSpace=at,i.sky=e})]),c=ap(r,async n=>{let r=e&&T_.has(n)?`-compact`:``,a=n===`Mara`&&t?`Rider`:n,o=n===`Mara`||w_.includes(n),c=n===`Della`?`?v=jaw1`:n===`Linn`?`?v=ashore1`:a===`Rider`?`?v=filigree2`:n===`Mara`?`?v=court10`:n===`Ves`?`?v=bearing1`:n===`Remy`?`?v=whiskers1`:o?`?v=portrait2`:{Warden:`?v=dial1`,Shade:`?v=dusk1`,Hand:`?v=grip1`,Hamlet:`?v=swallow1`,Crossing:`?v=swallows1`,Feast:`?v=sun2`,Vigil:`?v=paper2`,Reliquary:`?v=moon2`,Archive:`?v=globe2`,Conservatory:`?v=turned3`,Bath:`?v=plumes2`,Aria:`?v=rests2`}[a]||``,l=n===`Lancets`?`snowdrops`:n===`Bath`?`lunettes`:n===`Reliquary`?`vespers`:n===`Pavilions`?`panes`:null,[{scene:u,animations:d},f]=await Promise.all([l_.loadAsync(`./world/`+encodeURIComponent(a)+r+`.glb`+c),l?u_.loadAsync(`./textures/`+l+r+`.webp`):null]);f&&(f.colorSpace=at,f.anisotropy=4,i[l]=f),(a===`Rider`||w_.includes(a))&&(u.animations=d),u.traverse(e=>{e.isMesh&&(e.castShadow=!0,e.receiveShadow=e.name!==`Cameo`)});let[p]=await s;if(D_(n,u,i,t),o){let r={[n]:u};Ri(r,p,e,t),Ap(r,e,t)}return u});return await Promise.all([s,c(n)]),{models:r,tex:i,prepare:c,shade:bs()}}function D_(e,t,n,r){let i={Claret:0xf7c7b1,SleeveVelvet:0xffe6da,Travertine:0xe9d9c5,Lime:0xfff8ea,Ashlar:0xf5ebd8,Velvet:0xffe6da,Brocade:0xffd691};t.traverse(t=>{if(!t.isMesh)return;let a=t.material;if(e===`Pavilions`)return eg(a,n);if(e===`Rosette`){Pg(a,n),a.name===`Copper`&&(a.color.set(5407866),a.emissiveMap=n.flax,a.emissive.set(1588795),a.normalScale.setScalar(.42),a.roughness=.34),a.name===`LeafGold`&&(a.color.set(0xffcc79),a.metalness=.68,a.roughness=.41,a.emissiveMap=n.antique,a.emissive.set(8868389));return}if(e===`Headland`||e===`Narrows`)return Pg(a,n);if(e===`Briar`)return Rf(t,n);if(e===`Della`&&gd(a,n))return;if((e===`Feast`||e===`Winding`)&&s_(a,n),(e===`Vigil`||e===`Reliquary`)&&Np(a,n),e===`Aria`&&Lp(a,n),e===`Bath`&&Up(a,n),e===`Archive`&&Wm(a,n),e===`Conservatory`&&Jh(a,n),e===`Hamlet`){a.name===`Velvet`&&(a.side=2),a.name===`MidnightEnamel`&&La(a);let e={Wellstone:h_,LilyIvory:`flax`,LilyRose:`flax`,LilyPollen:`flax`,VesperSlate:`marble_cliff_02`,ChasedCopper:`antique`,LeafGold:`antique`,Kingfisher:`antique`,LostSilk:`flax`,RoseRibbon:y_,Oilskin:`brown_leather`,Folds:`flax`,LinnWax:`flax`,OrchardBark:__,HeartRing:`weathered_brown_planks`,Hemp:`flax`,Cotta:`worn_mossy_plasterwall`,ChestnutPlank:`weathered_brown_planks`,MarinePaint:`weathered_brown_planks`,WinePaint:`weathered_brown_planks`,Canvas:`flax`,CanvasStripe:`flax`,Heartwood:`weathered_brown_planks`,Freestone:h_,Patina:`metal_plate`,Amberglass:`antique`,Honeyglass:`flax`}[a.name];if(e){let r={LostSilk:.139,RoseRibbon:.175,Kingfisher:.19,LeafGold:.24};if(p(t.geometry,r[a.name]||1.26,a.name===`OrchardBark`),a.map=n[e],a.normalMap=n[e+`-n`],a.roughnessMap=n[e+`-r`]||null,r[a.name]&&(a.side=2,a.normalScale.setScalar(a.name===`LostSilk`?.49:.22),a.name===`LeafGold`&&(a.color.set(0xf1ad52),a.roughness=.47,a.normalScale.setScalar(.41)),a.name===`LostSilk`&&a.color.set(2516061)),a.name===`OrchardBark`&&(a.color.set(0xc2af99),a.normalScale.setScalar(.81),a.onBeforeCompile=e=>{e.uniforms.moss={value:n.leafy_grass},e.vertexShader=`varying vec3 wood;
+      `)}),e.name===`FeastFlax`&&(e.side=2,ps(e,`linen`))}function c_({group:e,blocks:t,put:n,prefab:r,shadow:i,cyl:a,orb:o,mapped:s,warm:c,bush:l}){let u=s(`flax`,0xffddaa);function d(s,d,f){r(`FeastLinen`,s,0,d);for(let e=-1;e<=1;e++)t.push([s+e*.94,d,.762,1.22]);i(s,d,4.81,2.64);for(let e of[-1,1]){let n=e*f,a=s+.64*e;r(`FeastSetting`,a,.91,d+.324*n,n>0?0:Math.PI),r(`FeastCup`,a+.183*n,.91,d+.067*n);let o=d+(e<0?1.103:.943)*n;r(`FeastChair`,a,0,o,(n>0?Math.PI:0)+e*(e<0?.36:.083)),i(a,o,1.42),t.push([a,o,.336,1.16])}r(`FeastEwer`,s,.91,d,.42),l(s,1.42,d,.251,69,!0);for(let e=0;e<4;e++){let t=s-1.11+.089*Math.cos(e*2.39),r=d+.086*Math.sin(e*2.39),i=.17+.058*e;n(a,u,t,.91+i*.5,r,.033,i,.033),n(o,c,t,.95+i,r,.016,.047,.016)}for(let e=0;e<4;e++)r(`FeastPear`,s+1.09+.085*Math.cos(e*1.57),1.004,d+.097*Math.sin(e*1.57),e,.56);let p=new b(0xffbb60,2.15,2.8,1.8);p.position.set(s-1.11,1.34,d),e.add(p)}d(-4.4,11.38,-1),d(6.18,-10.51,1);for(let e of[-1,1])for(let n of[-17,-7,4.8,15.2]){let a=e*5.25;r(`Lamp`,a,.014,n,0,.87),i(a,n,1.49),t.push([a,n,.34])}}var l_=new ze().setMeshoptDecoder(n),u_=new Pe,d_=(e=0,t=0,n=0)=>new I(e,t,n),f_=Math.PI*2,p_=`monastery_stone_floor`,m_=`marble_cliff_02`,h_=`old_sandstone_02`,g_=`leafy_grass`,__=`bark_brown_01`,v_=`quatrefoil_jacquard_fabric`,y_=`velour_velvet`,b_=`white_sandstone_bricks_03`,x_=`worn_mossy_plasterwall`,S_={Claret:y_,SleeveVelvet:y_,Travertine:x_,Lime:x_,Ashlar:b_,Velvet:y_,Brocade:`gilt`},C_=[`Shade`,`Warden`,`Automaton`],w_=[`Ivo`,`Della`,`Remy`,`Ves`,`Linn`],T_=new Set([`Winding`,`Rosette`,`Narrows`,`Pavilions`,`Headland`,`Briar`,`Feast`,`Vigil`,`Reliquary`,`Aria`,`Bath`,`Archive`,`Fern`,`Lancets`,`Conservatory`,...w_,...C_,`Hamlet`,`Mara`,`Arc`,`Pier`,`Basin`,`Spire`,`Sentinel`]);async function E_(e,t=!1,n){let r={},i={},a=[...a_,`mossy_cobblestone`,`weathered_brown_planks`,`roof_slates_02`,p_,y_,b_,x_,`gilt`,`flax`,`antique`,`quill`],o=[...t?[`goldwork`]:[],`enamel`,`rider`,`needlework`,`relief`,`portraits`,`workrooms`,`meadow`,`sprays`,`pear-leaves`,`orchard`,`ripples`,`fir_tree_01`,`island_tree_01`],s=Promise.all([Ni(),cp().then(e=>i.branchTips=e),...[...a,`ganges_river_pebbles`,m_,h_,g_,__,v_,`swallows`,...o].flatMap(e=>(o.includes(e)?[``]:a.includes(e)?[``,`-n`,`-r`]:[``,`-n`]).map(async t=>{let n=await u_.loadAsync(`./textures/`+e+t+`.webp`+(e===`sprays`?`?v=pear1`:e===`portraits`?`?v=sittings2`:e===`relief`?`?v=relief2`:``));!t&&e!==`ripples`&&e!==`relief`&&e!==`goldwork`&&e!==`enamel`&&(n.colorSpace=at),n.wrapS=n.wrapT=dt,n.anisotropy=4,i[e+t]=n})),...[`clouds`,`skyline`].map(async e=>{let t=await u_.loadAsync(`./textures/`+e+`.webp`);t.wrapS=dt,e===`skyline`&&(t.generateMipmaps=!1,t.minFilter=Be),i[e]=t}),u_.loadAsync(`./textures/alps.webp`).then(e=>{e.wrapS=dt,e.mapping=303,e.colorSpace=at,i.sky=e})]),c=ap(r,async n=>{let r=e&&T_.has(n)?`-compact`:``,a=n===`Mara`&&t?`Rider`:n,o=n===`Mara`||w_.includes(n),c=n===`Della`?`?v=jaw1`:n===`Linn`?`?v=ashore1`:a===`Rider`?`?v=shoulders1`:n===`Mara`?`?v=court10`:n===`Ves`?`?v=bearing1`:n===`Remy`?`?v=whiskers1`:o?`?v=portrait2`:{Warden:`?v=dial1`,Shade:`?v=dusk1`,Hand:`?v=grip1`,Hamlet:`?v=swallow1`,Crossing:`?v=swallows1`,Feast:`?v=sun2`,Vigil:`?v=paper2`,Reliquary:`?v=moon2`,Archive:`?v=globe2`,Conservatory:`?v=turned3`,Bath:`?v=plumes2`,Aria:`?v=rests2`}[a]||``,l=n===`Lancets`?`snowdrops`:n===`Bath`?`lunettes`:n===`Reliquary`?`vespers`:n===`Pavilions`?`panes`:null,[{scene:u,animations:d},f]=await Promise.all([l_.loadAsync(`./world/`+encodeURIComponent(a)+r+`.glb`+c),l?u_.loadAsync(`./textures/`+l+r+`.webp`):null]);f&&(f.colorSpace=at,f.anisotropy=4,i[l]=f),(a===`Rider`||w_.includes(a))&&(u.animations=d),u.traverse(e=>{e.isMesh&&(e.castShadow=!0,e.receiveShadow=e.name!==`Cameo`)});let[p]=await s;if(D_(n,u,i,t),o){let r={[n]:u};Ri(r,p,e,t),Ap(r,e,t)}return u});return await Promise.all([s,c(n)]),{models:r,tex:i,prepare:c,shade:bs()}}function D_(e,t,n,r){let i={Claret:0xf7c7b1,SleeveVelvet:0xffe6da,Travertine:0xe9d9c5,Lime:0xfff8ea,Ashlar:0xf5ebd8,Velvet:0xffe6da,Brocade:0xffd691};t.traverse(t=>{if(!t.isMesh)return;let a=t.material;if(e===`Pavilions`)return eg(a,n);if(e===`Rosette`){Pg(a,n),a.name===`Copper`&&(a.color.set(5407866),a.emissiveMap=n.flax,a.emissive.set(1588795),a.normalScale.setScalar(.42),a.roughness=.34),a.name===`LeafGold`&&(a.color.set(0xffcc79),a.metalness=.68,a.roughness=.41,a.emissiveMap=n.antique,a.emissive.set(8868389));return}if(e===`Headland`||e===`Narrows`)return Pg(a,n);if(e===`Briar`)return Rf(t,n);if(e===`Della`&&gd(a,n))return;if((e===`Feast`||e===`Winding`)&&s_(a,n),(e===`Vigil`||e===`Reliquary`)&&Np(a,n),e===`Aria`&&Lp(a,n),e===`Bath`&&Up(a,n),e===`Archive`&&Wm(a,n),e===`Conservatory`&&Jh(a,n),e===`Hamlet`){a.name===`Velvet`&&(a.side=2),a.name===`MidnightEnamel`&&La(a);let e={Wellstone:h_,LilyIvory:`flax`,LilyRose:`flax`,LilyPollen:`flax`,VesperSlate:`marble_cliff_02`,ChasedCopper:`antique`,LeafGold:`antique`,Kingfisher:`antique`,LostSilk:`flax`,RoseRibbon:y_,Oilskin:`brown_leather`,Folds:`flax`,LinnWax:`flax`,OrchardBark:__,HeartRing:`weathered_brown_planks`,Hemp:`flax`,Cotta:`worn_mossy_plasterwall`,ChestnutPlank:`weathered_brown_planks`,MarinePaint:`weathered_brown_planks`,WinePaint:`weathered_brown_planks`,Canvas:`flax`,CanvasStripe:`flax`,Heartwood:`weathered_brown_planks`,Freestone:h_,Patina:`metal_plate`,Amberglass:`antique`,Honeyglass:`flax`}[a.name];if(e){let r={LostSilk:.139,RoseRibbon:.175,Kingfisher:.19,LeafGold:.24};if(p(t.geometry,r[a.name]||1.26,a.name===`OrchardBark`),a.map=n[e],a.normalMap=n[e+`-n`],a.roughnessMap=n[e+`-r`]||null,r[a.name]&&(a.side=2,a.normalScale.setScalar(a.name===`LostSilk`?.49:.22),a.name===`LeafGold`&&(a.color.set(0xf1ad52),a.roughness=.47,a.normalScale.setScalar(.41)),a.name===`LostSilk`&&a.color.set(2516061)),a.name===`OrchardBark`&&(a.color.set(0xc2af99),a.normalScale.setScalar(.81),a.onBeforeCompile=e=>{e.uniforms.moss={value:n.leafy_grass},e.vertexShader=`varying vec3 wood;
 `+e.vertexShader.replace(`#include <begin_vertex>`,`
               #include <begin_vertex>
               wood=position;
