@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-15",
+  "slug": "test-paint-in-the-light-you-live-in",
+  "title": "Test paint in the light you live in",
+  "category": "Interiors",
+  "description": "Put two movable paint samples on your wall and see how they look by the window, in the shade and after dark.",
+  "image": "test-paint-in-the-light-you-live-in.webp",
+  "alt": "Olive and muted sage paint samples are taped to a plaster wall between a winter window and a lit ceramic lamp.",
+  "image_caption": "AI-generated editorial illustration.",
+  "sections": [
+    {
+      "heading": "Give each color room to show itself",
+      "paragraphs": [
+        "At the paint counter, olive and sage might seem interchangeable. Bring them into a room with an oak cabinet and a linen curtain and the difference becomes easier to see. Pick two close candidates and use large peel-and-stick samples or make a movable board for each. Write the color name on the back so you can keep track.",
+        "Place the samples upright where the paint will go. Start beside something you plan to keep, such as a timber doorframe, the sofa or the floor. Step back to your usual place in the room. A green you like at arm’s length might look heavier from across the room, or warmer next to the wood."
+      ]
+    },
+    {
+      "heading": "Move the samples to a second wall",
+      "paragraphs": [
+        "Try the boards near the window first, then move them to a wall farther inside the room. Sherwin-Williams explains how room lighting changes the appearance of paint and recommends moving sample boards around before committing. Keep both samples at the same height and a hand’s width apart. Then swap their positions to see whether one side of the wall is getting more light.",
+        "Write a few words about what you see instead of ranking the colors right away. “Olive looks brown beside the cabinet” or “sage looks grey in the hall” will help you remember how each spot changes the comparison."
+      ]
+    },
+    {
+      "heading": "Use the lamps you actually turn on",
+      "paragraphs": [
+        "Check the color after dark. Turn on the lamps you normally use and look again from a place you spend time. In a bedroom that might be the edge of the bed. In the front hall it might be the doorway, where you see the wall for a few seconds at a time.",
+        "If your favorite changes between morning and evening, give more weight to when you use the room. Leave the boards up until the next day and look once more as you pass. That quick second look often makes the choice easier."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Sherwin-Williams · Color and light",
+      "url": "https://www.sherwin-williams.com/homeowners/inspiration/sw-video-clr-light-simp-clr"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Render",
+    "description": "Use a room photo to explore wall colors and finishes as concept images. Check your final color on a physical sample in your own room. AI generation uses paid credits. Android also supports a separately billed OpenAI API key.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-render/id6799261681"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitecturerender"
+      }
+    ]
+  },
+  "image_prompt": "Original full-bleed landscape 3:2 editorial interiors photograph for Oanarina Journal. A refined but lived-in apartment corner with soft warm white plaster, a tall left-hand timber window and linen curtain, two letter-size flat removable painted sample cards vertically taped side by side to the wall with narrow cream painter's tape, one muted olive green and one softer sage-grey green. Add a simple oak sideboard and one turned-on low mushroom-shaped stoneware lamp casting a modest warm pool near the samples, plus a subtle glimpse of warm wood floor. Both cards stay clear partners near center with simple shapes and high separation. Quiet winter late-day blue daylight through the window against warm amber lamp, dimensional realistic shadows, natural material textures, restrained modern interior design magazine, no people, no readable markings, no phones, no brand, no extra decorative chips, no side borders. Scene and camera should adapt to a tighter portrait crop while preserving both color samples and some of the lamp and window.",
+  "image_revision_prompt": "Output must be WIDE horizontal 1536 by 1024, like reference 1's canvas only. Reference 2 is the real target: outpaint its two green paint swatches taped to a plaster wall, cold winter window, oak sideboard and warm ceramic lamp so the same scene reads beautifully in a landscape aspect. Keep both cards and lamp fully visible within frame. Compose horizontally with window filling left third, centered olive and grey-sage cards, light stoneware lamp cleanly framed at right and a small hint of oak wood beneath. Cool blue late-day window versus amber lamp, warm cream plaster. Fill every part of the frame with the apartment photograph. Do not copy any content from reference 1, use only its aspect ratio. No text, borders, inset, logos, people or fruit. Professional muted editorial photograph."
+}
