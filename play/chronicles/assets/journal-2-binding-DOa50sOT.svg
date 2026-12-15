@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silver" x2=".35" y2="1">
+      <stop stop-color="#ffebbc"/><stop offset=".13" stop-color="#a38865"/>
+      <stop offset=".26" stop-color="#fcf5dd"/><stop offset=".53" stop-color="#8f7752"/>
+      <stop offset=".73" stop-color="#e4d8c0"/><stop offset=".95" stop-color="#af9460"/><stop offset="1" stop-color="#fff3d4"/>
+    </linearGradient>
+    <linearGradient id="band" x2="0" y2="1">
+      <stop stop-color="#ffffec"/><stop offset=".19" stop-color="#9d7844"/><stop offset=".34" stop-color="#eed9a2"/>
+      <stop offset=".66" stop-color="#514337"/><stop offset="1" stop-color="#eec47e"/>
+    </linearGradient>
+    <radialGradient id="opal" cx=".35" cy=".29" r=".7">
+      <stop stop-color="#eeffff"/><stop offset=".22" stop-color="#72e0c8"/>
+      <stop offset=".58" stop-color="#006353"/><stop offset=".84" stop-color="#082f31"/><stop offset="1" stop-color="#09877b"/>
+    </radialGradient>
+    <g id="petal" fill="url(#band)" stroke="#44301f" stroke-width=".58">
+      <path d="M0 0Q-1-12 11-16Q14-7 0 0"/>
+      <path d="M2-3 10-14" stroke="#fff1cd"/>
+    </g>
+    <g id="rose">
+      <use href="#petal"/><use href="#petal" transform="rotate(45)"/>
+      <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/>
+      <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+      <circle r="9" fill="#28190e" stroke="url(#band)" stroke-width="2.7"/>
+      <circle r="6.8" fill="url(#opal)" stroke="#fddc95"/>
+    </g>
+    <g id="curl" fill="none" stroke="url(#silver)" stroke-width="1.8">
+      <path d="M0 0C14-27 53 6 80-18C91-29 83-42 73-36C64-30 72-20 77-26M24-11Q50-27 66-15M57-13Q35 0 22-4"/>
+      <path d="M80-18Q101-36 122-19T169-14Q135-12 124-25Q147-17 172-19Q126-41 104-31Q91-25 98-18Q104-14 106-19" stroke-width="1.1"/>
+      <path d="M31-15Q57-41 72-15Q62-21 56-23Q46-25 31-15M7-10Q6-30 32-27Q20-17 7-10" fill="url(#band)" stroke-width=".6"/>
+      <use href="#petal" transform="translate(116 -26) rotate(104)"/>
+      <use href="#petal" transform="translate(35 -22) rotate(-78)"/>
+      <circle cx="87" cy="-35" r="2" fill="#ecdaa6"/>
+      <circle cx="89" cy="-42" r="1" fill="#ecdaa6"/>
+    </g>
+    <g id="rail">
+      <path d="M0 0H224C259 0 248-19 289-19C330-19 319 0 354 0H578" fill="none" stroke="#27170f" stroke-width="6"/>
+      <path d="M0 0H224C259 0 248-19 289-19C330-19 319 0 354 0H578" fill="none" stroke="url(#silver)" stroke-width="3"/>
+      <path d="M24-5H211Q235-5 263-24Q275-32 289-31Q303-32 315-24Q343-5 367-5H554" fill="none" stroke="#d4b989"/>
+      <path d="M110-10H205L226-14L205-18H170L208-15Z M468-10H373L352-14L373-18H408L370-15Z" fill="url(#band)"/>
+      <use href="#curl"/><use href="#curl" transform="translate(578 0) scale(-1 1)"/>
+      <use href="#rose" transform="translate(289 -17)"/>
+    </g>
+    <g id="corner">
+      <use href="#rose"/>
+      <path d="M-6 10C-36 28-14 60 0 76Q-34 51-29 26T-1 0" fill="url(#band)" stroke="#391f13"/>
+      <path d="M-22 8Q-45 33-11 77C7 103-19 127-22 108Q-23 96-14 100M-4 86Q-24 70-24 53" fill="none" stroke="url(#silver)" stroke-width="2"/>
+      <use href="#petal" transform="translate(-8 76) rotate(-66)"/>
+    </g>
+    <g id="edge">
+      <use href="#rail"/><use href="#corner"/><use href="#corner" transform="translate(578 0) scale(-1 1)"/>
+    </g>
+  </defs>
+  <rect x="4" y="4" width="992" height="552" rx="9" fill="none" stroke="#19150e" stroke-width="8"/>
+  <rect x="7" y="7" width="986" height="546" rx="8" fill="none" stroke="url(#silver)" stroke-width="4"/>
+  <rect x="12" y="12" width="976" height="536" rx="6" fill="none" stroke="#d9b786"/>
+  <g transform="translate(69 59)">
+    <path d="M0 0V442H578V0Z" fill="none" stroke="#362318" stroke-width="11"/>
+    <path d="M0 0V442H578V0Z" fill="none" stroke="url(#silver)" stroke-width="6"/>
+    <rect x="6" y="6" width="566" height="430" rx="17" fill="none" stroke="#956c3e" stroke-width="1.4"/>
+    <rect x="9" y="9" width="560" height="424" rx="14" fill="none" stroke="#9e7246" stroke-width=".9"/>
+    <use href="#edge"/><use href="#edge" transform="translate(0 442) scale(1 -1)"/>
+    <use href="#rose" transform="translate(0 221) scale(.71)"/><use href="#rose" transform="translate(578 221) scale(.71)"/>
+  </g>
+</svg>
