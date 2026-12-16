@@ -19,18 +19,23 @@ varying vec3 pane;
       float bloom=texture2D(map,pane.xz*vec2(.47,.13)).g;
       float grime=smoothstep(.12,.55,.44*dust+.56*bloom);
       vec3 frost=mix(vec3(.21,.435,.352),vec3(.69,.87,.82),tint);
-      diffuseColor=vec4(frost*(.71+.52*grime-.37*rim),.123+.16*grime+.19*rim+.115*tint);`)},t}function s(e){let t=17.82-e;return new a(-5.32+t/3,e,-6+t/2)}function c(){let e=[],r=[],i=[];for(let t=-4;t<=4;t++){let n=e.length/3;for(let[n,r]of[[-1,0],[1,0],[1,1],[-1,1]])e.push(n,r,t/4.5),i.push((n+1)/2,r);r.push(n,n+1,n+2,n,n+2,n+3)}let a=new t;return a.setAttribute(`position`,new n(e,3)),a.setAttribute(`uv`,new n(i,2)),a.setIndex(r),a}function l(t,n){let i=c(),a=new e({uniforms:{map:{value:n.worn_mossy_plasterwall},vent:t.userData.vent,top:{value:s(17.82)},foot:{value:s(0)}},side:2,depthWrite:!1,transparent:!0,blending:2,vertexShader:`
+      diffuseColor=vec4(frost*(.71+.52*grime-.37*rim),.123+.16*grime+.19*rim+.115*tint);`)},t}function s(e){let t=17.82-e;return new a(-5.32+t/3,e,-6+t/2)}function c(){let e=[],r=[];for(let t=-4;t<=4;t++){let n=e.length/3;for(let[n,r]of[[-1,0],[1,0],[1,1],[-1,1]])e.push(n,r,t/4.5);r.push(n,n+1,n+2,n,n+2,n+3)}let i=new t;return i.setAttribute(`position`,new n(e,3)),i.setIndex(r),i}function l(t,n){let i=c(),a=new e({uniforms:{map:{value:n.worn_mossy_plasterwall},vent:t.userData.vent,top:{value:s(17.82)},foot:{value:s(0)}},side:2,depthWrite:!1,transparent:!0,blending:2,vertexShader:`
       uniform vec3 top,foot;
       varying vec3 local;
       varying float nearFade;
-      varying vec2 grain;
+      varying float scatter;
       void main(){
-        grain=uv;
+
         vec3 sun=normalize(top-foot);
         vec3 side=cross(sun,cameraPosition-foot);
         side=dot(side,side)<.00001?vec3(.83205,0.,-.5547):normalize(side);
         vec3 across=cross(side,sun);
         vec3 p=mix(foot,top,position.y)+2.82*(side*position.x+across*position.z);
+        // The nine slices add after the display transform on phones.
+        // Match the directional scatter of the depth pass without
+        // bleaching the foliage when viewed from across the pond.
+        float forward=max(0.,dot(normalize(p-cameraPosition),sun));
+        scatter=.0086+.012*forward*forward*forward;
         vec4 eye=viewMatrix*vec4(p,1.);
         local=vec3(p.xz+(top.y-p.y)*vec2(-.333333,-.5)-top.xz,p.y);
         nearFade=smoothstep(.15,2.,-eye.z);
@@ -38,17 +43,17 @@ varying vec3 pane;
       }`,fragmentShader:`
       uniform float vent;
       uniform sampler2D map;
-      varying vec2 grain;
+      varying float scatter;
       varying vec3 local;
       varying float nearFade;
       void main(){
         vec2 f=abs(local.xy)*vec2(1.,.77);
-        float beam=1.-smoothstep(.97,2.38,max(f.x,f.y));
+        float beam=1.-smoothstep(1.16,2.47,max(f.x,f.y));
         float bars=smoothstep(.04,.26,abs(fract(local.x/1.49)-.5));
         float lit=beam*mix(.36+.64*bars,1.56,vent);
         float air=smoothstep(-.2,1.4,local.z)*(1.-smoothstep(16.2,17.92,local.z));
-        float fleck=.92+.29*texture2D(map,vec2(local.x+.21*local.y,grain.y*.95)).g;
-        gl_FragColor=vec4(1.,.966,.82,.036*air*lit*nearFade*fleck);
+        float fleck=.92+.29*texture2D(map,vec2(local.x+.21*local.y,local.z*.053)).g;
+        gl_FragColor=vec4(1.,.966,.82,scatter*air*lit*nearFade*fleck);
         #include <colorspace_fragment>
       }`});a.map=a.uniforms.map.value,a.forceSinglePass=!0;let o=new r(i,a);o.name=`North vent sunlight`,o.frustumCulled=!1,o.renderOrder=3,t.add(o)}function u(t,n){let i=new e({uniforms:{map:{value:n.worn_mossy_plasterwall}},side:2,depthWrite:!1,transparent:!0,blending:2,vertexShader:`
       varying vec3 local;
