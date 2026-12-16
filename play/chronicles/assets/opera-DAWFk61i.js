@@ -1,4 +1,27 @@
-import{t as e}from"./candlelight-BkiRpEYB.js";import{F as t,P as n}from"./sound-DFcyan0V.js";import{A as r,At as i,Ct as a,I as o,Jt as s,_t as c,en as l,ot as u,xt as d,y as f,zt as p}from"./meshopt_decoder.module-COQG5leU.js";import{G as ee,H as m,K as te,U as ne,W as h,q as re}from"./game-ByA4geDb.js";var g=Math.PI,_={AriaWalnut:[`wood_table_001`,0xd79969],AriaLeaf:[`antique`,0xe0b57b],AriaPleat:[`velour_velvet`,0xb16a55],AriaLacquer:[`wood_table_001`,3418163],AriaMaple:[`wood_table_001`,0xffb76b],AriaKeys:[`flax`,0xffefd1],AriaGesso:[`worn_mossy_plasterwall`,0xfff0da],AriaSilk:[`velour_velvet`,0xc76253],AriaBrass:[`antique`,0xe8b675],AriaCrystal:[`antique`,0xffe6c6],AriaCandle:[`flax`,0xffedcd]};function v(e,t){let[n,r]=_[e.name];if(e.map=t[n],e.normalMap=t[n+`-n`],e.color.set(r),e.normalScale.setScalar(e.name===`AriaLacquer`?.072:.36),e.roughnessMap=t[n+`-r`]||null,e.side=2,[`AriaLeaf`,`AriaWalnut`,`AriaPleat`].includes(e.name)&&(e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 boxP;
+import{t as e}from"./candlelight-K49C7WLG.js";import{F as t,P as n}from"./sound-DFcyan0V.js";import{A as r,At as i,Ct as a,I as o,Jt as s,_t as c,en as l,ot as u,xt as d,y as f,zt as p}from"./meshopt_decoder.module-kajtkOOm.js";import{G as ee,H as m,K as te,U as ne,W as h,q as re}from"./game-CxxP-gTP.js";var g=Math.PI,_={AriaWalnut:[`wood_table_001`,0xd79969],AriaLeaf:[`antique`,0xe0b57b],AriaPleat:[`velour_velvet`,0xb16a55],AriaLacquer:[`wood_table_001`,3418163],AriaMaple:[`wood_table_001`,0xffb76b],AriaKeys:[`flax`,0xffefd1],AriaGesso:[`worn_mossy_plasterwall`,0xfff0da],AriaSilk:[`velour_velvet`,0xc76253],AriaBrass:[`antique`,0xe8b675],AriaVarnish:[`wood_table_001`,6504246],AriaChasing:[`antique`,0xffca79],AriaCushion:[`velour_velvet`,0xd67672],AriaCrystal:[`antique`,0xffe6c6],AriaCandle:[`flax`,0xffedcd]};function v(e,t){let[n,r]=_[e.name];if(e.map=t[n],e.normalMap=t[n+`-n`],e.color.set(r),e.normalScale.setScalar(e.name===`AriaLacquer`?.072:.36),e.roughnessMap=t[n+`-r`]||null,e.side=2,[`AriaVarnish`,`AriaChasing`,`AriaCushion`].includes(e.name)){let t=e.name===`AriaChasing`,n=e.name===`AriaCushion`;e.normalScale.setScalar(n?.32:t?.21:.11),e.customProgramCacheKey=()=>e.name,e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 hullP;
+`+e.vertexShader.replace(`#include <begin_vertex>`,`
+        #include <begin_vertex>
+        hullP=position;
+      `),e.fragmentShader=`varying vec3 hullP;
+`+e.fragmentShader.replace(`#include <opaque_fragment>`,`
+        vec3 lamp=vec3(hullP.x-.034,hullP.y-.92,abs(hullP.z)-2.38);
+        float glow=.148/(.254+dot(lamp,lamp));
+        float edge=1.-abs(dot(normal,normalize(vViewPosition)));
+        float rim=edge*edge;
+        vec3 amber=vec3(1.,.51,.19);
+        float diffuse=.57+.43*dot(normal,normalize(vec3(-.41,.84,.31)));
+        outgoingLight+=diffuseColor.rgb*diffuse*(vec3(.113,.112,.129)+glow*amber);
+        ${n?`
+          outgoingLight+=vec3(.24,.041,.013)*rim*(glow+.23);
+        `:t?`
+          outgoingLight+=vec3(1.,.752,.35)*rim*(.082+.23*glow);
+        `:`
+          // Damp wood under the gunwale catches the colour of the pit.
+          float wet=1.-smoothstep(-.072,.087,hullP.y+.023*sin(hullP.z*23.));
+          outgoingLight+=vec3(.017,.036,.047)*(.32+rim)*(1.+wet);
+        `}
+        #include <opaque_fragment>
+      `)}}if([`AriaLeaf`,`AriaWalnut`,`AriaPleat`].includes(e.name)&&(e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 boxP;
 `+e.vertexShader.replace(`#include <begin_vertex>`,`
         #include <begin_vertex>
         boxP=position;
