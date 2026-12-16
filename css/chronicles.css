@@ -26,6 +26,8 @@
 .vesper-play svg {width:18px;height:18px}
 .vesper {background:#171411;color:#f3e5ce;padding:0 0 1px}
 .vesper .container {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px;padding-block:76px;border-bottom:1px solid #bc94574d}
+.vesper .vesper-trailer {display:block;margin:0 auto;text-align:center;scroll-margin-top:70px}
+.vesper-trailer figcaption {color:#daba7c;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 .vesper header {grid-column:1/-1;text-align:center}
 .vesper header span {font-size:13px;margin:0 0 15px;color:#daba7c}
 .vesper h2 {font-size:clamp(36px,4.2vw,65px);margin:0;color:#ffefcf}
