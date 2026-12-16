@@ -1,4 +1,4 @@
-import{$t as e,E as t,H as n,Pt as r,ct as i,lt as a}from"./GLTFLoader-CbqHtVwW.js";function o(e){let t=new a({map:e.worn_mossy_plasterwall,transparent:!0,depthWrite:!1});return t.customProgramCacheKey=()=>`rolled-glass`,t.onBeforeCompile=e=>{e.vertexShader=`#ifndef USE_INSTANCING
+import{$t as e,E as t,H as n,Pt as r,ct as i,lt as a}from"./GLTFLoader-Bpa_whYg.js";function o(e){let t=new a({map:e.worn_mossy_plasterwall,transparent:!0,depthWrite:!1});return t.customProgramCacheKey=()=>`rolled-glass`,t.onBeforeCompile=e=>{e.vertexShader=`#ifndef USE_INSTANCING
 attribute vec3 dryPane;
 #endif
 varying vec3 pane;
