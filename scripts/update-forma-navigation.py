@@ -4,7 +4,7 @@ import re
 import sys
 only_game = "--chronicles" in sys.argv
 compact='''<nav class="forma-site-discovery" aria-label="Site apps"><details><summary>Algorithms</summary><a href="{prefix}apps.html">All apps</a><a href="{prefix}forma.html">Forma</a><a href="{prefix}photo-editor.html">Photo Editor for Mac</a><a href="{prefix}archi-tool.html">Archi Tool</a></details></nav>'''
-game='<a href="{prefix}chronicles.html">Chronicles of the Thirteenth Bell</a>'
+game='<a href="{prefix}chronicles.html">Chronicles Games</a>'
 style='''<style>.forma-site-discovery{font:13px/1.6 system-ui,sans-serif;margin:14px 0 24px;color:inherit}.forma-site-discovery details{position:relative;width:max-content;max-width:100%;border:1px solid #9c889a77;border-radius:9px;padding:8px 13px;background:#f6f1f8;color:#49344f}.forma-site-discovery summary{cursor:pointer;list-style:revert}.forma-site-discovery a{display:block;padding:7px 8px;color:#674c78;text-decoration:none}.forma-site-discovery a:hover{text-decoration:underline}.forma-site-discovery a:focus-visible,.forma-site-discovery summary:focus-visible{outline:2px solid #9670af;outline-offset:3px}</style>'''
 changed=[]
 for path in list(Path('.').glob('*.html'))+[Path('wle/index.html')]:
@@ -16,6 +16,7 @@ for path in list(Path('.').glob('*.html'))+[Path('wle/index.html')]:
  def menu(m):
   items=m[2].replace('<a href="https://aetherfold4d.com">Aetherfold 4D</a>', '<a href="https://aetherfold4d.com" target="_blank" rel="noopener">Aetherfold 4D</a>')
   if only_game:items=m[2]
+  items=re.sub(r'(<a href="chronicles\.html"[^>]*>)[^<]*(</a>)',r'\g<1>Chronicles Games\g<2>',items)
   if 'href="chronicles.html"' not in items:
    anchor='<li><a href="racing-speed.html">Racing Speed</a></li>'
    if anchor not in items:
@@ -44,6 +45,7 @@ for path in list(Path('.').glob('*.html'))+[Path('wle/index.html')]:
   anchor=f'<summary>Algorithms</summary><a href="{prefix}apps.html">All apps</a>'
   assert s.count(anchor)==1, path
   link=game.format(prefix=prefix)
+  s=s.replace(anchor+f'<a href="{prefix}chronicles.html">Chronicles of the Thirteenth Bell</a>',anchor+link,1)
   if not s.startswith(link,s.index(anchor)+len(anchor)):
    s=s.replace(anchor,anchor+link,1)
   assert s.count(anchor+link)==1,path

@@ -31,12 +31,69 @@
         var item = $(this).closest('li');
         item.parent().addClass('algorithms-dropdown');
         if (!item.siblings().find('a[href="chronicles.html"]').length) {
-            item.after('<li><a href="chronicles.html">Chronicles of the Thirteenth Bell</a></li>');
+            item.after('<li><a href="chronicles.html">Chronicles Games</a></li>');
         }
     });
     if ($.fn.classyNav) {
         $('#oneMusicNav').classyNav();
     }
+
+    // Each category destination is also a link inside its dropdown. The
+    // heading opens the list, including on wide touch screens and keyboards.
+    var categories = $('#oneMusicNav .classynav > ul > li.cn-dropdown-item');
+    var mobileNav = window.matchMedia('(max-width: 991px)');
+    function setCategory(item, open) {
+        item.toggleClass('menu-expanded', open).removeClass('menu-dismissed');
+        item.children('a').attr('aria-expanded', String(open));
+    }
+    function closeCategories() {
+        setCategory(categories, false);
+    }
+    categories.each(function () {
+        var item = $(this);
+        var label = item.children('a').attr({role: 'button', 'aria-expanded': 'false'});
+        var trigger = item.children('.dd-trigger');
+        trigger.on('click', function () {
+            label.attr('aria-expanded', String(item.hasClass('active')));
+        });
+        label.on('click', function (event) {
+            event.preventDefault();
+            if (mobileNav.matches) {
+                trigger.trigger('click');
+                return;
+            }
+            var open = !item.hasClass('menu-expanded');
+            closeCategories();
+            setCategory(item, open);
+            item.toggleClass('menu-dismissed', !open);
+        }).on('keydown', function (event) {
+            if (event.key === ' ') {
+                event.preventDefault();
+                if (!event.repeat) label.trigger('click');
+            }
+        });
+        item.on('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            if (mobileNav.matches) {
+                if (item.hasClass('active')) trigger.trigger('click');
+            } else {
+                setCategory(item, false);
+                item.addClass('menu-dismissed');
+            }
+            label[0].focus();
+        }).on('mouseleave', function () {
+            if (!mobileNav.matches) setCategory(item, false);
+        }).on('focusout', function (event) {
+            if (!mobileNav.matches && !this.contains(event.relatedTarget)) setCategory(item, false);
+        });
+    });
+    $(document).on('click', function (event) {
+        if (!mobileNav.matches && !$(event.target).closest('.cn-dropdown-item').length) closeCategories();
+    });
+    mobileNav.addEventListener('change', function () {
+        closeCategories();
+        categories.removeClass('active').children('.dropdown').stop(true, true).css('display', '');
+    });
 
     // :: 3.0 Sliders Active Code
     if ($.fn.owlCarousel) {
