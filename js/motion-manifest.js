@@ -1,5 +1,11 @@
 /* Shared scroll-header films; Forma uses generated brand artwork, while its product walkthroughs remain real editor recordings. */
 window.OANA_MOTION = {
+  "chronicles": {
+    "src": "media/chronicles/wide.mp4",
+    "portraitSrc": "media/chronicles/tall.mp4",
+    "poster": "media/chronicles/wide.jpg",
+    "sameImage": true
+  },
   "racing-speed": {
     "src": "media/motion/sirea-pulse-wide.mp4",
     "portraitSrc": "media/motion/sirea-pulse-portrait.mp4",

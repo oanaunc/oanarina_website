@@ -138,7 +138,7 @@
     videos.forEach(item => { if (item !== active) releaseHeader(item); });
     if (active && !active.video.getAttribute('src')) {
       // Buffer only the active short film where paused random seeks need later frames.
-      if (['racing-speed', 'forma', 'ui-tool', 'drawings', 'artbio', 'jackets', 'purses', 'shoes', 'furniture', 'photography'].includes(name)) active.video.preload = 'auto';
+      if (['chronicles', 'racing-speed', 'forma', 'ui-tool', 'drawings', 'artbio', 'jackets', 'purses', 'shoes', 'furniture', 'photography'].includes(name)) active.video.preload = 'auto';
       active.video.src = active.video.dataset.src;
       active.video.load();
     }
@@ -176,7 +176,7 @@
       seek(item);
       item.video.style.opacity = !disabled && item.ready && !item.failed ? String(Math.min(1, target * 10)) : '0';
     });
-    cue.style.opacity = target > .8 || disabled ? '0' : '1';
+    cue.style.opacity = target > .8 || disabled || saveData ? '0' : '1';
     skip.hidden = rect.bottom < 0 || disabled || saveData;
     if (name === 'index' && window.jQuery?.fn.owlCarousel) {
       const stop = disabled || saveData || !near || (target > 0 && target < 1);
@@ -253,8 +253,8 @@
       reveal.unobserve(entry.target);
     }
   }), {threshold:.1});
-  document.querySelectorAll('.single-album-area, .single-service-area, .track-card, .artist-head, .section-heading').forEach(el => {
-    if (!stage.contains(el)) reveal.observe(el);
+  document.querySelectorAll('.single-album-area, .single-service-area, .track-card, .artist-head, .section-heading, .vesper article').forEach(el => {
+    if (!stage.contains(el) && !saveData) reveal.observe(el);
   });
   applyMotion();
 })();

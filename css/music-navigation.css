@@ -1,3 +1,22 @@
+/* Leave space for full game titles in the fixed-height Algorithms menu. */
+.breakpoint-off .classynav ul li .dropdown.algorithms-dropdown {
+  width: 336px;
+}
+
+#oneMusicNav .classynav ul li .algorithms-dropdown > li > a {
+  height: auto;
+  min-height: 35px;
+  line-height: 20px;
+  padding-block: 7px;
+  text-transform: none;
+}
+
+.breakpoint-off .classynav ul li:focus-within > .dropdown.algorithms-dropdown {
+  opacity: 1;
+  visibility: visible;
+  top: 100%;
+}
+
 /* Keep the podcast and subscription labels readable in the desktop menu. */
 .breakpoint-off .classynav ul li .dropdown.music-dropdown {
   width: 260px;
