@@ -1,4 +1,4 @@
-import{Lt as e,O as t,W as n,dt as r,ft as i,nn as a}from"./GLTFLoader-0QgSM1yj.js";function o(e){let t=new i({map:e.worn_mossy_plasterwall,transparent:!0,depthWrite:!1});return t.customProgramCacheKey=()=>`rolled-glass`,t.onBeforeCompile=e=>{e.vertexShader=`#ifndef USE_INSTANCING
+import{J as e,M as t,Vt as n,gt as r,ht as i,on as a}from"./GLTFLoader-DuKf4_pE.js";function o(e){let t=new r({map:e.worn_mossy_plasterwall,transparent:!0,depthWrite:!1});return t.customProgramCacheKey=()=>`rolled-glass`,t.onBeforeCompile=e=>{e.vertexShader=`#ifndef USE_INSTANCING
 attribute vec3 dryPane;
 #endif
 varying vec3 pane;
@@ -19,7 +19,7 @@ varying vec3 pane;
       float bloom=texture2D(map,pane.xz*vec2(.47,.13)).g;
       float grime=smoothstep(.12,.55,.44*dust+.56*bloom);
       vec3 frost=mix(vec3(.21,.435,.352),vec3(.69,.87,.82),tint);
-      diffuseColor=vec4(frost*(.71+.52*grime-.37*rim),.123+.16*grime+.19*rim+.115*tint);`)},t}function s(e){let t=17.82-e;return new a(-5.32+t/3,e,-6+t/2)}function c(){let e=[],r=[];for(let t=-4;t<=4;t++){let n=e.length/3;for(let[n,r]of[[-1,0],[1,0],[1,1],[-1,1]])e.push(n,r,t/4.5);r.push(n,n+1,n+2,n,n+2,n+3)}let i=new t;return i.setAttribute(`position`,new n(e,3)),i.setIndex(r),i}function l(t,n){let i=c(),a=new e({uniforms:{map:{value:n.worn_mossy_plasterwall},vent:t.userData.vent,top:{value:s(17.82)},foot:{value:s(0)}},side:2,depthWrite:!1,transparent:!0,blending:2,vertexShader:`
+      diffuseColor=vec4(frost*(.71+.52*grime-.37*rim),.123+.16*grime+.19*rim+.115*tint);`)},t}function s(e){let t=17.82-e;return new a(-5.32+t/3,e,-6+t/2)}function c(){let n=[],r=[];for(let e=-4;e<=4;e++){let t=n.length/3;for(let[t,r]of[[-1,0],[1,0],[1,1],[-1,1]])n.push(t,r,e/4.5);r.push(t,t+1,t+2,t,t+2,t+3)}let i=new t;return i.setAttribute(`position`,new e(n,3)),i.setIndex(r),i}function l(e,t){let r=c(),a=new n({uniforms:{map:{value:t.worn_mossy_plasterwall},vent:e.userData.vent,top:{value:s(17.82)},foot:{value:s(0)}},side:2,depthWrite:!1,transparent:!0,blending:2,vertexShader:`
       uniform vec3 top,foot;
       varying vec3 local;
       varying float nearFade;
@@ -55,7 +55,7 @@ varying vec3 pane;
         float fleck=.92+.29*texture2D(map,vec2(local.x+.21*local.y,local.z*.053)).g;
         gl_FragColor=vec4(1.,.966,.82,scatter*air*lit*nearFade*fleck);
         #include <colorspace_fragment>
-      }`});a.map=a.uniforms.map.value,a.forceSinglePass=!0;let o=new r(i,a);o.name=`North vent sunlight`,o.frustumCulled=!1,o.renderOrder=3,t.add(o)}function u(t,n){let i=new e({uniforms:{map:{value:n.worn_mossy_plasterwall}},side:2,depthWrite:!1,transparent:!0,blending:2,vertexShader:`
+      }`});a.map=a.uniforms.map.value,a.forceSinglePass=!0;let o=new i(r,a);o.name=`North vent sunlight`,o.frustumCulled=!1,o.renderOrder=3,e.add(o)}function u(e,t){let r=new n({uniforms:{map:{value:t.worn_mossy_plasterwall}},side:2,depthWrite:!1,transparent:!0,blending:2,vertexShader:`
       varying vec3 local;
       varying float nearFade;
       void main(){
@@ -78,4 +78,4 @@ varying vec3 pane;
         float air=smoothstep(0.,1.4,local.z)*(1.-smoothstep(15.,18.,local.z));
         gl_FragColor=vec4(1.,.79,.48,.031*air*disc*slit*smoothstep(.15,2.,nearFade)*fleck);
         #include <colorspace_fragment>
-      }`});i.map=i.uniforms.map.value,i.forceSinglePass=!0;let a=new r(c(),i);a.name=`Rose window sunlight`,a.frustumCulled=!1,a.renderOrder=3,t.add(a)}export{u as n,o as r,l as t};
+      }`});r.map=r.uniforms.map.value,r.forceSinglePass=!0;let a=new i(c(),r);a.name=`Rose window sunlight`,a.frustumCulled=!1,a.renderOrder=3,e.add(a)}export{u as n,o as r,l as t};
