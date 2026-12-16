@@ -3,7 +3,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
 import sys
+class PreviewServer(ThreadingHTTPServer):
+ # Several browser tabs can request six connections each during launch.
+ request_queue_size=128
+
 class RangeHandler(SimpleHTTPRequestHandler):
+ protocol_version='HTTP/1.1'
+ def handle(self):
+  try:super().handle()
+  except (ConnectionResetError,BrokenPipeError):pass
  def send_head(self):
   self.byte_range=None
   filename=Path(self.translate_path(self.path))
@@ -30,4 +38,4 @@ class RangeHandler(SimpleHTTPRequestHandler):
 if __name__=='__main__':
  port=int(sys.argv[1]) if len(sys.argv)>1 else 5182
  print(f'Preview: http://127.0.0.1:{port}',flush=True)
- ThreadingHTTPServer(('127.0.0.1',port),RangeHandler).serve_forever()
+ PreviewServer(('127.0.0.1',port),RangeHandler).serve_forever()

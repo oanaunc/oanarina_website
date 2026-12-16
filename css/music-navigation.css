@@ -1,6 +1,9 @@
 /* Leave space for full game titles in the fixed-height Algorithms menu. */
 .breakpoint-off .classynav ul li .dropdown.algorithms-dropdown {
   width: 336px;
+  /* Keep the same hit targets while the menu fades in. */
+  top: 100%;
+  transition-property: opacity;
 }
 
 #oneMusicNav .classynav ul li .algorithms-dropdown > li > a {
@@ -9,6 +12,7 @@
   line-height: 20px;
   padding-block: 7px;
   text-transform: none;
+  transition-property: color, background-color;
 }
 
 .breakpoint-off .classynav ul li:focus-within > .dropdown.algorithms-dropdown {
