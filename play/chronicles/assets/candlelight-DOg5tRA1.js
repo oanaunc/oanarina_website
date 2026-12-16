@@ -1,4 +1,4 @@
-import{Ct as e,E as t,H as n,Pt as r}from"./GLTFLoader-Bpa_whYg.js";function i(i,a){let o=new t;o.setAttribute(`position`,new n(a,3));let s={value:0},c=new r({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
+import{Ct as e,E as t,H as n,Pt as r}from"./GLTFLoader-D8KTQgM4.js";function i(i,a){let o=new t;o.setAttribute(`position`,new n(a,3));let s={value:0},c=new r({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
       uniform float time;
       varying float flutter;
       void main(){
