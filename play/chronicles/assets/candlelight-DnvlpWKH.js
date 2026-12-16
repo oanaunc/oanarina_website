@@ -1,4 +1,4 @@
-import{Mt as e,N as t,Ut as n,Y as r}from"./GLTFLoader-IPc1ZTL4.js";function i(i,a){let o=new t;o.setAttribute(`position`,new r(a,3));let s={value:0},c=new n({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
+import{Mt as e,N as t,Ut as n,Y as r}from"./GLTFLoader-nLMZJJEW.js";function i(i,a){let o=new t;o.setAttribute(`position`,new r(a,3));let s={value:0},c=new n({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
       uniform float time;
       varying float flutter;
       void main(){
