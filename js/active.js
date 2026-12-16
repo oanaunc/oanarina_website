@@ -81,6 +81,11 @@
                 item.addClass('menu-dismissed');
             }
             label[0].focus();
+        }).on('mouseenter', function () {
+            if (mobileNav.matches) return;
+            setCategory(categories.not(item), false);
+            item.removeClass('menu-dismissed');
+            label.attr('aria-expanded', 'true');
         }).on('mouseleave', function () {
             if (!mobileNav.matches) setCategory(item, false);
         }).on('focusout', function (event) {

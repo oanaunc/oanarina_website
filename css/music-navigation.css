@@ -1,9 +1,22 @@
-/* Keep long menu labels in their own rows. */
+/* Keep every submenu flush with its heading. Sliding down from 120%
+   used to leave a gap that broke hover on fast, repeated visits. */
+.breakpoint-off #oneMusicNav .classynav > ul > li > .dropdown {
+  top: 100%;
+  transition: opacity 120ms ease-out;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.breakpoint-off #oneMusicNav .classynav > ul > li:hover:not(.menu-dismissed) > .dropdown,
+.breakpoint-off #oneMusicNav .classynav > ul > li.menu-expanded > .dropdown {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+
 .breakpoint-off .classynav ul li .dropdown.algorithms-dropdown {
   width: 230px;
-  /* Keep the same hit targets while the menu fades in. */
-  top: 100%;
-  transition-property: opacity;
 }
 
 #oneMusicNav .classynav ul li .algorithms-dropdown > li > a {
@@ -15,21 +28,9 @@
   transition-property: color, background-color;
 }
 
-.breakpoint-off #oneMusicNav .classynav > ul > li.menu-expanded > .dropdown {
-  opacity: 1;
-  visibility: visible;
-  top: 100%;
-}
-
 /* Keep the podcast and subscription labels readable in the desktop menu. */
 .breakpoint-off .classynav ul li .dropdown.music-dropdown {
   width: 260px;
-}
-
-.breakpoint-off #oneMusicNav .classynav > ul > li.menu-dismissed > .dropdown {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 /* Compact portfolio navigation for standalone app and support pages. */
