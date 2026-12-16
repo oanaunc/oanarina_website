@@ -1,4 +1,4 @@
-import{Mt as e,N as t,Wt as n,Y as r}from"./GLTFLoader-CGEfb369.js";function i(i,a){let o=new t;o.setAttribute(`position`,new r(a,3));let s={value:0},c=new n({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
+import{Gt as e,Nt as t,P as n,X as r}from"./GLTFLoader-x7xlxfHl.js";function i(i,a){let o=new n;o.setAttribute(`position`,new r(a,3));let s={value:0},c=new e({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
       uniform float time;
       varying float flutter;
       void main(){
@@ -15,4 +15,4 @@ import{Mt as e,N as t,Wt as n,Y as r}from"./GLTFLoader-CGEfb369.js";function i(i
         float r=dot(p,p);
         float halo=max(0.,1.-r);
         gl_FragColor=vec4(1.,.52,.184,flutter*halo*halo*(.32/(1.+r*44.)+.28*exp(-r*157.)));
-      }`}),l=new e(o,c);return l.name=`Candlelight`,i.add(l),s}export{i as t};
+      }`}),l=new t(o,c);return l.name=`Candlelight`,i.add(l),s}export{i as t};
