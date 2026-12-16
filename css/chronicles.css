@@ -68,3 +68,7 @@
   .vesper-hero .vesper-play {font-size:15px;padding:8px 14px}
   .vesper-hero .motion-scroll-cue {display:none}
 }
+
+/* Keep each footer link in one tap target, even on a narrow phone. */
+.vesper + .footer-area .footer-nav ul{flex-wrap:wrap;gap:0 12px}
+.vesper + .footer-area .footer-nav li a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;white-space:nowrap}
