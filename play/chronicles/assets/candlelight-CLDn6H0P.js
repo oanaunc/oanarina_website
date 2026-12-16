@@ -1,4 +1,4 @@
-import{Ht as e,J as t,M as n,jt as r}from"./meshopt_decoder.module-D7RuPzzb.js";function i(i,a){let o=new n;o.setAttribute(`position`,new t(a,3));let s={value:0},c=new e({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
+import{Ht as e,J as t,M as n,jt as r}from"./meshopt_decoder.module-N8z9ug99.js";function i(i,a){let o=new n;o.setAttribute(`position`,new t(a,3));let s={value:0},c=new e({uniforms:{time:s},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
       uniform float time;
       varying float flutter;
       void main(){
