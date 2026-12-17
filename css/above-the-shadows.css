@@ -112,6 +112,10 @@
   align-items: center;
   gap: 30px;
 }
+.ats-actions {
+  flex-wrap: wrap;
+  max-width: 520px;
+}
 .ats-actions a,
 .ats-main .ats-play {
   letter-spacing: 0.065em;
@@ -428,8 +432,11 @@ body:has(.ats-main dialog[open]) {
     text-align: center;
     width: 94%;
   }
+  .ats-hero .ats-actions {
+    margin-inline: auto;
+  }
   .ats-hero .ats-date,
-  .ats-actions {
+  .ats-hero .ats-actions {
     justify-content: center;
   }
   .ats-hero .ats-date:before {
@@ -453,19 +460,18 @@ body:has(.ats-main dialog[open]) {
     font-size: 11px;
     gap: 10px;
   }
-  .ats-hero .ats-play {
+  .ats-actions .ats-play {
     padding: 10px 12px;
     gap: 8px;
   }
   .ats-actions {
     gap: 18px;
-    flex-wrap: wrap;
   }
   .ats-actions .ats-watch {
     gap: 6px;
   }
   .ats-actions a,
-  .ats-hero .ats-play {
+  .ats-actions .ats-play {
     font-size: clamp(10px, 2.9vw, 13px);
   }
   .ats-chapter {
@@ -476,6 +482,14 @@ body:has(.ats-main dialog[open]) {
   }
   .ats-hero .motion-scroll-cue {
     bottom: 56px;
+  }
+}
+@media (max-width: 364px) {
+  .ats-actions .ats-play {
+    min-height: 44px;
+  }
+  .ats-play span {
+    display: none;
   }
 }
 @media (max-height: 560px) and (orientation: landscape) {
