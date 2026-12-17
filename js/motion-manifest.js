@@ -1,5 +1,10 @@
 /* Shared scroll-header films; Forma uses generated brand artwork, while its product walkthroughs remain real editor recordings. */
 window.OANA_MOTION = {
+  "gamesbio": {
+    "src": "media/motion/gamesbio-high-wire.mp4",
+    "poster": "images/games/high-wire.jpg",
+    "sameImage": true
+  },
   "chronicles": {
     "src": "media/chronicles/wide.mp4",
     "portraitSrc": "media/chronicles/tall.mp4",

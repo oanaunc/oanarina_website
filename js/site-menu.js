@@ -74,15 +74,20 @@
                     ${item('itbio.html', 'IT Bio')}
                     ${item('algorithmsbook.html', 'Algorithms')}
                     ${item('apps.html', 'Apps Online')}
-                    ${item('racing-speed.html', 'Racing Speed')}
-                    ${item('chronicles.html', 'Chronicles Games')}
-                    ${item('above-the-shadows.html', 'Above the Shadows')}
                     ${item('photo-editor.html', 'Photo Editor for Mac')}
                     ${item('forma.html', 'Forma')}
-                    <li><a href="https://aetherfold4d.com" target="_blank" rel="noopener">Aetherfold 4D</a></li>
                     ${item('code.html', 'Code Samples')}
                     <li><a target="_blank" href="${codingBlog}">Art of Coding</a></li>
                     <li><a href="https://oanarina-journal.pages.dev/" target="_blank" rel="noopener">Oanarina Journal</a></li>
+                  </ul>
+                </li>
+                <li><a href="gamesbio.html">Games</a>
+                  <ul class="dropdown games-dropdown">
+                    ${item('gamesbio.html', 'Games Bio')}
+                    ${item('racing-speed.html', 'Racing Speed')}
+                    ${item('chronicles.html', 'Chronicles Games')}
+                    ${item('above-the-shadows.html', 'Above the Shadows')}
+                    <li><a href="https://aetherfold4d.com" target="_blank" rel="noopener">Aetherfold 4D</a></li>
                     <li><a target="_blank" href="${chess}">4D Chess</a></li>
                     <li><a target="_blank" href="${cube}">Magic Cube 4D</a></li>
                     <li><a target="_blank" href="${quiz}">Car Quiz</a></li>

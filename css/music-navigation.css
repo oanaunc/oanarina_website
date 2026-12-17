@@ -15,11 +15,12 @@
   opacity: 1;
 }
 
-.breakpoint-off .classynav ul li .dropdown.algorithms-dropdown {
+.breakpoint-off .classynav ul li .dropdown.algorithms-dropdown,
+.breakpoint-off .classynav ul li .dropdown.games-dropdown {
   width: 230px;
 }
 
-#oneMusicNav .classynav ul li .algorithms-dropdown > li > a {
+#oneMusicNav .classynav ul li :is(.algorithms-dropdown, .games-dropdown) > li > a {
   height: auto;
   min-height: 35px;
   line-height: 20px;
@@ -36,6 +37,24 @@
 /* Gallery pages load Bootstrap again after the site theme. */
 #oneMusicNav .classynav ul { margin: 0; }
 #oneMusicNav { font: 14px/1.5 "Archivo Narrow", sans-serif; }
+
+/* Keep the eight headings on one line above the mobile breakpoint. */
+@media (min-width: 992px) {
+  .header-area .breakpoint-off .container { max-width: 1240px; }
+  .breakpoint-off #oneMusicNav .classynav > ul { display: flex; }
+  /* Keep the rightmost shortcut labels inside the viewport. */
+  .breakpoint-off .login-register-btn:nth-last-child(-n+3) .tooltip-btn::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #oneMusicNav .classynav > ul > li > a { padding-inline: 5px; font-size: 15px; }
+  #oneMusicNav .nav-brand { margin-right: 4px; }
+  #oneMusicNav .login-register-cart-button { margin-left: 12px; }
+  #oneMusicNav .login-register-btn.mr-50:not(:last-child) { margin-right: 8px !important; }
+}
 
 /* Header shortcut tooltips */
 .tooltip-btn {
