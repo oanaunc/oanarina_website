@@ -1,0 +1,63 @@
+/* App and support pages keep their own typography and layout. Load only
+   the parts of the portfolio theme needed by the shared header. */
+@import url("https://fonts.googleapis.com/css?family=Archivo+Narrow:400,400i,500,500i,600,600i,700,700i");
+@import url("classy-nav.css?v=20261217-shared");
+@import url("font-awesome.min.css");
+@import url("site-header.css");
+@import url("music-navigation.css?v=20261217-shared");
+
+.standalone-page {
+  padding-top: 85px;
+  scroll-padding-top: 85px;
+}
+
+@media (max-width: 767px) {
+  .standalone-page { padding-top: 70px; scroll-padding-top: 70px; }
+}
+
+.standalone-page .header-area {
+  display: block;
+  top: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 14px/1.5 "Archivo Narrow", sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.standalone-page .oneMusic-main-menu { background: #000; }
+
+.header-area .container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+@media (min-width: 576px) { .header-area .container { max-width: 540px; } }
+@media (min-width: 768px) { .header-area .container { max-width: 720px; } }
+@media (min-width: 992px) { .header-area .container { max-width: 960px; } }
+@media (min-width: 1200px) { .header-area .container { max-width: 1140px; } }
+
+.header-area nav {
+  max-width: none;
+  gap: 0;
+  flex-wrap: nowrap;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.header-area :is(nav, ul, li, img) { margin: 0; padding: 0; }
+.header-area li { list-style: none; font: inherit; }
+.header-area a { font-family: inherit; }
+.header-area img {
+  display: inline;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  mix-blend-mode: normal;
+}
+.header-area :is(img, svg) { vertical-align: middle; }
+.header-area .login-register-cart-button { display: flex; align-items: center; }
+.header-area .col-6 { min-height: 1px; }

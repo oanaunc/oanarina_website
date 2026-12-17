@@ -16,6 +16,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Render the shared site menu into the published HTML
+        run: node scripts/render-menus.cjs --write
+
       # The Archi Tool Windows installer (~130 MB) is too big for git (GitHub's 100 MB file limit). Each .exe listed in
       # downloads/archi-tool/SHA256SUMS.txt is fetched from its GitHub release (windows-v<version> in the public
       # oanaunc/archi_tool repository, published by that repository's "Windows app" workflow after its tests passed),

@@ -8,7 +8,7 @@
 - Scroll the shared pinned breadcrumb to scrub its generated Forma brand film, using the exact Photo Editor / Archi Tool motion engine and layout. Shared Motion on/off and Skip animation controls remain available; reduced motion removes the extra scroll chapter and leaves the static poster. The decorative hero video follows the same global motion preference and pauses offscreen or when hidden. Walkthroughs require explicit playback and have native controls. There is no audio track.
 - Load the real editor on demand, open it separately, or fullscreen its frame. On narrow displays the editor has a horizontally scrollable desktop workspace. The outer page remains responsive.
 - Download the notarized Forma 1.0.5 Mac preview, verify its checksum, read the current register or download the independent local MCP package. Labels distinguish preview versions and historical recordings.
-- Find Forma under Algorithms on every shared-header page. Standalone policy/support pages and the WLE tool receive a small scoped discovery menu instead of replacing their custom layout. Vendored font specimen pages and the embedded editor bundle are not marketing pages and are excluded.
+- Find Forma under Algorithms in the shared menu on every site page, including standalone policy and support pages. The editor bundle, games and font specimens keep their own interfaces.
 - Use old `algorithm.html` / `algorithms.html` bookmarks: both redirect to `apps.html`, preserving query and fragment in JavaScript and providing a meta-refresh/visible-link fallback. The actual `algorithmsbook.html` destination is preserved.
 
 ## Current release checkpoint
@@ -41,7 +41,7 @@ node scripts/verify-forma-header.mjs
 
 Use a byte-range-aware server for the chapter-seeking check; Python’s standard `http.server` does not implement range requests and is insufficient for that check. `FORMA_TEST_URL` overrides the test origin. `FORMA_PLAYWRIGHT_PACKAGE` can point to another package.json with Playwright installed.
 
-The browser check covers real launch/draw/undo/redo/reload persistence, isolated storage keys, all register statuses/categories, keyword filtering, media controls/reduced motion, keyboard tabs, chapter seeking, download responses, compatible legacy page and redirects, and 390px layout. Screenshots are written to `/tmp/forma-desktop.png` and `/tmp/forma-mobile.png`. `scripts/update-forma-navigation.py` updates static menus idempotently; it intentionally avoids bundled/vendored HTML.
+The browser check covers real launch/draw/undo/redo/reload persistence, isolated storage keys, all register statuses/categories, keyword filtering, media controls/reduced motion, keyboard tabs, chapter seeking, download responses, compatible legacy page and redirects, and 390px layout. Screenshots are written to `/tmp/forma-desktop.png` and `/tmp/forma-mobile.png`. Edit the full site menu in `js/site-menu.js`. Local previews load it directly. The FTP workflow renders it into the published HTML. Run `node scripts/render-menus.cjs` to check the includes without modifying source pages.
 
 The public v0.1.0 DMG and its checksum are preserved. No newer installer should be called notarized until the release owner supplies Accepted notarization, stapling and Gatekeeper evidence for that artifact. The page describes an independent work in progress, not a finished design tool clone, and retains binary .fig, plugin round-trip and collaboration limits.
 

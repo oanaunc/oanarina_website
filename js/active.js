@@ -19,21 +19,6 @@
     setTimeout(hidePreloader, 1200);
 
     // :: 2.0 Nav Active Code
-    // Keep Racing Speed available in pages that still carry the older static menu.
-    $('.classynav .dropdown a[href="apps.html"]').each(function () {
-        var item = $(this).closest('li');
-        if (this.textContent.trim() === 'Apps Online' && !item.siblings().find('a[href="racing-speed.html"]').length) {
-            item.after('<li><a href="racing-speed.html">Racing Speed</a></li>');
-        }
-    });
-    // Keep the Algorithms submenu consistent on pages with older navigation.
-    $('.classynav .dropdown a[href="racing-speed.html"]').each(function () {
-        var item = $(this).closest('li');
-        item.parent().addClass('algorithms-dropdown');
-        if (!item.siblings().find('a[href="chronicles.html"]').length) {
-            item.after('<li><a href="chronicles.html">Chronicles Games</a></li>');
-        }
-    });
     if ($.fn.classyNav) {
         $('#oneMusicNav').classyNav();
     }
@@ -99,6 +84,22 @@
         closeCategories();
         categories.removeClass('active').children('.dropdown').stop(true, true).css('display', '');
     });
+
+    $('.classy-navbar-toggler').on('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            this.click();
+        }
+    });
+
+    if ($.fn.sticky) {
+        $(".oneMusic-main-menu").sticky({
+            topSpacing: 0
+        });
+    }
+
+    // Standalone pages use only the shared header, without gallery effects.
+    if (document.documentElement.classList.contains('standalone-page')) return;
 
     // :: 3.0 Sliders Active Code
     if ($.fn.owlCarousel) {
@@ -260,13 +261,6 @@
         $('.counter').counterUp({
             delay: 10,
             time: 2000
-        });
-    }
-
-    // :: 8.0 Sticky Active Code
-    if ($.fn.sticky) {
-        $(".oneMusic-main-menu").sticky({
-            topSpacing: 0
         });
     }
 

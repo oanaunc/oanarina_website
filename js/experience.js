@@ -236,16 +236,6 @@
     if (document.hidden) suspend();
     else if (pageActive) resume();
   });
-  // Keep the original mobile menu usable from a keyboard as well as a tap.
-  const navToggle = document.querySelector('.classy-navbar-toggler');
-  if (navToggle) {
-    navToggle.tabIndex = 0;
-    navToggle.setAttribute('role', 'button');
-    navToggle.setAttribute('aria-label', 'Toggle navigation menu');
-    navToggle.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navToggle.click(); }
-    });
-  }
   document.querySelectorAll('.album-thumb img, .single-album img, .track-card img').forEach(img => img.classList.add('motion-image-surface'));
   const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) {

@@ -33,44 +33,50 @@
   width: 260px;
 }
 
-/* Compact portfolio navigation for standalone app and support pages. */
-.site-music-discovery {
-  box-sizing: border-box;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 12px 24px;
-  font: 13px/1.6 system-ui, sans-serif;
+/* Gallery pages load Bootstrap again after the site theme. */
+#oneMusicNav .classynav ul { margin: 0; }
+#oneMusicNav { font: 14px/1.5 "Archivo Narrow", sans-serif; }
+
+/* Header shortcut tooltips */
+.tooltip-btn {
+    position: relative;
+    cursor: pointer;
 }
 
-.site-music-discovery details {
-  width: max-content;
-  max-width: 100%;
-  padding: 8px 13px;
-  border: 1px solid #9c889a77;
-  border-radius: 9px;
-  background: #f6f1f8;
-  color: #49344f;
+.tooltip-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 1000;
 }
 
-.site-music-discovery summary {
-  cursor: pointer;
-  list-style: revert;
+.tooltip-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #333;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 1000;
 }
 
-.site-music-discovery a {
-  display: block;
-  padding: 7px 8px;
-  color: #674c78;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.site-music-discovery a:hover {
-  text-decoration: underline;
-}
-
-.site-music-discovery a:focus-visible,
-.site-music-discovery summary:focus-visible {
-  outline: 2px solid #9670af;
-  outline-offset: 3px;
+.tooltip-btn:hover::after,
+.tooltip-btn:hover::before {
+    opacity: 1;
+    visibility: visible;
 }
