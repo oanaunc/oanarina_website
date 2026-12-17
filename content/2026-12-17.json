@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-17",
+  "slug": "draw-a-still-life-with-three-tones",
+  "title": "Draw a still life with three tones",
+  "category": "Creativity",
+  "description": "A cup, a pear and one light are enough for a pencil exercise in seeing light, middle gray and dark as shapes.",
+  "image": "draw-a-still-life-with-three-tones.webp",
+  "alt": "A white ceramic cup and a golden pear beside a graphite study of the same objects, with three tonal swatches on the paper.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "image_prompt": "Landscape 3:2 feature illustration for an independent art and lifestyle magazine, 1536 by 1024 canvas. High-end photoreal editorial still life from a 40-degree angle showing a simple white ceramic cup with one handle and a single ochre Bosc pear sitting together at the back of a warm gray table. Strong single soft window light comes from upper left and throws consistent distinct shadows toward the right. In foreground on unruled cream sketchbook paper is one small believable graphite value study of the very same cup and pear, deliberately simplified into three broad tonal groups: untouched paper white, flat medium graphite, and dark charcoal gray. One graphite pencil rests alongside the page. Three small plain graphite swatches near the sketch show untouched paper, medium gray, and dark gray. Simple modest real artist exercise, generous space, clean tactile paper and ceramic, deep cool blue slate background. Keep objects and sketch prominent across the center with room for responsive cropping. It should look like a teaching exercise a beginner can try, with strong shapes and edges. No writing, letters, labels, numbers, hands, props beyond those specified, watermarks, borders, extra drawing, additional cups or pears.",
+  "sections": [
+    {
+      "heading": "Give the objects one light",
+      "paragraphs": [
+        "Set a pale mug and a pear on a plain table, close enough for their shadows to nearly touch. Move a desk lamp to one side or use light from a single window. Sit where you can see both the lit side of the mug and the shadow it throws across the table. Mark where you’re sitting so you can get the same view if you stand up.",
+        "Draw a rectangle about as wide as your palm. Give the mug, pear and their shadows enough room to fit. Make a few light marks to locate the rim, the pear’s widest point and the end of the cast shadow. These marks give you places to check as you work."
+      ]
+    },
+    {
+      "heading": "Pick three tones before you shade",
+      "paragraphs": [
+        "At the edge of the page, make three small swatches. Leave one blank, shade one a middle gray and fill one with your darkest graphite. Artists call these differences in lightness and darkness value. For this exercise, each part of the drawing gets one of those three tones.",
+        "Leave the lightest shapes as bare paper. On the mug that might be the bright rim and a patch on its lit side. Use the middle gray for the larger shaded side of the pear or the tabletop. Try the darkest tone at the point where each object meets the table. Follow the cast shadow as a shape of its own. Its edge might cross the space between the mug and the pear."
+      ]
+    },
+    {
+      "heading": "Change one thing and draw it again",
+      "paragraphs": [
+        "Set the sketch down and look at it from a few steps away. Can you tell where the light comes from? If the pear seems to float, check whether the darkest part of its shadow actually touches its base. If the mug’s handle disappears, look at the tone of the space inside it. That little shape might need a different gray.",
+        "Turn the lamp to the other side and make a second palm-sized study. Keep the same three swatches and draw the new shadow shapes. Put both sketches side by side and see how much of the scene you can describe with the same pencil."
+      ]
+    }
+  ],
+  "app": {
+    "name": "AI Coloring Pages: Ink Studio",
+    "description": "Try the light-to-dark values worksheet in Ink Studio on Android, then save and color your practice page. The practice tools work on your device. Generating new line art with AI requires a paid plan or credit pack.",
+    "links": [
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aicoloringpages"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Getty Museum · Exploring Value to Create Form",
+      "url": "https://www.getty.edu/education/teachers/classroom_resources/tips_tools/downloads/exploring_value.pdf"
+    }
+  ]
+}
