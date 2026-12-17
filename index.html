@@ -19,6 +19,27 @@
     
     <style>
         
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 4px;
+            max-width: 644px;
+            margin: 50px auto 0;
+        }
+
+        .hero-links .btn {
+            flex: 0 0 calc((100% - 8px) / 3);
+            min-width: 0;
+            padding-inline: 0;
+        }
+
+        @media (max-width: 575px) {
+            .single-hero-slide { padding-inline: 0; }
+            .hero-links { margin-top: 30px; }
+            .hero-links .btn { font-size: clamp(13px, 4vw, 16px); }
+        }
+
         /* Newsletter Section */
         .newsletter-section {
             padding: 80px 0 !important;
@@ -283,9 +304,13 @@
                             <div class="hero-slides-content text-center">
                                 <h6 data-animation="fadeInUp" data-delay="100ms">Oana Rinaldi</h6>
                                 <h2 data-animation="fadeInUp" data-delay="300ms">Art, Algorithms &amp; Architecture<span>Art, Algorithms &amp; Architecture</span></h2>
-                                <a data-animation="fadeInUp" data-delay="500ms" href="paintings.html" class="btn oneMusic-btn mt-50">Art<i class="fa fa-angle-double-right"></i></a>
-                                <a data-animation="fadeInUp" data-delay="500ms" href="apps.html" class="btn oneMusic-btn mt-50">Algorithms<i class="fa fa-angle-double-right"></i></a>
-                                <a data-animation="fadeInUp" data-delay="500ms" href="architecture.html" class="btn oneMusic-btn mt-50">Architecture<i class="fa fa-angle-double-right"></i></a>
+                                <div class="hero-links" data-animation="fadeInUp" data-delay="500ms">
+                                    <a href="paintings.html" class="btn oneMusic-btn">Art<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="apps.html" class="btn oneMusic-btn">Algorithms<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="architecture.html" class="btn oneMusic-btn">Architecture<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="gamesbio.html" class="btn oneMusic-btn">Games<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="jackets.html" class="btn oneMusic-btn">Fashion<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -303,9 +328,13 @@
                             <div class="hero-slides-content text-center">
                                 <h6 data-animation="fadeInUp" data-delay="100ms">Oana Rinaldi</h6>
                                 <h2 data-animation="fadeInUp" data-delay="300ms">Art, Algorithms &amp; Architecture<span>Art, Algorithms &amp; Architecture</span></h2>
-                                 <a data-animation="fadeInUp" data-delay="500ms" href="paintings.html" class="btn oneMusic-btn mt-50">Art<i class="fa fa-angle-double-right"></i></a>
-                                <a data-animation="fadeInUp" data-delay="500ms" href="apps.html" class="btn oneMusic-btn mt-50">Algorithms<i class="fa fa-angle-double-right"></i></a>
-                                <a data-animation="fadeInUp" data-delay="500ms" href="architecture.html" class="btn oneMusic-btn mt-50">Architecture<i class="fa fa-angle-double-right"></i></a>
+                                <div class="hero-links" data-animation="fadeInUp" data-delay="500ms">
+                                    <a href="paintings.html" class="btn oneMusic-btn">Art<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="apps.html" class="btn oneMusic-btn">Algorithms<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="architecture.html" class="btn oneMusic-btn">Architecture<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="gamesbio.html" class="btn oneMusic-btn">Games<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    <a href="jackets.html" class="btn oneMusic-btn">Fashion<i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
                             </div>
                         </div>
                     </div>
