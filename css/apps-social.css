@@ -1,0 +1,59 @@
+.apps-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(16px, 6vw, 40px);
+    margin-bottom: 32px;
+}
+
+.apps-social-link {
+    display: grid;
+    justify-items: center;
+    gap: 11px;
+    min-width: 76px;
+    color: #252528;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.apps-social-link:hover,
+.apps-social-link:focus {
+    color: #5f2eea;
+}
+
+.apps-social-link:focus-visible {
+    outline: 2px solid #5f2eea;
+    outline-offset: 5px;
+}
+
+.apps-social-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(56px, 11vw, 68px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #010101;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+}
+
+.apps-social-instagram .apps-social-icon {
+    background: radial-gradient(circle at 30% 107%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.apps-social-icon svg {
+    width: 52%;
+    height: 52%;
+    fill: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .apps-social-icon {
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .apps-social-link:hover .apps-social-icon {
+        transform: translateY(-6px) scale(1.06);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, .30);
+    }
+}

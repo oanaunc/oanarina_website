@@ -78,8 +78,9 @@ p.games-label {
   align-items: center;
   justify-content: center;
   gap: clamp(40px, 6vw, 96px);
-  padding-block: clamp(60px, 7vw, 108px);
+  padding-block: clamp(60px, 7vw, 108px) 42px;
 }
+.games .apps-social-links { margin: 0 auto; padding-bottom: 48px; }
 .game-bio img { width: 23%; max-width: 228px; }
 .game-bio div { max-width: 670px; }
 .game-bio h2 { margin: 12px 0 22px; }
