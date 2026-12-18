@@ -287,6 +287,27 @@
   margin: 0;
   font-size: 19px;
 }
+.ats-preview-links {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.ats-preview-links .ats-film {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ivory);
+  font:
+    500 14px/1.4 CourierTitle,
+    Georgia,
+    serif;
+}
+.ats-preview-links svg {
+  color: var(--gold);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  padding: 4px;
+}
 .ats-dialogue {
   padding: 10px 0 52px;
 }

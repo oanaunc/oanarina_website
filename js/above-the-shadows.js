@@ -30,9 +30,10 @@
     reset()
     const token = request
     const src = link.href + (start ? '#t=' + start : '')
-    panel.querySelector('h3').textContent = link.querySelector('h3').textContent
+    panel.querySelector('h3').textContent =
+      link.dataset.title || link.querySelector('h3').textContent
     panel.querySelector('a').href = src
-    player.poster = link.querySelector('img').src
+    player.poster = link.dataset.poster || link.querySelector('img').src
     if (!panel.open) panel.showModal()
     player.src = src
     const captions = link.querySelector('template')
