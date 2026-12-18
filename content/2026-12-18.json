@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-18",
+  "slug": "try-two-camera-heights-before-filming-a-room",
+  "title": "Try two camera heights before filming a room",
+  "category": "Design Process",
+  "description": "Compare a seated-height view and a standing-height view of the same living room before recording its first shot.",
+  "image": "try-two-camera-heights-before-filming-a-room.webp",
+  "alt": "A compact tripod holds a phone in landscape orientation in a living room with a cognac leather chair, low stone table and a tall curtained window.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "image_prompt": "Use case: photorealistic-natural. Original 1536 by 1024 horizontal 3:2 feature illustration for Oanarina Journal about trying two camera heights before recording an interior. Sophisticated, realistic architecture magazine photograph from a neutral mid-height position in a quiet contemporary apartment living room. In the middle foreground a small slim black camera tripod with a landscape-oriented smartphone held securely in its clamp, the back of the phone faces us slightly at three-quarter angle. Tripod is set at roughly seat-back height. Behind it to the left is a warm cognac leather lounge chair paired with a low round travertine coffee table, cream wool rug and a tall window with linen curtain; a pale warm plaster wall and oak shelving beyond. Subtle dark burgundy cushion, warm brass reading lamp, soft overcast winter daylight casting gentle shadows. Everything feels practical, modest and genuinely lived-in, airy cream, cognac, oxblood and natural oak. Carefully control composition: phone/tripod and lounge chair sit near center of the image, fully identifiable within central 60% for portrait crop. Keep straight verticals, realistic tripod construction, natural proportions and no added screen graphic. No people, text, letters, logos, watermark, collage or border.",
+  "sections": [
+    {
+      "heading": "Begin with a place you know",
+      "paragraphs": [
+        "Choose a corner of your living room with a chair, a low table and something taller in the background, such as a window or bookshelf. Decide what you want the viewer to understand. Perhaps the chair is placed so someone can sit beside a window and still reach the table. Make that relationship the focus of the picture.",
+        "Stand a comfortable distance back and mark the position of your feet with a scrap of paper. Open the camera on your phone and choose its ordinary lens. Take a photograph from about chest height, looking straight ahead. Include the chair, table and a little of the wall beyond."
+      ]
+    },
+    {
+      "heading": "Lower the camera without moving nearer",
+      "paragraphs": [
+        "Take a second photograph from roughly the height of your eyes when you are sitting in the chair. Use the same place on the floor, the same lens and the same orientation. Keep the camera level. Try supporting it on a small tripod or a stable surface while you frame the shot.",
+        "Compare the photographs side by side. From the higher position, you may see more of the tabletop and how the furniture sits on the rug. From the lower position, the chair back may obscure a little more of the window, while the seat itself becomes more prominent. Adobe’s guide to photographic perspective suggests exploring different camera positions to change the relationships that appear in a picture."
+      ]
+    },
+    {
+      "heading": "Turn the better view into a shot",
+      "paragraphs": [
+        "Pick whichever photograph explains the room most clearly. If you want to show the arrangement of furniture, the higher view might be useful. If you want someone to imagine sitting there with a book, the lower one might feel more inviting. Check the edges of the frame for a chair leg, table or window that has been awkwardly cut off.",
+        "Make a short, steady clip from that height. Review it at the size you expect someone to watch it on. Save both reference photographs, along with a quick note about what each view reveals. The next time you film an unfamiliar room, you will have two positions to try before you settle on a composition."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Adobe · Perspective photography",
+      "url": "https://www.adobe.com/creativecloud/photography/technique/perspective.html"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Plan to Video",
+    "description": "Explore the free illustrated guides on camera movement and architectural presentation, or use Animate My Render to add a gentle camera move to an existing image. Making new AI pictures or videos requires a paid subscription and uses credits. Review the geometry and proportions of any generated concept.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan-to-video/id6818145793"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitectureplantovideo"
+      }
+    ]
+  }
+}
