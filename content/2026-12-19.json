@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-19",
+  "slug": "a-packing-list-for-three-moments",
+  "title": "A packing list for three moments",
+  "category": "Everyday Life",
+  "description": "Plan a weekend bag around the journey, your first evening and the morning you leave.",
+  "image": "a-packing-list-for-three-moments.webp",
+  "alt": "An open olive weekender bag filled with a folded sweater, trousers and socks sits beside a toiletry pouch, keys and notebook on an oak bench.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "image_prompt": "Original 3:2 landscape natural photographic magazine illustration for Oanarina Journal, a quiet winter packing ritual at home. A modest open dark olive soft-sided weekender bag on a warm oak bench, neatly folded oatmeal knit sweater, navy trousers and an undisturbed pair of rolled socks, a small cream toiletry pouch and simple closed ivory notebook with a pencil next to the bag; a small set of keys on the bench, gentle afternoon daylight from left, textured cream plaster wall, warm spruce and ochre tones. Elegant but realistically lived-in, cinematic understated natural photography, clean composition, bag and key objects centered within middle 60% to support portrait reframing. No text, letters, logos, people, watermark, collage or border.",
+  "sections": [
+    {
+      "heading": "Picture the journey",
+      "paragraphs": [
+        "The bag is on the bed, and you are looking at a pile of clothes. Before adding anything else, imagine the first few hours of your trip. Are you walking to the station, driving with friends or catching an early train? Think through what you will actually reach for along the way.",
+        "Start a short journey list. Include your ticket or booking reference, keys, phone and charger, a snack if you want one, and whatever you need for the weather. Put the items you expect to reach for in a small accessible pocket. If you have a ticket on your phone, check that you can find it easily before you leave."
+      ]
+    },
+    {
+      "heading": "Make the first evening easy",
+      "paragraphs": [
+        "Pack for your first evening as a separate moment. Imagine arriving somewhere unfamiliar, putting down your bag and wanting to change into something comfortable. Set aside sleepwear, toiletries and a fresh pair of socks. Place these together in a small pouch or the top of your bag, so you can find them without unpacking everything.",
+        "For a two-night visit, try laying out one outfit for each day, plus a layer that goes with both. Adjust the pieces for your plans and the forecast. If you are attending a dinner, taking a walk or visiting a museum, include the shoes and clothing that make sense for those activities. A quick note next to each outfit can help you remember why you packed it."
+      ]
+    },
+    {
+      "heading": "Leave a small list for the return",
+      "paragraphs": [
+        "A final check should take a minute. Make a separate list of the objects you will have used during the stay, including a phone charger, toiletries, a book or the glasses you leave on the bedside table. Keep the list where you can revisit it on the morning you leave.",
+        "After the trip, take a look at your three lists. If something stayed in the bag the entire time, consider whether you need it next time. Add anything you wished you had brought. Save the list as a starting point for the next weekend away, and adapt it to the destination."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "My Great Lists · App Store",
+      "url": "https://apps.apple.com/us/app/my-great-lists/id6787622605"
+    },
+    {
+      "label": "My Great Lists · Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.mygreatlists"
+    }
+  ],
+  "app": {
+    "name": "My Great Lists",
+    "description": "Create separate, reusable lists for the journey, your first evening and the return. The app includes free lists, categories, favourites and checkable items. Optional paid Pro features include reminders, templates and list duplication.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/my-great-lists/id6787622605"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.mygreatlists"
+      }
+    ]
+  }
+}
