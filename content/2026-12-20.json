@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-20",
+  "slug": "compose-a-building-in-three-layers",
+  "title": "Compose a building in three layers",
+  "category": "Architecture",
+  "description": "Use a foreground path, the facade and a quiet background to bring depth to an architectural image.",
+  "image": "compose-a-building-in-three-layers.webp",
+  "alt": "A stone path curves toward a dark recessed timber entrance in a pale limestone house, framed by dry grasses and distant evergreen trees.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "image_prompt": "Original elegant photorealistic horizontal 3:2 feature illustration for Oanarina Journal on composing an exterior architectural rendering using foreground, building and background. Architecture magazine photograph at eye level of a modest beautifully detailed contemporary home with pale warm limestone walls, a restrained recessed dark walnut entrance and long horizontal window, reached by a curved or shallow angled path of large rectangular pale stone pavers leading from foreground lower left toward the door. Low dry grasses on right foreground and subtle winter foliage, a softly out-of-focus branch entering top right and muted distant evergreen trees behind the building. Natural winter late-afternoon light with soft shadows, muted rust, cream, warm charcoal, warm gray, and olive. The entrance, path and facade remain visible in the central 65% of composition so it can be reframed vertically. Plausible architecture and clear straight verticals, realistic scale and texture. Grounded sophisticated editorial photograph, no people, no text, no watermark, no frame or collage.",
+  "sections": [
+    {
+      "heading": "Find the route into the picture",
+      "paragraphs": [
+        "The next time you look at an exterior photograph or a rendering, notice where your eye goes first. A house with beautiful materials may still feel distant if the picture gives you no sense of how to approach it. Imagine standing at the beginning of a garden path and looking toward the front door. Which elements tell you about the distance between yourself and the building?",
+        "Lightroom Academy explains how foreground, middle ground and background can help establish depth in a photograph. You can apply the same principle when selecting a view of an architectural model. Start with a simple perspective that lets you see the entrance and a little of the ground in front of it."
+      ]
+    },
+    {
+      "heading": "Give the foreground a purpose",
+      "paragraphs": [
+        "Let the foreground lead toward the entrance. A row of paving stones, the edge of a planting bed or a low wall can establish the direction of the approach. Try two crops of the same view. In the first, start close to the facade. In the second, leave room for the path to enter the lower part of the frame.",
+        "The building is the subject of both views, and the second composition might give the viewer a clearer sense of arrival. Make sure a nearby tree branch or tall plant does not obscure the door or interrupt the most important window. In a street scene, a little pavement may be enough."
+      ]
+    },
+    {
+      "heading": "Keep the background quieter",
+      "paragraphs": [
+        "Look beyond the roofline. A distant row of trees, a neighboring building or an area of pale sky can show the setting of a project. Decide how much of this context you need to explain the design. You can move the camera a little to the side or adjust its framing if a distant tree appears to grow out of the roof.",
+        "Compare your two images at thumbnail size, as someone might see them in an online portfolio. Look for an identifiable entrance, an uninterrupted view of the facade and enough context to understand the site. Save both versions and choose the one that best communicates the relationship between the building and the landscape."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Lightroom Academy · Compose in Visual Layers",
+      "url": "https://lightroom.adobe.com/academy/principles/composition/visual-layers"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Render",
+    "description": "Use the Render Exterior workflow to explore material and landscape concepts from a source image, or browse the illustrated Ideas library. AI rendering requires purchased credits, and the Android app also lists an optional separately billed personal API key. Check any generated details and proportions against your original drawings.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-render/id6799261681"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitecturerender"
+      }
+    ]
+  }
+}
