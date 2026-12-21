@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-21",
+  "slug": "make-room-for-one-quiet-puzzle",
+  "title": "Make room for one quiet puzzle",
+  "category": "Everyday Life",
+  "description": "A small evening ritual for starting a Sudoku, finding one certain move and leaving yourself a clue for tomorrow.",
+  "image": "make-room-for-one-quiet-puzzle.webp",
+  "alt": "An open puzzle booklet and pencil on a walnut desk beside a blue cup of tea, a glowing opal lamp and a rain-streaked window.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "image_prompt": "Original photorealistic 3:2 horizontal lifestyle magazine illustration for Oanarina Journal about enjoying a quiet Sudoku puzzle on a winter evening. At a beautifully worn dark walnut desk by a rain-streaked window, warm amber light from a small opal-glass table lamp falls over an open cream-colored puzzle booklet with a small partially completed classic 9-by-9 Sudoku grid on the page, a sharpened graphite pencil across the lower corner and a deep blue ceramic cup of tea with subtle steam. Soft oatmeal wool sleeve or folded knit blanket at the edge, muted deep forest green and amber, cream paper, realistic restrained still life, sophisticated interiors magazine photography. Puzzle grid visible but softly out of focus (editorial scene, not a playable puzzle or instruction). Keep book, pencil and cup in the central 60% of the landscape composition to allow portrait adaptation. No hands, people, legible headings, branding, watermark, extra text, composite layout, or frame.",
+  "sections": [
+    {
+      "heading": "Give the puzzle a place",
+      "paragraphs": [
+        "The winter evenings can be long, and a quiet activity that fits into a few minutes can be a welcome change of pace. Put a puzzle book and pencil beside the chair where you usually sit with a cup of tea, or open a saved puzzle on your phone. Give yourself the ten minutes it takes for the tea to cool a little.",
+        "Choose an easy grid if you are just getting acquainted with Sudoku. The object of a classic puzzle is to fill each row, column and outlined three-by-three box with the digits one through nine, using each digit once. There is no arithmetic involved. You will be looking for places where the surrounding numbers let you make a decision."
+      ]
+    },
+    {
+      "heading": "Make one move you understand",
+      "paragraphs": [
+        "Begin with the square you can explain. Look for an almost complete row. If it contains 1, 2, 3, 4, 5, 6, 8 and 9, the remaining digit must be 7. Check the column and the three-by-three box before entering it. Then see whether the new number helps you resolve a nearby empty square.",
+        "If a row has several empty spaces, consider one square at a time. Write small candidate numbers in it after checking the row, column and box. When a neighbor changes, remove any candidate that is now ruled out. You can spend the whole session making these little observations. When you need a hint, read the explanation and see if you can find another example of the same situation later in the puzzle."
+      ]
+    },
+    {
+      "heading": "Leave a small invitation for tomorrow",
+      "paragraphs": [
+        "Stop whenever you feel like returning to the rest of your evening. Mark the next square you want to examine, or write a brief note about the row you were considering. When you return another day, you will have somewhere to begin immediately.",
+        "Keep the routine small enough to fit a late evening or a slow morning. A few certain moves can make a satisfying session even when much of the grid is still empty. If you finish a puzzle, take a moment to notice which kinds of moves you enjoyed finding. Choose your next grid with that in mind."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "LiveSudoku · How to play Sudoku",
+      "url": "https://www.livesudoku.com/en/learn/how-to-play-sudoku"
+    }
+  ],
+  "app": {
+    "name": "Sudoku Hero",
+    "description": "Play classic Sudoku with educational hints, helper notes and saved games for free. Optional paid Hero Plus adds daily challenges, progress tracking, themes and technique practice.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/sudoku-hero/id6756328392"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.sudokuhero"
+      }
+    ]
+  }
+}
