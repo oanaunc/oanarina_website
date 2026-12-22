@@ -11,10 +11,10 @@
   // Opening film, silent. The button swaps in the trailer with its music.
   const film = $('#film'), start = $('.rs-start');
   let watching = false, hush = () => {};
-  const opening = () => { watching = false; start.classList.remove('playing'); film.controls = false; film.muted = film.loop = true; film.poster = cut('opening') + '.jpg'; if (calm) { film.removeAttribute('src'); film.load(); } else film.src = cut('opening') + '.mp4'; };
-  opening();
+  const opening = () => { watching = false; start.classList.remove('playing'); film.controls = false; film.muted = film.loop = true; film.poster = cut('opening') + '.jpg'; if (calm || !film.film) { film.removeAttribute('src'); film.load(); } if (!calm) Films.open(film, cut('opening') + '.mp4'); };
+  film.addEventListener('filmready', () => wake()); setTimeout(opening);
   $('.watch').addEventListener('click', () => {
-    watching = true; hush(); film.loop = film.muted = false; film.controls = true; film.poster = 'media/racing-speed/trailer.jpg';
+    watching = true; hush(); Films.close(film); film.loop = film.muted = false; film.controls = true; film.poster = 'media/racing-speed/trailer.jpg';
     film.src = `media/racing-speed/trailer${small ? '-small' : ''}.mp4`; start.classList.add('playing'); scrollTo({ top: 0, behavior: 'instant' }); run(film); film.focus({ preventScroll: true });
   });
   film.addEventListener('ended', opening);
@@ -25,12 +25,12 @@
     road = (i + 12) % 12; const b = roads[road]; roads.forEach((x) => x.setAttribute('aria-pressed', x === b));
     $('#road-name').textContent = b.dataset.name; $('#road-text').textContent = b.dataset.text; $('#road-more').textContent = `${b.dataset.km} km · ${b.dataset.car}`;
     const n = 'media/racing-speed/road-' + String(road + 1).padStart(2, '0'); show.poster = n + '.jpg'; show.setAttribute('aria-label', `${b.dataset.name}, driven in the ${b.dataset.car}`);
-    show.dataset.file = n + '.mp4'; show.removeAttribute('src'); if (go) { show.src = show.dataset.file; run(show); } else show.load();
+    show.dataset.file = n + '.mp4'; Films.close(show); if (go) begin(show);
   };
   roads.forEach((b, i) => b.addEventListener('click', () => pick(i, true)));
   show.addEventListener('ended', () => { if (!calm) pick(road + 1, true); });
   hush = () => { show.muted = true; ear.setAttribute('aria-pressed', 'false'); };
-  ear.addEventListener('click', () => { const on = show.muted; show.muted = !on; ear.setAttribute('aria-pressed', on); if (on) { film.pause(); if (!show.getAttribute('src')) show.src = show.dataset.file; run(show); } });
+  ear.addEventListener('click', () => { const on = show.muted; show.muted = !on; ear.setAttribute('aria-pressed', on); if (on) { film.pause(); begin(show); } });
 
   // Garage: each car has a second and a half. Choosing a name stops the turntable on it.
   const cars = $('#cars'), names = $$('.names button'), EACH = 1.5; let held = -1, car = -1;
@@ -39,10 +39,11 @@
   const turn = (t) => { if (held < 0) label(Math.min(17, Math.floor(t / EACH + .001))); else if (t > (held + 1) * EACH - .09) cars.pause(); };
   if (cars.requestVideoFrameCallback) { const each = (_, m) => { if (!cars.seeking) turn(m.mediaTime); cars.requestVideoFrameCallback(each); }; cars.requestVideoFrameCallback(each); }
   else { const watch = () => { if (cars.readyState > 1 && !cars.seeking) turn(cars.currentTime); if (!cars.paused) requestAnimationFrame(watch); }; cars.addEventListener('play', watch); cars.addEventListener('seeked', watch); }
+  cars.addEventListener('loadedmetadata', () => { if (held < 0) return; cars.currentTime = held * EACH + .02; if (!calm) run(cars); });
   names.forEach((b, i) => b.addEventListener('click', () => {
     if (held === i) { held = -1; run(cars); return; }
     held = i; label(i); const jump = () => { cars.currentTime = i * EACH + .02; if (!calm) run(cars); };
-    if (!cars.getAttribute('src')) { cars.src = cut('cars') + '.mp4'; cars.addEventListener('loadedmetadata', jump, { once: true }); } else jump();
+    if (cars.readyState) jump(); else Films.open(cars, cut('cars') + '.mp4');
   }));
 
   // Paint
@@ -53,10 +54,12 @@
   // Films that simply play while they fill the screen.
   const loops = [cars, show, $('#seats'), $('#tour')];
   const source = (v) => { if (v === show) return v.dataset.file; return cut(v.id) + '.mp4'; };
+  function begin(v) { Films.open(v, source(v)); if (v.getAttribute('src') && v.paused) run(v); }
+  loops.forEach((v) => v.addEventListener('filmready', () => { if (v === playing || v === show && !show.muted) run(v); }));
   const near = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { const v = e.target; near.unobserve(v); if (v === panel) coat(coats.find((c) => c.checked)); else if (v !== show) v.poster = cut(v.id) + '.jpg'; } }, { rootMargin: '700px' });
   [...loops, panel].forEach((v) => near.observe(v));
   if (calm) { loops.forEach((v) => { v.controls = v !== cars; v.muted = v !== show; if (v !== cars) v.src = source(v); }); ear.remove(); }
-  tall.addEventListener('change', () => { if (!watching) opening(); [cars, $('#seats'), $('#tour')].forEach((v) => { v.poster = cut(v.id) + '.jpg'; if (v.getAttribute('src')) v.src = source(v); }); if ($('img', panel)) coat(coats.find((c) => c.checked)); wake(); });
+  tall.addEventListener('change', () => { if (!watching) opening(); [cars, $('#seats'), $('#tour')].forEach((v) => { v.poster = cut(v.id) + '.jpg'; if (v.film) Films.open(v, source(v)); }); if ($('img', panel)) coat(coats.find((c) => c.checked)); wake(); });
 
   // One lap. Scroll position is film time, and film time is a place on the 14.4 km circuit.
   const lap = $('.rs-lap'), hold = $('.hold', lap), v = $('video', lap), signs = $$('li', lap), at = signs.map((s) => +s.dataset.at), heights = JSON.parse(lap.dataset.heights);
@@ -69,22 +72,23 @@
     line.style.strokeDashoffset = total - l; dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); km.textContent = (m / 1000).toFixed(1); up.textContent = Math.round(a + (b - a) * (h % 1));
     const n = Math.min(7, Math.max(0, Math.floor((t - .2) / 2))); signs.forEach((s, i) => s.classList.toggle('on', i === n));
   };
-  v.addEventListener('loadeddata', () => { hold.classList.add('ready'); wake(); }); v.addEventListener('seeked', () => wake());
+  v.dataset.scrub = ''; v.addEventListener('loadeddata', () => { hold.classList.add('ready'); wake(); }); v.addEventListener('letgo', () => { file = ''; hold.classList.remove('ready'); }); v.addEventListener('seeked', () => wake());
   let raf = 0, playing = null; const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   function frame() {
     raf = 0; const H = innerHeight, top = start.getBoundingClientRect().bottom;
-    if (watching) { if (top < 0) film.pause(); } else if (!calm) { if (top < H * .15 || document.hidden) film.pause(); else if (film.paused && show.muted) run(film); }
+    if (watching) { if (top < 0) film.pause(); } else if (!calm) { if (top < H * .15 || document.hidden) film.pause(); else if (!film.film) opening(); else if (film.paused && film.getAttribute('src') && show.muted) run(film); }
     if (calm) return;
+    if (document.hidden) { playing?.pause(); playing = null; return; }
     let best = null, gap = 1e9;
     if (!document.hidden && !(watching && !film.paused)) for (const x of loops) { const q = x.getBoundingClientRect(), part = Math.min(q.bottom, H) - Math.max(q.top, 0), off = Math.abs((q.top + q.bottom) / 2 - H / 2); if (part > Math.min(q.height, H) * (x === show && !show.muted ? .12 : .4) && off < gap) { gap = off; best = x; } }
-    if (best !== playing) { playing?.pause(); if (playing === show) hush(); if (playing === cars) held = -1; playing = best; if (best) { if (!best.getAttribute('src')) best.src = source(best); run(best); } }
+    if (best !== playing) { playing?.pause(); if (playing === show) hush(); playing = best; if (best) begin(best); }
     const q = lap.getBoundingClientRect();
-    if (q.top > H * 1.2 || q.bottom < -H * .5) { if (file && (q.top > H * 4 || q.bottom < -H * 3)) { file = ''; hold.classList.remove('ready'); v.removeAttribute('src'); v.load(); } return; }
-    const want = cut('lap') + '.mp4'; if (file !== want) { file = want; hold.classList.remove('ready'); v.src = want; v.preload = 'auto'; v.load(); }
+    if (q.top > H * 1.2 || q.bottom < -H * .5) { if (file && (q.top > H * 1.6 || q.bottom < -H)) Films.close(v); return; }
+    const want = cut('lap') + '.mp4'; if (file !== want) { v.preload = 'auto'; Films.open(v, want); file = want; }
     const goal = Math.max(0, Math.min(1, -q.top / (q.height - H))) * (LONG - .05); seen += (goal - seen) * .2; if (Math.abs(goal - seen) < .004) seen = goal;
     place(seen); if (v.duration && !v.seeking && Math.abs(v.currentTime - seen) > .015) v.currentTime = Math.min(seen, v.duration - .04);
     if (seen !== goal) wake();
   }
   pick(0, false); if (calm) show.src = show.dataset.file; place(0);
-  addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); document.addEventListener('visibilitychange', () => { if (document.hidden) { playing?.pause(); playing = null; if (watching) film.pause(); } wake(); }); wake();
+  addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); addEventListener('pagehide', () => { playing = null; }); addEventListener('pageshow', wake); document.addEventListener('visibilitychange', () => { if (document.hidden) { playing?.pause(); playing = null; if (watching) film.pause(); } wake(); }); wake();
 })();

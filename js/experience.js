@@ -13,7 +13,8 @@
   const saveData = Boolean(navigator.connection?.saveData);
   let pageActive = true;
   function releaseVideo(video) {
-    if (!video.getAttribute('src')) return;
+    if (!video.getAttribute('src') && !video.film) return;
+    if (video.film) { window.Films.close(video); return; }
     video.pause();
     video.removeAttribute('src');
     // Pause alone retains buffers. Reset the media element to abort loading/decoding.
@@ -136,9 +137,10 @@
     const active = enabled ? videos.find(({video, failed}) => !failed &&
       (name !== 'index' || video.closest('.owl-item')?.classList.contains('active'))) : null;
     videos.forEach(item => { if (item !== active) releaseHeader(item); });
-    if (active && !active.video.getAttribute('src')) {
+    if (active && !active.video.getAttribute('src') && !active.video.film) {
       // Buffer only the active short film where paused random seeks need later frames.
       if (['chronicles', 'gamesbio', 'racing-speed', 'forma', 'ui-tool', 'drawings', 'artbio', 'jackets', 'purses', 'shoes', 'furniture', 'photography'].includes(name)) active.video.preload = 'auto';
+      if (window.Films) { window.Films.open(active.video, active.video.dataset.src); return; } // Whole film, no cancelled downloads.
       active.video.src = active.video.dataset.src;
       active.video.load();
     }
