@@ -178,5 +178,31 @@
       },
       "deployment": "active"
     }
-  ]
+  ],
+  "pageFilms2026-12-23": {
+    "kind": "Recorded in the Mac app, development build after 1.0.5; frames taken from the app window, pointer drawn on top",
+    "example": "Example projects with Oana Rinaldi's own photographs and renders",
+    "files": [
+      {
+        "file": "videos/forma/nook-design.mp4",
+        "sha256": "0925e28697c1b1c614f0377f6a044fc3552641a612e7ea0451d3a0f3c369d7cd",
+        "poster": "images/apps/forma/poster-design.jpg"
+      },
+      {
+        "file": "videos/forma/nook-prototype.mp4",
+        "sha256": "3f5a35e4473d0e6ca2f1c08509d53abc2f88a373582081edb7f689152b5b7ece",
+        "poster": "images/apps/forma/poster-prototype.jpg"
+      },
+      {
+        "file": "videos/forma/nook-whiteboard.mp4",
+        "sha256": "f588bf0c04aac1e114fa71e260ccceefa139c48d3edee1a0a36313357a0fbfb0",
+        "poster": "images/apps/forma/poster-whiteboard.jpg"
+      },
+      {
+        "file": "videos/forma/nook-slides.mp4",
+        "sha256": "4db9c2e4523d9e378826c5585b38869b2d6e02a2a551c4e20a2acc4777bf8230",
+        "poster": "images/apps/forma/poster-slides.jpg"
+      }
+    ]
+  }
 }
