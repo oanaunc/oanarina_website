@@ -1933,13 +1933,16 @@ section:has(#itinerary) {
   padding: 6px 12px;
   border-radius: 4px;
 }
-#garage #colors button svg {
-  height: 100%;
-  width: 100%;
-  stroke: none;
+#garage #colors button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(assets/swatch.svg) center / contain no-repeat;
   filter: drop-shadow(0 1px 1px #000b);
 }
 #garage #colors button {
+  backdrop-filter: none;
   box-shadow:
     inset 0 3px 4px #fff8,
     inset 0 -4px 5px #0007,
@@ -2143,4 +2146,75 @@ section:has(#itinerary) {
   #race.leftPedals #map {
     bottom: calc(var(--base) + 145 * var(--u));
   }
+}
+
+/* Garage balance, earnings and individual circuit unlocks */
+.coin {
+  color: #ffda7c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.coin::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -.1em;
+  width: .95em;
+  height: .95em;
+  margin-right: .38em;
+  border-radius: 50%;
+  background: linear-gradient(130deg,#fff3ad 24%,#ffb92e 58%,#e49312);
+  box-shadow: inset 0 0 0 1px #ffdf71, inset 0 0 0 3px #ab641188;
+}
+#garage #wallet {
+  width: auto;
+  padding: 0 12px;
+  min-height: 44px;
+  border-radius: 9px;
+  font: 800 clamp(14px,2vh,20px) Body;
+  background: #13171de0;
+  border: 1px solid #ffc84477;
+}
+#earned {
+  position: absolute;
+  top: calc(var(--v) + 60px);
+  left: var(--pad);
+  font: 800 clamp(13px,1.9vh,20px) Body;
+}
+#itinerary .coin {color: #ffda7c; font: 800 14px Body}
+#panel:has(#trackPhoto) {text-align: left}
+#panel:has(#trackPhoto) h2 {font: 400 clamp(26px,4vh,40px) Race; text-transform: uppercase; margin: 0 0 12px}
+#trackPhoto {
+  border-radius: 10px;
+  background-position: center;
+  background-size: cover;
+  padding: clamp(10px,2vh,22px) 16px;
+  color: var(--signal-light);
+}
+#trackPhoto strong {display:block; color:white; font:400 clamp(32px,5vh,52px)/1 Race; text-transform: uppercase}
+#balance, #shopFoot {display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:.94em}
+#balance {margin:14px 0 6px}
+#savings {width:100%; height:6px; accent-color:#ffce5c; display:block}
+#trackInfo {margin:10px 0; font-size:.95em}
+#payment {display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+#panel #payment button, #panel #chooseTrack {font:800 clamp(14px,2vh,20px) Body; margin:0; min-width:0}
+#spend {background:#ffda7c; color:#101820}
+#buyTrack {background:var(--signal-light); color:#101820}
+#panel #payment button:disabled {background:#252f3c; color:#c2c8ce}
+#panel #restore {background:none; border:none; color:var(--signal-light); width:auto; padding:0; margin:0; font:600 14px Body; white-space:nowrap; box-shadow:none}
+#feedback {font-size:13px; text-align:right}
+@media (orientation:portrait) {
+  #earned {top:calc(max(2vh, env(safe-area-inset-top)) + 91px)}
+  #garage:has(#wallet:not([hidden])) .logo {font-size:min(4.2vw,24px)}
+  #garage #wallet {padding:0 6px; min-width:42px}
+}
+@media (max-width:410px) {
+  #garage:has(#wallet:not([hidden])) .logo {display:none}
+  #garage:has(#wallet:not([hidden])) header .row {width:100%;justify-content:space-between}
+}
+@media (max-height:480px) {
+  section:has(#trackPhoto) {padding:12px 20px; max-height:96vh}
+  #panel:has(#trackPhoto) h2 {margin-bottom:6px}
+  #trackPhoto {padding:8px 14px}
+  #balance {margin-top:8px}
+  #trackInfo {margin:6px 0}
 }

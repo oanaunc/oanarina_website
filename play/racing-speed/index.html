@@ -8,7 +8,7 @@
     />
     <link rel="icon" href="data:," />
     <title>Racing Speed</title>
-    <link rel="stylesheet" href="style.css?v=b5e609454245" />
+    <link rel="stylesheet" href="style.css?v=78ac6e8eacb6" />
   </head>
   <body>
     <canvas id="world"></canvas>
@@ -20,7 +20,7 @@
       <header>
         <div class="logo">Racing <i>Speed</i></div>
         <div class="row">
-          <button id="openMap">Map</button>
+          <button id="wallet" class="coin" hidden></button><button id="openMap">Map</button>
           <button id="rotateScreen" aria-label="Rotate screen" title="Rotate screen" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="7.5" y="4" width="9" height="16" rx="1.5" transform="rotate(-45 12 12)"/>
@@ -83,7 +83,7 @@
       </header>
       <output id="waypoint"></output><output id="viewName" aria-live="polite"></output>
       <div class="line"><div id="progress"></div></div>
-      <div id="clock"></div>
+      <div id="clock"></div><span id="earned" class="coin" hidden></span>
       <div id="speed">
         <svg id="tach" viewBox="0 0 220 78" aria-hidden="true">
           <g id="ticks" stroke="#fff" stroke-width="1"/>
@@ -136,6 +136,6 @@
         <div id="panel"></div>
       </section>
     </div>
-    <script src="game.js?v=e3b2632ee67a"></script>
+    <script src="game.js?v=4d07e3bea32f"></script>
   </body>
 </html>
