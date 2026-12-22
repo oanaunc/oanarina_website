@@ -4,7 +4,10 @@
 // So short films are fetched in small complete pieces and played from memory. Leaving a film stops after the piece.
 window.Films = (() => {
   'use strict';
-  const PIECE = 2097152, KEEP = 6e7, AT_ONCE = 2, store = new Map(); let queue = [], busy = 0;
+  const KEEP = 6e7, AT_ONCE = 2, store = new Map(); let queue = [], busy = 0, leaving = 0;
+  let piece = 524288; // Grows and shrinks so that a piece takes about half a second, also on a slow connection.
+  // HTTP/2 confirms a cancelled download, so there a slow line may stream a film directly and start it sooner.
+  const http3 = () => performance.getEntriesByType('resource').concat(performance.getEntriesByType('navigation')).some(e => e.name.startsWith(location.origin) && /^h3|quic/.test(e.nextHopProtocol));
   const users = url => [...document.querySelectorAll('video')].filter(v => v.film === url);
   function attach(v, src) { v.src = src; v.dispatchEvent(new Event('filmready')); }
   function open(v, url) {
@@ -22,16 +25,19 @@ window.Films = (() => {
     let sum = 0; for (const s of store.values()) sum += s.size;
     for (const [url, s] of store) { if (sum <= limit) break; if (s.busy || users(url).length) continue; if (s.src) URL.revokeObjectURL(s.src); store.delete(url); sum -= s.size; }
   }
-  function pump() { while (busy < AT_ONCE && queue.length) { const url = queue.shift(); if (users(url).length && !store.get(url)?.busy) { busy++; fill(url).finally(() => { busy--; pump(); }); } } }
+  function pump() { while (!leaving && busy < AT_ONCE && queue.length) { const url = queue.shift(); if (users(url).length && !store.get(url)?.busy) { busy++; fill(url).finally(() => { busy--; pump(); }); } } }
   async function fill(url) {
     const s = store.get(url) || { parts: [], size: 0, total: Infinity }; store.set(url, s); s.busy = true;
     try {
       while (s.size < s.total) {
-        if (!users(url).length) return;
-        const r = await fetch(url, { headers: { Range: `bytes=${s.size}-${Math.min(s.size + PIECE, s.total) - 1}` } });
+        if (leaving || !users(url).length) return;
+        const from = performance.now(), r = await fetch(url, { headers: { Range: `bytes=${s.size}-${Math.min(s.size + piece, s.total) - 1}` } });
         if (!r.ok) throw Error(r.status);
         const b = await r.blob(); if (r.status === 200) { s.parts = []; s.size = 0; s.total = b.size; } else s.total = +r.headers.get('content-range').split('/')[1];
         if (!b.size) throw Error('empty'); s.parts.push(b); s.size += b.size;
+        piece = Math.round(Math.max(262144, Math.min(2097152, piece * 2, b.size / (performance.now() - from) * 500)));
+        const wait = (s.total - s.size) / (b.size / (performance.now() - from));
+        if (wait > 5000 && !http3() && !users(url).some(v => 'scrub' in v.dataset || v.classList.contains('motion-video'))) { store.delete(url); for (const v of users(url)) attach(v, url); return; }
       }
       s.src = URL.createObjectURL(new Blob(s.parts, { type: 'video/mp4' })); s.parts = [];
       for (const v of users(url)) attach(v, s.src);
@@ -54,6 +60,10 @@ window.Films = (() => {
   for (const v of all()) eye.observe(v);
   document.addEventListener('pause', e => { const v = e.target; if (!seen.has(v) && free(v)) setTimeout(() => { if (v.paused && !seen.has(v)) drop(v); }); }, true);
   document.addEventListener('play', e => { for (const v of all()) if (v !== e.target && !v.film && free(v)) drop(v); }, true);
+  // The next page goes first: no new pieces once a link is followed. A download or mail link leaves the page open, so carry on after a while.
+  const resume = () => { clearTimeout(leaving); leaving = 0; for (const v of all().concat([...document.querySelectorAll('.motion-video')])) if (v.film && !store.get(v.film)?.src && !queue.includes(v.film)) queue.push(v.film); pump(); };
+  addEventListener('beforeunload', () => { clearTimeout(leaving); leaving = setTimeout(resume, 4000); });
+  addEventListener('pageshow', resume);
   addEventListener('pagehide', () => { queue = []; for (const v of all()) { v.pause(); drop(v); } tidy(0); });
   return { open, close };
 })();
