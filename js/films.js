@@ -14,7 +14,7 @@ window.Films = (() => {
     if (v.film === url) return; close(v); v.film = url;
     const s = store.get(url); if (s) { store.delete(url); store.set(url, s); } // newest last
     if (s?.src) return attach(v, s.src);
-    queue = [url, ...queue.filter(u => u !== url)]; pump();
+    queue = [url, ...queue.filter(u => u !== url)]; setTimeout(pump, 180); // Not for films that are only scrolled past.
   }
   function close(v) {
     if (!v.film) return; v.film = null;
@@ -31,11 +31,11 @@ window.Films = (() => {
     try {
       while (s.size < s.total) {
         if (leaving || !users(url).length) return;
-        const from = performance.now(), r = await fetch(url, { headers: { Range: `bytes=${s.size}-${Math.min(s.size + piece, s.total) - 1}` } });
+        const from = performance.now(), r = await fetch(url, { priority: 'low', headers: { Range: `bytes=${s.size}-${Math.min(s.size + piece, s.total) - 1}` } });
         if (!r.ok) throw Error(r.status);
         const b = await r.blob(); if (r.status === 200) { s.parts = []; s.size = 0; s.total = b.size; } else s.total = +r.headers.get('content-range').split('/')[1];
         if (!b.size) throw Error('empty'); s.parts.push(b); s.size += b.size;
-        piece = Math.round(Math.max(262144, Math.min(2097152, piece * 2, b.size / (performance.now() - from) * 500)));
+        piece = Math.round(Math.max(262144, Math.min(1048576, piece * 2, b.size / (performance.now() - from) * 500)));
         const wait = (s.total - s.size) / (b.size / (performance.now() - from));
         if (wait > 5000 && !http3() && !users(url).some(v => 'scrub' in v.dataset || v.classList.contains('motion-video'))) { store.delete(url); for (const v of users(url)) attach(v, url); return; }
       }
