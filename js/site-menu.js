@@ -85,6 +85,7 @@
                   <ul class="dropdown games-dropdown">
                     ${item('gamesbio.html', 'Games Bio')}
                     ${item('racing-speed.html', 'Racing Speed')}
+                    ${item('afterlight.html', 'Afterlight')}
                     ${item('chronicles.html', 'Chronicles Games')}
                     ${item('above-the-shadows.html', 'Above the Shadows')}
                     <li><a href="https://aetherfold4d.com" target="_blank" rel="noopener">Aetherfold 4D</a></li>
