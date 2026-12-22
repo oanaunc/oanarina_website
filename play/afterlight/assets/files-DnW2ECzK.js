@@ -1,1 +1,0 @@
-import{t as e}from"./assets-DH1B9L_P.js";async function t(t){try{return((await(await fetch(new URL(`art/files.json`,document.baseURI))).json())[t]||[]).map(t=>e(t))}catch{return[]}}export{t as filesFor};

@@ -1,0 +1,1 @@
+import{t as e}from"./assets-C-UF_K1M.js";var t;async function n(n,r){let i={priority:`low`,signal:r};t??=await(await fetch(new URL(`art/files.json`,document.baseURI),i)).json();for(let r of t[n]||[]){if(document.hidden)return;if(r.startsWith(`wide/`))continue;let t=await fetch(e(r),i);t.ok&&await t.arrayBuffer()}}export{n as warmTrack};
