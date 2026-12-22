@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-22",
+  "slug": "draw-the-dining-table-with-chairs-pulled-out",
+  "title": "Draw the dining table with the chairs pulled out",
+  "category": "Interiors",
+  "description": "Test the dining area in use by marking out the table, chairs and paths before committing to a furniture layout.",
+  "image": "draw-the-dining-table-with-chairs-pulled-out.webp",
+  "alt": "A round walnut dining table in a sunlit room, with one upholstered chair pulled away from the table and a clear passage behind it.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "image_prompt": "Original elegant photorealistic 3:2 horizontal editorial feature photograph for Oanarina Journal on planning a dining table with the chairs pulled out. High three-quarter elevated architectural interior view of a modest beautifully detailed warm modern dining room, with a round medium walnut dining table centered atop pale matte oak floors, four simple oatmeal-upholstered walnut chairs, THREE chairs tucked in and one foreground chair pulled out clearly far enough for sitting. A modest built-in low sage-green sideboard and distant warm limestone wall, a simple white vase with one twig on the table. Daylight from a tall window at left, soft shadow, straight architecture, tactile materials. Show an open clear passage behind the pulled-out foreground chair; no people, no tape lines, no diagram, no lettering or graphics, no branding or watermark. Center the table, one visibly pulled-out chair and its floor clearance in central 65% of composition so the scene reframes vertically. Color palette warm walnut, soft oatmeal, muted rust, pale stone, sage. A real editorial interiors photograph, uncluttered and editorial.\nLandscape refinement: Recompose this approved room photograph as a wide horizontal 3:2 landscape article cover, width 1536 height 1024, like a feature image in an interiors magazine. Preserve the round walnut table, four upholstered chairs with one visibly pulled away in foreground, pale oak floor, sage sideboard and warm cream wall, vase/twig and sunlight at left. Extend the room left and right naturally and show a generous clear passage behind the pulled-out chair, without changing furniture design or count. The table and pulled-out chair should stay grouped in the central area for later portrait adaptation. Show wide landscape composition with no cropping of furniture and no large empty band below. No people, text, logo, frame, diagrams or watermark. Horizontal rectangle.",
+  "sections": [
+    {
+      "heading": "Draw the table as it is used",
+      "paragraphs": [
+        "The dining table looks comfortably placed in the middle of the room when every chair is tucked in. Then dinner begins, someone pulls a chair out, and another person needs to reach the kitchen. Before moving a table or buying a new one, spend a few minutes drawing those two situations separately.",
+        "Measure the room, the table and the chairs you plan to use. On a sheet of squared paper, draw the walls, openings and the nearest pieces of furniture. You could use one centimeter on the paper to represent twenty centimeters in the room. A round table with a diameter of 120 centimeters would then be a six-centimeter circle. Add four chair shapes using their measured widths and depths."
+      ]
+    },
+    {
+      "heading": "Draw a second position for each chair",
+      "paragraphs": [
+        "Leave room for the chair in motion. Sit down at your current table, pull the chair out as you normally would to stand up, and measure how far the back of the chair travels. Draw that second position on your plan using a dotted line. Repeat it on the side closest to a wall, kitchen counter or storage cabinet.",
+        "IKEA’s dining table planning guide suggests checking that there is space for someone to move behind an occupied chair. Try that scenario on your plan: trace a path between the table and the cabinet while the chair is in its pulled-out position. Check the actual room with the people who will use it, including any mobility aids they need. The drawing is a starting point for the test."
+      ]
+    },
+    {
+      "heading": "Compare two arrangements before choosing",
+      "paragraphs": [
+        "On a second sketch, move the table a small amount toward the window, or turn a rectangular table through ninety degrees. Repeat the chair positions and walking paths. Notice how the extra space on one side affects the other. If you have an extendable table, repeat the exercise with the leaf extended.",
+        "Choose the arrangement that feels easiest to use during an ordinary meal. Test it with the chairs in the room and open nearby cabinet doors to see where they meet. Keep the two sketches with your furniture measurements so you can revisit the decision when you need more seats."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "IKEA · Your guide to choosing the perfect dining table",
+      "url": "https://www.ikea.com/us/en/rooms/dining/how-to/your-guide-to-choosing-the-perfect-dining-table-pxmuEeoQuGpjiwXh0U6yTPxN/"
+    }
+  ],
+  "app": {
+    "name": "AI Architecture Plan",
+    "description": "Browse the free illustrated Learn guides on furniture and circulation. You can also import your measured sketch into Rethink Interior Plan to explore layout concepts or Add 2D Furniture to try visual furnishings. AI generation requires credits from a paid subscription or credit pack. Keep your measurements and check the geometry and dimensions of any generated image independently.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan/id6809520926"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitectureplan"
+      }
+    ]
+  }
+}
