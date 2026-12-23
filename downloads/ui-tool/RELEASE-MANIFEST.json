@@ -1,48 +1,51 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-03",
-  "version": "1.0.5",
+  "asOf": "2026-12-23",
+  "version": "1.0.6",
   "product": "Forma",
-  "nativeBundleVersion": "1.0.5",
-  "nativeBuild": 22,
-  "rendererSourceGitHash": "279bc0d57d64d52f37278cfcef121ad0bb517a51",
-  "releaseSourceGitHash": "279bc0d57d64d52f37278cfcef121ad0bb517a51",
+  "nativeBundleVersion": "1.0.6",
+  "nativeBuild": 25,
+  "rendererSourceGitHash": "5c4fc92f153cb8eb0df2c2682005fad6a252cf95",
+  "releaseSourceGitHash": "5c4fc92f153cb8eb0df2c2682005fad6a252cf95",
   "download": {
-    "file": "Forma-1.0.5.dmg",
-    "bytes": 40508767,
-    "sha256": "4d9bfb9459f610fa0c4a936f96dcfa449618349ed84bfd90e9f9de0bae4d4da8"
+    "file": "Forma-1.0.6.dmg",
+    "bytes": 42720888,
+    "sha256": "d21e598092a8296823c46072a9d389910d3b684b4e6bbd5badb8077711a514cd"
   },
   "acceptance": {
     "signedAppFromReadOnlyDmgSmoke": true,
     "signedAppFromReadOnlyDmgLifecycleChecks": 37,
-    "signedAppFromReadOnlyDmgAcceptanceChecks": 127,
-    "signedAppFromReadOnlyDmgAcceptanceGroups": 29,
-    "readOnlyDmgBundleMatchesSignedArchiveFiles": 385,
-    "acceptanceGroupsNotCompleted": "zoom: injected wheel events do not arrive on this Mac. open-lag: needs a benchmark file. spec-file: no real spec file was available. Spotlight could not be verified on this Mac. See VALIDATION-v1.0.5.md."
+    "signedAppFromReadOnlyDmgAcceptanceChecks": 130,
+    "readOnlyDmgBundleMatchesSignedArchiveFiles": 393,
+    "acceptanceGroupsNotCompleted": "open-lag: needs a benchmark file. spec-file: no real spec file was available. See VALIDATION-v1.0.6.md."
   },
   "validation": {
-    "coreTests": 4802,
+    "coreTests": 4803,
     "completeBrowserRun": {
-      "passed": 2883,
-      "failed": 0,
+      "passed": 2890,
+      "failed": 2,
       "skipped": 3,
-      "note": "WebKit: 2,696 passed, 188 failed, 2 skipped, compared by test name with 1.0.4 and 1.0.3. See VALIDATION-v1.0.5.md."
+      "note": "Run before the last two commits; related checks were repeated after them. WebKit was not run. See VALIDATION-v1.0.6.md."
     },
     "mcpTests": 136,
     "nativeLifecycleChecks": 37,
     "nativeClipboardChecks": 38,
-    "nativeSyntheticImportChecks": 13,
     "nativeIntegrationChecks": 86,
-    "nativeAcceptanceChecks": 127,
-    "nativeRendererRestart": true,
-    "quickLookChecks": 12
+    "nativeAcceptanceChecks": 130,
+    "nativeRendererRestart": true
   },
   "featureRegister": {
     "requirements": 1844,
     "categories": 58,
     "implemented": 1685,
-    "partial": 154,
-    "planned": 5
+    "partial": 155,
+    "planned": 4
   },
-  "documentationSourceGitHash": "e2718d977f4adb5c97a92a111c4b42e617475147"
+  "documentationSourceGitHash": "5dd20c82c51b466bfba555399dee9b191c92ac85",
+  "previousDownload": {
+    "version": "1.0.5",
+    "file": "Forma-1.0.5.dmg",
+    "bytes": 40508767,
+    "sha256": "4d9bfb9459f610fa0c4a936f96dcfa449618349ed84bfd90e9f9de0bae4d4da8"
+  }
 }

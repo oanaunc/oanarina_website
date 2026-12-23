@@ -1,6 +1,6 @@
 # Forma feature register
 
-1,844 requirements: 1,685 implemented, 154 partial, 5 planned.
+1,844 requirements: 1,685 implemented, 155 partial, 4 planned.
 
 ## Mac application
 
@@ -67,7 +67,7 @@
 | UI-02-024 | Increased contrast preference | partial | Prefers-contrast in WKWebView equals the macOS setting as it stood (off); the setting was not toggled. Canvas selection keeps its own option. |
 | UI-02-025 | VoiceOver integration | partial | Working basic path with limits; see docs/IMPLEMENTATION.md. Real AXUIElement reads confirm the window and controls from the shell, and failures now speak assertively. VoiceOver speech, rotor and page-level accessibility were not tested. Full reference behavior remains incomplete. |
 | UI-02-026 | Keyboard focus ring | implemented | Web focus ring as in UI-44-012, rendered by web content in the shell. Native Tab reachability under macOS keyboard settings is not verified. |
-| UI-02-027 | App sandbox file access | planned | Not adopted. A sandboxed probe passed the basic smoke, save, export and drop, so the local server and clipboard work, but it failed the integration run. Save's sibling lock file, live context's sibling file, path-based window restoration and the move of existing local data into a container all remain unsolved. |
+| UI-02-027 | App sandbox file access | partial | The Mac App Store edition runs in the sandbox under its own identifier: chosen files stay reachable after a relaunch through security-scoped bookmarks, and saves use file coordination. The website edition is not sandboxed, and local data does not move between the two. |
 | UI-02-028 | Offline startup | implemented | Working preview path; validated by core/browser tests or native smoke. Exact reference parity still needs per-feature audit. |
 | UI-02-031 | Editable design clipboard between Mac windows | implemented | V0.2.0-dev.8: explicit native Copy/Cut/Paste transfers validated editable Forma layers between document windows with remapped definitions, used embeddable fonts, source context, one-step Undo and portable saving. Native two-WKWebView/private-pasteboard acceptance passed. 20 MB/20k-layer limits, referenced-main Cut refusal and supported closure limits: docs/NATIVE-CLIPBOARD.md. No private clipboard claim. |
 
