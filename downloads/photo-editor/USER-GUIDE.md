@@ -2,13 +2,9 @@
 
 ## Documents and files
 
-Choose **File → New Canvas** for a preset or custom dimensions. **Open** creates a tab from a supported image or `.comp` project. **Import Images** adds images as layers to the current composition. Use tabs to keep separate projects open.
+The app opens empty. Choose **New Canvas**, **Open** or a recent file from the start screen, or drop an image on it. **File → New Canvas** offers presets and custom dimensions, and **File → Open Recent** lists the files you used last. **Open** creates a tab from a supported image or `.comp` project. **Import Images** adds images as layers to the current composition. Use tabs to keep separate projects open.
 
-Open JPEG, PNG, HEIC and single-page TIFF photos with **File → Open**, Finder → **Open With → Oanarina Photo Editor**, or a drop onto the new-document area. The tab keeps the original filename and file location. **Save** (⌘S) writes the edited image back to that file. Import Images adds layers to the current composition without changing its file association.
-
-**Save As** (⇧⌘S) starts in the opened image’s folder with its name and format filled in. The Format dropdown offers Oanarina Project (.comp), JPEG, PNG, TIFF and HEIC. JPEG includes a quality slider and uses white for transparent areas. Image files contain flattened pixels; choose **Oanarina Project (.comp)** to preserve editable layers, masks and text. Once you save a .comp project, Save updates that project. Save a Copy and image exports from an existing .comp project keep its file association and saved state.
-
-**Export PNG** preserves transparency. **Export TIFF** produces a lossless flattened image with alpha and document resolution. **Export JPEG** has a quality preview and produces a flattened image. JPEG does not support transparency.
+**Save** (⌘S) writes back to the file you opened: a JPEG, PNG, HEIC, TIFF, WebP, GIF or PSD is replaced in place, without a dialog. The first save over a PSD lists anything the format cannot keep and asks first. Images with several pages, and formats the app only reads, such as RAW, ask where to save. A new canvas is saved as an editable `.comp` project. **Save As** includes a Format dropdown: Oanarina Project (.comp), PSD, JPEG, PNG, TIFF, WebP and GIF. JPEG includes a quality slider and uses white for transparent areas. Image formats save a flattened copy without changing the editable project’s saved state. Save this project before exporting if you want to return to its layers. **Export PNG** preserves transparency. **Export TIFF** produces a lossless flattened image with alpha and document resolution. **Export JPEG** has a quality preview and produces a flattened image. JPEG does not support transparency.
 **File → Export Selected Layers…** saves each selected layer as its own full-canvas PNG, JPG or TIFF. A selected group exports as one composite; selecting its children as well does not duplicate them. Choose a destination, scale (25%, 50%, 100%, 200% or 400%) and JPG quality in the folder dialog. Enable Trim transparent margins to crop to nonzero alpha before scaling. Faint edge pixels are retained; empty layers keep their canvas bounds. Output is limited to 30,000 pixels per side and 100 megapixels, with document resolution preserved. PNG/TIFF retain transparency; JPG uses white. A fresh folder contains numbered, sanitized layer filenames, so existing exports are preserved. Selected hidden layers are exported, while hidden children inside a selected group stay hidden. Ancestor opacity and masks apply; unrelated artwork and adjustments outside the selected group are excluded. Standalone adjustment layers are skipped. Add an optional filename prefix and check its preview before exporting. A progress sheet shows the current layer and saved-file count. Cancel (or Escape) waits for the current image operation, then removes this batch’s files; existing export folders remain untouched. Name templates and custom bounds are described under Artboards, slices, frames and pattern preview.
 
 
@@ -141,11 +137,13 @@ The Marquee corner includes **Single Row** and **Single Column**. Click or drag 
 
 **Layer → Distribute Gaps** spaces three or more selected layers evenly edge to edge; the Arrange panel offers the same controls.
 
+**File → Close All** and **Close Others** close several tabs at once. **Filter → Last Filter** (⌃⌘F) opens the filter you used last, and **Stamp Visible** (⌥⇧⌘E) merges what you see into a new layer.
+
 **File → New from Clipboard** creates an sRGB document with the clipboard image's pixel dimensions. **Save a Copy** writes a separate project or flattened image while keeping the active project's path and unsaved state. **Revert to Saved** confirms before replacing the current project and clearing its session history.
 
 ## Recovery copies
 
-Changed, idle documents are checkpointed every 30 seconds in the app's Application Support recovery folder. Checkpoints never overwrite an explicit save. After an interrupted session, the editor offers to open recovered copies as unsaved documents; **File → Recover Documents** offers them again if you chose Later. A running editor's checkpoints are excluded. Saving or deliberately closing a document clears its checkpoint; a cancelled Quit retains it.
+Changed, idle documents are checkpointed every 30 seconds in the app's Application Support recovery folder. Checkpoints never overwrite an explicit save. After an interrupted session, the editor offers once to recover the copies, keep them for later or delete them. After Later it does not ask again; **File → Recover Documents** still lists them. An untouched blank canvas leaves no copy. A running editor's checkpoints are excluded. Saving or deliberately closing a document clears its checkpoint; a cancelled Quit retains it.
 
 Recovery retains the latest completed project checkpoint, not the undo history, temporary selections or uncommitted previews. Edits since that checkpoint can be lost. Keep using Save for work you need to retain.
 
