@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-23",
+  "slug": "give-your-evening-a-small-closing-ritual",
+  "title": "Give your evening a small closing ritual",
+  "category": "Everyday Life",
+  "description": "A three-step evening routine that helps you put the day away and make the next morning a little easier.",
+  "image": "give-your-evening-a-small-closing-ritual.webp",
+  "alt": "A softly glowing paper-shade lamp illuminates a walnut console with a bowl of keys, folded olive scarf, closed linen notebook, pencil and glass of water beside a blue evening window.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "image_prompt": "Original premium lifestyle magazine feature photo, wide horizontal landscape 3:2 composition (1536 x 1024), for an article about a small evening closing routine. An intimate quiet winter evening at a warm, textured oak console in a tasteful understated apartment: a ceramic catchall with keys, a folded muted olive scarf neatly laid beside it, a closed linen notebook with a pencil, a glass of water, a softly glowing warm ivory paper-shade table lamp. A dark blue evening window and a subtle soft reflection in the background. Warm amber light meets cool dusk, tactile fabrics, thoughtful restrained styling, editorial interior photography, beautiful chiaroscuro, cozy but clean. Place keys, notebook and lamp together in the central area so the composition adapts to a portrait crop later. Authentic scene, realistic objects and proportions, beautifully composed wide angle, enough context left and right. No people, hands, readable text, numbers, logos or watermark. Landscape horizontal image only.",
+  "sections": [
+    {
+      "heading": "Give the day a place to end",
+      "paragraphs": [
+        "The moment when you finally sit down in the evening can feel oddly unfinished. A half-sorted bag is on the chair, the keys are somewhere on the table and the notebook is open to a task that will have to wait. Try giving these loose ends five minutes of their own before settling in.",
+        "Choose one spot that you pass on most evenings, such as a console by the door, a corner of your desk or a shelf in the kitchen. Place a small bowl for keys there and leave enough space for a notebook or a folded bag. Turn on a lamp when you begin. The familiar arrangement makes the routine easy to find again, even on a busy day."
+      ]
+    },
+    {
+      "heading": "Choose three actions you can repeat",
+      "paragraphs": [
+        "Start with three specific tasks. Return your keys to the bowl, clear one surface and write down the first task for the following morning. Each action needs a clear finish. Clearing the entire room can become a project of its own. Clearing the small table next to the door takes a few moments, and you can see when it is done.",
+        "Leave one small thing ready for tomorrow. Place the notebook next to your work bag if you plan to take it with you, or set a clean mug beside the kettle. If you have an early appointment, put the items you need in your bag and check the time. Keep your three actions the same for a few evenings, then change the ones that rarely fit."
+      ]
+    },
+    {
+      "heading": "Make a shorter version for busy nights",
+      "paragraphs": [
+        "Some nights will leave little time for a routine. Pick one action that you can do even when you get home late. It might be putting your keys in their usual bowl. You can leave the other two for the following day. When there is more time, add a small task you have been meaning to finish, such as putting yesterday’s receipt with the household papers.",
+        "Keep the list where you already look, on a card beside the lamp or on your phone’s home screen. At the end of the week, notice which actions made the morning easier. Keep those, and simplify the rest. The evening can end with a small, familiar gesture."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "Daily Check Widget",
+    "description": "Create a short recurring checklist or start with the free Wind down template on Android. Check off your tasks from an interactive Home Screen widget and begin again the next day. Optional paid Daily Check Pro adds additional routines, styles and insights. Features may vary by platform.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/daily-check-widget/id6802271311"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.dailycheckwidget"
+      }
+    ]
+  }
+}
