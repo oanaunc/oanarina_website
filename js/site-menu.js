@@ -88,7 +88,8 @@
                     ${item('afterlight.html', 'Afterlight')}
                     ${item('chronicles.html', 'Chronicles Games')}
                     ${item('above-the-shadows.html', 'Above the Shadows')}
-                    <li><a href="https://aetherfold4d.com" target="_blank" rel="noopener">Aetherfold 4D</a></li>
+                    <li><a href="https://aetherfold4d.com/" target="_blank" rel="noopener">Aetherfold II 4D</a></li>
+                    <li><a href="https://aetherfold4d.com/classic/" target="_blank" rel="noopener">Aetherfold 4D: The Lost Weave</a></li>
                     <li><a target="_blank" href="${chess}">4D Chess</a></li>
                     <li><a target="_blank" href="${cube}">Magic Cube 4D</a></li>
                     <li><a target="_blank" href="${quiz}">Car Quiz</a></li>
