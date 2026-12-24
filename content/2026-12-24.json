@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-24",
+  "slug": "frame-the-room-through-the-doorway",
+  "title": "Frame the room through the doorway",
+  "category": "Design Process",
+  "description": "Plan a short room tour that begins at the threshold and reveals the interior through a deliberate change in viewpoint.",
+  "image": "frame-the-room-through-the-doorway.webp",
+  "alt": "A view from a dim plaster hallway through an oak-trimmed doorway into a softly lit living room with a cream sofa, a green chair and a tall window.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Begin with what you see from the hall",
+      "paragraphs": [
+        "Before walking into a room with your camera, pause at its entrance. From the hallway, you can often see a portion of the sofa, a window or a piece of art while the rest of the room is hidden by the wall. That partial view can make a short interior tour feel like a journey.",
+        "Let the doorway become the first frame. Stand a little way back from the threshold and look at the opening through your camera. Try including the jambs on both sides, or keep just one edge of the doorway in the foreground. In either version, choose something in the room that gives the viewer a reason to look through the opening. A chair in the light or a table with a vase can be enough."
+      ]
+    },
+    {
+      "heading": "Choose a point to reveal",
+      "paragraphs": [
+        "Make two quick sketches, or take two photographs from the positions where you want the movement to begin and end. For example, start with the door frame and the far window visible together. End a step inside the room, where the side wall falls away and the seat beside the window becomes clear.",
+        "Compare the two views. Is the second frame showing something different? Check that a visible feature, such as a window or the sofa, carries through both shots. It can help a viewer recognize the same space as the near walls disappear from the frame. If the route is crowded, try a short sideways movement near the opening instead of walking farther into the room."
+      ]
+    },
+    {
+      "heading": "Keep the first move simple",
+      "paragraphs": [
+        "Try recording a brief clip with a phone. Hold it level as you move slowly across the threshold. Start with a moment of stillness, make one smooth move, and pause when the second composition is visible. Review the clip for distracting changes in direction or abrupt movement. Retake it from a slightly different position if the opening is obscuring your chosen focal point.",
+        "You can use the same exercise for an imaginary interior. Mark the two viewpoints on a floor plan, then prepare an image for each. Check the positions of doors, walls and furniture against your drawing before sharing the sequence. A short tour is often enough to communicate one clear idea about the room."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "AI Architecture Plan to Video",
+    "description": "Explore the free illustrated Learn guides and bundled examples. The Room Tour workflow lets you use a room image or plan a short entrance-to-living-room journey, and you can review or supply result images before making a clip. AI picture and video generation requires an active paid subscription and credits. Review generated geometry and proportions against your own drawings before presenting a concept.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan-to-video/id6818145793"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitectureplantovideo"
+      }
+    ]
+  }
+}
