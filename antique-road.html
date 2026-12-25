@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Antique Road — Oana Rinaldi</title>
+    <meta name="description" content="An open-world story game about a road that remembers everyone who walked it, and a daughter who is losing her mother’s face. Ten places, one red coat. Play it in your browser.">
+    <meta property="og:title" content="Antique Road">
+    <meta property="og:description" content="The road remembers everyone who walked it. Now it is forgetting your mother.">
+    <meta property="og:image" content="https://oanarinaldi.com/media/antique-road/share.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/core-img/favicon.ico">
+    <link rel="preload" as="image" href="media/antique-road/opening-wide.webp" media="(min-aspect-ratio: 1/1)">
+    <link rel="preload" as="image" href="media/antique-road/opening-tall.webp" media="(max-aspect-ratio: 1/1)">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/music-navigation.css?v=20261217-shared">
+    <link rel="stylesheet" href="css/antique-road.css?v=1">
+    <script defer src="js/films.js?v=3"></script>
+    <script defer src="js/antique-road.js?v=1"></script>
+</head>
+<body class="antique">
+    <script src="js/site-menu.js"></script>
+
+    <section class="opening" aria-label="Antique Road">
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/antique-road/opening-tall.webp"><img src="media/antique-road/opening-wide.webp" width="1920" height="1080" alt="A woman in a red coat walks through poppies towards a lit house under a broken aqueduct" fetchpriority="high"></picture>
+        <video id="film" muted loop playsinline preload="none" data-opening="media/antique-road/opening" data-src="media/antique-road/trailer.mp4" data-small="media/antique-road/trailer-small.mp4" tabindex="-1" aria-label="Antique Road trailer, three minutes, with music"></video>
+        <div class="over">
+            <h1>Antique Road</h1>
+            <p>The road remembers everyone who walked it. Now it is forgetting your mother.</p>
+            <div class="acts"><a class="play" href="play/antique-road/" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="plain" id="trailer" disabled>Trailer, 3 minutes: still to come</button></div>
+        </div>
+    </section>
+
+    <main class="road">
+    <section class="mother" aria-label="The story">
+        <figure><div class="sheet"><img class="gone" src="media/antique-road/mother-gone.webp" width="900" height="1200" alt="" loading="lazy"><img class="drawn" src="media/antique-road/mother.webp" width="900" height="1200" alt="Pencil portrait of Oriana Vell, a woman of about sixty with a braid around her head" loading="lazy"></div>
+            <figcaption>Oriana Vell. My mother.<br>So that I do not forget.</figcaption></figure>
+        <div class="tale">
+            <p>Three winters ago Oriana Vell walked away along the old road. Since then the whole valley has been forgetting: names, streets, each other.</p>
+            <p>Her daughter Isaura mends roads for a living. She has a staff, a red coat and one page in her journal with a drawing on it.</p>
+            <p>On the first evening, the drawing loses its face.</p>
+            <p>So she follows the road from place to place, mending what she can, to reach her mother while there is still somebody to remember.</p>
+        </div>
+    </section>
+
+    <section class="stone">
+        <img src="media/antique-road/stone.webp" width="1920" height="860" alt="Isaura listening at a milestone in the evening light" loading="lazy">
+        <div class="words">
+            <h2>Every milestone keeps what happened beside it</h2>
+            <p>Mend one, stand close, and it tells you. This is the first stone on her way.</p>
+            <button type="button" class="play" id="listen">Listen to the stone</button>
+            <p class="said" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section class="walk" data-film="media/antique-road/road" aria-label="One road through ten places">
+        <div class="hold">
+            <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/antique-road/road-rest-tall.webp"><img src="media/antique-road/road-rest-wide.webp" width="1600" height="900" alt="" loading="lazy"></picture>
+            <video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <a class="past" href="#places">Go on to the places</a>
+            <div class="sign">
+                <div class="disc" aria-hidden="true"><i data-land="media/antique-road/land.webp"><svg viewBox="-4096 -4096 8192 8192"><path class="bed" d="M-1559 1041L-1528 1038L-1529 1073L-1529 1109L-1511 1139L-1488 1117L-1484 1081L-1485 1046L-1488 1010L-1493 974L-1479 941L-1456 914L-1425 895L-1392 880L-1360 863L-1328 848L-1295 832L-1262 819L-1227 811L-1192 803L-1159 789L-1128 770L-1099 749L-1073 724L-1047 699L-1019 677L-984 673L-948 674L-912 678L-876 676L-842 666L-807 655L-773 643L-739 632L-704 623L-668 619L-633 618L-597 612L-564 599L-537 575L-511 550L-483 527L-452 510L-420 493L-389 475L-358 457L-326 439L-294 423L-262 407L-232 388L-202 367L-170 350L-135 345L-100 350L-64 348L-38 327L-33 291L-37 256L-48 221L-60 188L-53 153L-37 121L-20 90L-4 57L10 24L31 -3L38 -38L50 -72L67 -103L90 -131L116 -156L142 -181L164 -209L194 -226L230 -230L265 -240L295 -259L319 -286L331 -319L335 -355L337 -391L347 -426L361 -458L382 -488L405 -516L430 -542L455 -567L481 -593L506 -618L531 -644L555 -671L578 -698L592 -731L599 -767L599 -803L603 -838L620 -869L649 -891L682 -904L718 -911L753 -919L788 -927L823 -933L857 -945L891 -957L924 -972L957 -986L966 -958L963 -922L968 -887L1002 -888L1028 -873L1033 -837L1044 -803L1048 -767L1056 -733L1078 -704L1105 -695L1119 -711M72 -110L99 -86L128 -64L159 -47L193 -34L227 -25L263 -18L299 -15L333 -24L369 -31L404 -28L438 -14L471 -2L507 0L543 0L579 0L614 8L640 33L662 62L680 93L710 111L742 127L764 155L785 185L806 214L829 241L852 269L878 294L906 316L933 341L958 366L984 391L1012 414L1044 431L1079 439L1114 435L1150 433L1186 432L1219 444L1241 473L1247 508L1251 543L1274 571L1277 606L1266 640L1251 673L1234 704L1222 738L1218 774L1212 809L1199 843L1193 878L1204 912L1229 937L1248 967L1265 999L1293 995M72 -110L71 -108M150 -190L118 -206L87 -224L62 -250L45 -282L37 -317L35 -353L22 -386L-1 -412L-31 -433L-56 -459L-79 -487L-96 -518L-114 -549L-137 -577L-159 -605L-177 -636L-189 -670L-206 -702L-229 -730L-253 -756L-281 -779L-304 -806L-329 -833L-357 -855L-389 -872L-422 -885L-456 -898L-490 -909L-524 -920L-556 -937L-587 -956L-615 -978L-641 -1003L-664 -1031L-678 -1064L-687 -1098L-691 -1134L-686 -1170L-689 -1206L-684 -1240L-665 -1271L-659 -1306L-670 -1340L-698 -1362L-729 -1380L-759 -1399L-786 -1423L-808 -1452L-829 -1481L-846 -1512L-843 -1547L-830 -1581L-814 -1613L-809 -1648L-814 -1684L-821 -1719L-832 -1753L-851 -1784L-881 -1804L-915 -1814L-946 -1832L-979 -1844L-1015 -1840L-1049 -1830L-1085 -1825L-1119 -1834L-1125 -1866L-1112 -1899L-1101 -1933L-1072 -1953L-1039 -1969L-1009 -1988L-977 -2003L-941 -2006L-905 -2013L-871 -2024L-848 -2051L-815 -2064L-780 -2073L-745 -2083L-725 -2109L-723 -2145L-718 -2181L-728 -2215L-717 -2247L-711 -2276L-743 -2293L-722 -2307L-686 -2310L-651 -2305L-615 -2304L-584 -2318L-579 -2354L-580 -2389L-585 -2425L-578 -2460L-579 -2496L-596 -2527L-626 -2547L-655 -2569L-679 -2595L-697 -2626L-700 -2643M150 -190L150 -190M1203 911L1204 947L1209 983L1213 1018L1220 1054L1236 1086L1257 1115L1281 1142L1302 1171L1328 1196L1358 1216L1389 1233L1422 1249L1455 1263L1487 1279L1518 1297L1545 1322L1567 1350L1592 1376L1619 1399L1647 1422L1675 1444L1704 1467L1730 1490L1760 1511L1792 1527L1825 1541L1859 1555L1891 1570L1922 1588L1950 1612L1981 1629L2014 1643L2050 1649L2085 1652L2121 1658L2154 1671L2183 1693L2209 1718L2233 1744L2257 1771L2283 1795L2315 1813L2345 1832L2374 1853L2401 1878L2421 1907L2441 1937L2460 1968L2477 2000L2492 2032L2506 2065L2519 2099L2533 2132L2548 2165L2565 2197L2583 2228L2604 2257L2632 2280L2661 2301L2689 2323L2716 2347L2740 2374L2760 2404L2783 2432L2805 2460L2817 2494L2822 2529L2823 2565L2822 2601L2827 2637L2839 2671L2864 2696L2897 2701L2927 2698M1203 911L1204 912M314 -278L347 -264L381 -251L414 -238L448 -225L482 -212L508 -195L503 -192M314 -278L314 -278M326 -312L360 -300L394 -289L429 -278L463 -266L497 -255L531 -244L565 -232L600 -221L634 -210L668 -199L702 -188L736 -177L770 -165L796 -149L781 -147M326 -312L329 -311M1120 -712L1130 -677L1152 -649L1179 -625L1210 -606L1244 -595L1279 -600L1310 -619L1344 -615L1365 -587L1368 -551L1363 -516L1350 -482L1332 -451L1339 -432L1354 -429M1120 -712L1119 -711M1329 -451L1293 -446L1258 -440L1223 -430L1216 -434M1329 -451L1330 -449"/><path class="top" d="M-1559 1041L-1528 1038L-1529 1073L-1529 1109L-1511 1139L-1488 1117L-1484 1081L-1485 1046L-1488 1010L-1493 974L-1479 941L-1456 914L-1425 895L-1392 880L-1360 863L-1328 848L-1295 832L-1262 819L-1227 811L-1192 803L-1159 789L-1128 770L-1099 749L-1073 724L-1047 699L-1019 677L-984 673L-948 674L-912 678L-876 676L-842 666L-807 655L-773 643L-739 632L-704 623L-668 619L-633 618L-597 612L-564 599L-537 575L-511 550L-483 527L-452 510L-420 493L-389 475L-358 457L-326 439L-294 423L-262 407L-232 388L-202 367L-170 350L-135 345L-100 350L-64 348L-38 327L-33 291L-37 256L-48 221L-60 188L-53 153L-37 121L-20 90L-4 57L10 24L31 -3L38 -38L50 -72L67 -103L90 -131L116 -156L142 -181L164 -209L194 -226L230 -230L265 -240L295 -259L319 -286L331 -319L335 -355L337 -391L347 -426L361 -458L382 -488L405 -516L430 -542L455 -567L481 -593L506 -618L531 -644L555 -671L578 -698L592 -731L599 -767L599 -803L603 -838L620 -869L649 -891L682 -904L718 -911L753 -919L788 -927L823 -933L857 -945L891 -957L924 -972L957 -986L966 -958L963 -922L968 -887L1002 -888L1028 -873L1033 -837L1044 -803L1048 -767L1056 -733L1078 -704L1105 -695L1119 -711M72 -110L99 -86L128 -64L159 -47L193 -34L227 -25L263 -18L299 -15L333 -24L369 -31L404 -28L438 -14L471 -2L507 0L543 0L579 0L614 8L640 33L662 62L680 93L710 111L742 127L764 155L785 185L806 214L829 241L852 269L878 294L906 316L933 341L958 366L984 391L1012 414L1044 431L1079 439L1114 435L1150 433L1186 432L1219 444L1241 473L1247 508L1251 543L1274 571L1277 606L1266 640L1251 673L1234 704L1222 738L1218 774L1212 809L1199 843L1193 878L1204 912L1229 937L1248 967L1265 999L1293 995M72 -110L71 -108M150 -190L118 -206L87 -224L62 -250L45 -282L37 -317L35 -353L22 -386L-1 -412L-31 -433L-56 -459L-79 -487L-96 -518L-114 -549L-137 -577L-159 -605L-177 -636L-189 -670L-206 -702L-229 -730L-253 -756L-281 -779L-304 -806L-329 -833L-357 -855L-389 -872L-422 -885L-456 -898L-490 -909L-524 -920L-556 -937L-587 -956L-615 -978L-641 -1003L-664 -1031L-678 -1064L-687 -1098L-691 -1134L-686 -1170L-689 -1206L-684 -1240L-665 -1271L-659 -1306L-670 -1340L-698 -1362L-729 -1380L-759 -1399L-786 -1423L-808 -1452L-829 -1481L-846 -1512L-843 -1547L-830 -1581L-814 -1613L-809 -1648L-814 -1684L-821 -1719L-832 -1753L-851 -1784L-881 -1804L-915 -1814L-946 -1832L-979 -1844L-1015 -1840L-1049 -1830L-1085 -1825L-1119 -1834L-1125 -1866L-1112 -1899L-1101 -1933L-1072 -1953L-1039 -1969L-1009 -1988L-977 -2003L-941 -2006L-905 -2013L-871 -2024L-848 -2051L-815 -2064L-780 -2073L-745 -2083L-725 -2109L-723 -2145L-718 -2181L-728 -2215L-717 -2247L-711 -2276L-743 -2293L-722 -2307L-686 -2310L-651 -2305L-615 -2304L-584 -2318L-579 -2354L-580 -2389L-585 -2425L-578 -2460L-579 -2496L-596 -2527L-626 -2547L-655 -2569L-679 -2595L-697 -2626L-700 -2643M150 -190L150 -190M1203 911L1204 947L1209 983L1213 1018L1220 1054L1236 1086L1257 1115L1281 1142L1302 1171L1328 1196L1358 1216L1389 1233L1422 1249L1455 1263L1487 1279L1518 1297L1545 1322L1567 1350L1592 1376L1619 1399L1647 1422L1675 1444L1704 1467L1730 1490L1760 1511L1792 1527L1825 1541L1859 1555L1891 1570L1922 1588L1950 1612L1981 1629L2014 1643L2050 1649L2085 1652L2121 1658L2154 1671L2183 1693L2209 1718L2233 1744L2257 1771L2283 1795L2315 1813L2345 1832L2374 1853L2401 1878L2421 1907L2441 1937L2460 1968L2477 2000L2492 2032L2506 2065L2519 2099L2533 2132L2548 2165L2565 2197L2583 2228L2604 2257L2632 2280L2661 2301L2689 2323L2716 2347L2740 2374L2760 2404L2783 2432L2805 2460L2817 2494L2822 2529L2823 2565L2822 2601L2827 2637L2839 2671L2864 2696L2897 2701L2927 2698M1203 911L1204 912M314 -278L347 -264L381 -251L414 -238L448 -225L482 -212L508 -195L503 -192M314 -278L314 -278M326 -312L360 -300L394 -289L429 -278L463 -266L497 -255L531 -244L565 -232L600 -221L634 -210L668 -199L702 -188L736 -177L770 -165L796 -149L781 -147M326 -312L329 -311M1120 -712L1130 -677L1152 -649L1179 -625L1210 -606L1244 -595L1279 -600L1310 -619L1344 -615L1365 -587L1368 -551L1363 -516L1350 -482L1332 -451L1339 -432L1354 -429M1120 -712L1119 -711M1329 -451L1293 -446L1258 -440L1223 -430L1216 -434M1329 -451L1330 -449"/></svg></i><svg class="me" viewBox="0 0 20 20"><path d="M10 2l6 15-6-4-6 4z"/></svg></div>
+                <ol>
+                    <li data-x="0" data-z="0" class="on"><b>The Herdsman’s Rest</b><span>He lays two plates every evening</span></li>
+                    <li data-x="493" data-z="-107"><b>The Green Labyrinth</b><span>The hedges close behind you</span></li>
+                    <li data-x="763" data-z="-95"><b>The Rose Gardens</b><span>One by one they lose their scent</span></li>
+                    <li data-x="1395" data-z="-418"><b>The Burned Church</b><span>Somebody lit this fire</span></li>
+                    <li data-x="1190" data-z="-505"><b>Castel Sette Acque</b><span>Seven waters, one castle</span></li>
+                    <li data-x="1220" data-z="-795"><b>Rocca Vermiglia</b><span>Nobody knows why they’re at war</span></li>
+                    <li data-x="-1694" data-z="1085"><b>Tufara</b><span>The city is falling and says it’s fine</span></li>
+                    <li data-x="2123" data-z="912"><b>Isola Morgana</b><span>Who is dancing under the water?</span></li>
+                    <li data-x="-696" data-z="-2724"><b>Castel Brina</b><span>Ice keeps every sound</span></li>
+                    <li data-x="3026" data-z="2692"><b>The White Seat</b><span>They have been expecting you</span></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="places" id="places" aria-label="The ten places">
+        <article id="rest" class="rest">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/rest.mp4" data-poster="media/antique-road/rest.webp" aria-label="The Herdsman’s Rest, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for The Herdsman’s Rest"></button></div>
+            <div class="words"><h2>The Herdsman’s Rest</h2><p>The innkeeper lays a table for two and can’t say who the second plate is for. Down in the cellar lie seven moments of one rainy night. Put them back in order, and he may get a name back.</p></div>
+        </article>
+        <article id="labyrinth" class="labyrinth">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/labyrinth.mp4" data-poster="media/antique-road/labyrinth.webp" aria-label="The Green Labyrinth, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for The Green Labyrinth"></button></div>
+            <div class="words"><h2>The Green Labyrinth</h2><p>Every evening Marta calls her brother’s name at a hedge. He went in three winters ago. The paths won’t stay open, and you have three lengths of red thread to hold them, unpicked from the hem of your own coat.</p></div>
+        </article>
+        <article id="roses" class="roses">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/roses.mp4" data-poster="media/antique-road/roses.webp" aria-label="The Rose Gardens, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for The Rose Gardens"></button></div>
+            <div class="words"><h2>The Rose Gardens</h2><p>Each rose here is named after a woman. When one loses its scent, the village forgets her. The gardener says that nothing is wrong, and a polite gentleman in white gloves is staying for tea.</p></div>
+        </article>
+        <article id="church" class="church">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/church.mp4" data-poster="media/antique-road/church.webp" aria-label="The Burned Church, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for The Burned Church"></button></div>
+            <div class="words"><h2>The Burned Church</h2><p>Two families haven’t spoken since San Lume burned, because each believes the other did it. Read the ash, the lead and a lock. Then hang the coloured glass back in the great window and look at what the light draws on the floor.</p></div>
+        </article>
+        <article id="acque" class="acque">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/acque.mp4" data-poster="media/antique-road/acque.webp" aria-label="Castel Sette Acque, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for Castel Sette Acque"></button></div>
+            <div class="words"><h2>Castel Sette Acque</h2><p>Two stone hands let a river run through their fingers and into a castle. Turn a wheel and a hall floods, a stair falls dry, and a door you’ve walked past stands open.</p></div>
+        </article>
+        <article id="vermiglia" class="vermiglia">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/vermiglia.mp4" data-poster="media/antique-road/vermiglia.webp" aria-label="Rocca Vermiglia, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for Rocca Vermiglia"></button></div>
+            <div class="words"><h2>Rocca Vermiglia</h2><p>One army camps in the poppies. The other counts it from the walls, every morning. Slide down the hill into the camp, talk your way past the gate and find out what both of them have forgotten.</p></div>
+        </article>
+        <article id="tufara" class="tufara">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/tufara.mp4" data-poster="media/antique-road/tufara.webp" aria-label="Tufara, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for Tufara"></button></div>
+            <div class="words"><h2>Tufara</h2><p>House by house, the golden city slips into its gorge. Everybody has a reason to stay for one more day. Go over the roofs, knock on the doors, and get them out before the next street goes.</p></div>
+        </article>
+        <article id="morgana" class="morgana">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/morgana.mp4" data-poster="media/antique-road/morgana.webp" aria-label="Isola Morgana, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for Isola Morgana"></button></div>
+            <div class="words"><h2>Isola Morgana</h2><p>A ferry pilot, ten years old, rows you out to a ruined palace. In its reflection every candle is lit. Step into the pool in the great hall and you stand in the same room, four hundred years earlier.</p></div>
+        </article>
+        <article id="brina" class="brina">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/brina.mp4" data-poster="media/antique-road/brina.webp" aria-label="Castel Brina, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for Castel Brina"></button></div>
+            <div class="words"><h2>Castel Brina</h2><p>Somebody cut a castle out of a glacier, and the voices of that winter are still in its walls. Borrow a cloak, follow the bells through the snow, and play the ice like an instrument.</p></div>
+        </article>
+        <article id="seat" class="seat">
+            <div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/seat.mp4" data-poster="media/antique-road/seat.webp" aria-label="The White Seat, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for The White Seat"></button></div>
+            <div class="words"><h2>The White Seat</h2><p>White gardens without a scent, statues without faces, a palace in the shape of an empty throne. Tonight there’s a masked ball, and every guest at it has sold a memory.</p></div>
+        </article>
+    </section>
+
+    <section class="people">
+        <header><h2>Everybody has lost somebody</h2><p>All of them speak, and most of them would rather talk about something else. Choose a face to hear one.</p></header>
+        <div class="faces">
+            <button type="button" class="face" aria-label="Hear Bastiano, innkeeper at the Herdsman’s Rest"><video width="960" height="540" playsinline preload="none" data-src="media/antique-road/person-bastiano.mp4" data-poster="media/antique-road/person-bastiano.webp" tabindex="-1" aria-hidden="true"></video><span class="name"><b>Bastiano</b> innkeeper at the Herdsman’s Rest</span><q>Come in out of the wet. You walk like a road-mender. We had one here before you, with the same eyes.</q></button>
+            <button type="button" class="face" aria-label="Hear Nerina, ferry pilot, ten years old"><video width="960" height="540" playsinline preload="none" data-src="media/antique-road/person-nerina.mp4" data-poster="media/antique-road/person-nerina.webp" tabindex="-1" aria-hidden="true"></video><span class="name"><b>Nerina</b> ferry pilot, ten years old</span><q>Nobody. I draw them, and Donna Isotta burns the drawings. She says a town that never existed can still get you arrested.</q></button>
+            <button type="button" class="face" aria-label="Hear Captain Tullia, commands the red fortress"><video width="960" height="540" playsinline preload="none" data-src="media/antique-road/person-tullia.mp4" data-poster="media/antique-road/person-tullia.webp" tabindex="-1" aria-hidden="true"></video><span class="name"><b>Captain Tullia</b> commands the red fortress</span><q>Two hundred and six mornings. I count them from the wall. Every morning there are as many as the day before. That is what frightens me.</q></button>
+            <button type="button" class="face" aria-label="Hear Ilario, miller, on good terms with his wheel"><video width="960" height="540" playsinline preload="none" data-src="media/antique-road/person-ilario.mp4" data-poster="media/antique-road/person-ilario.webp" tabindex="-1" aria-hidden="true"></video><span class="name"><b>Ilario</b> miller, on good terms with his wheel</span><q>No, you turn the other way. The other way. I told you yesterday, and I was very patient.</q></button>
+            <button type="button" class="face" aria-label="Hear Sergeant Pero, keeps the gate shut"><video width="960" height="540" playsinline preload="none" data-src="media/antique-road/person-pero.mp4" data-poster="media/antique-road/person-pero.webp" tabindex="-1" aria-hidden="true"></video><span class="name"><b>Sergeant Pero</b> keeps the gate shut</span><q>Halt. Red coat, staff, no cart. You are not a driver, and today I am only opening for drivers.</q></button>
+            <button type="button" class="face" aria-label="Hear Viola, grows three hundred roses"><video width="960" height="540" playsinline preload="none" data-src="media/antique-road/person-viola.mp4" data-poster="media/antique-road/person-viola.webp" tabindex="-1" aria-hidden="true"></video><span class="name"><b>Viola</b> grows three hundred roses</span><q>Come in, come in. That red suits my garden. Sit down. Nobody stands in my court except the walls.</q></button>
+        </div>
+    </section>
+
+    <section class="valley">
+        <div class="map">
+            <img src="media/antique-road/map.webp" width="1475" height="1650" alt="Painted map of Valmora with mountains in the north, a lake in the east and the sea in the south" loading="lazy">
+            <svg viewBox="-2300 -3300 5900 6600" aria-hidden="true"><path class="bed" d="M-1559 1041L-1528 1038L-1529 1073L-1529 1109L-1511 1139L-1488 1117L-1484 1081L-1485 1046L-1488 1010L-1493 974L-1479 941L-1456 914L-1425 895L-1392 880L-1360 863L-1328 848L-1295 832L-1262 819L-1227 811L-1192 803L-1159 789L-1128 770L-1099 749L-1073 724L-1047 699L-1019 677L-984 673L-948 674L-912 678L-876 676L-842 666L-807 655L-773 643L-739 632L-704 623L-668 619L-633 618L-597 612L-564 599L-537 575L-511 550L-483 527L-452 510L-420 493L-389 475L-358 457L-326 439L-294 423L-262 407L-232 388L-202 367L-170 350L-135 345L-100 350L-64 348L-38 327L-33 291L-37 256L-48 221L-60 188L-53 153L-37 121L-20 90L-4 57L10 24L31 -3L38 -38L50 -72L67 -103L90 -131L116 -156L142 -181L164 -209L194 -226L230 -230L265 -240L295 -259L319 -286L331 -319L335 -355L337 -391L347 -426L361 -458L382 -488L405 -516L430 -542L455 -567L481 -593L506 -618L531 -644L555 -671L578 -698L592 -731L599 -767L599 -803L603 -838L620 -869L649 -891L682 -904L718 -911L753 -919L788 -927L823 -933L857 -945L891 -957L924 -972L957 -986L966 -958L963 -922L968 -887L1002 -888L1028 -873L1033 -837L1044 -803L1048 -767L1056 -733L1078 -704L1105 -695L1119 -711M72 -110L99 -86L128 -64L159 -47L193 -34L227 -25L263 -18L299 -15L333 -24L369 -31L404 -28L438 -14L471 -2L507 0L543 0L579 0L614 8L640 33L662 62L680 93L710 111L742 127L764 155L785 185L806 214L829 241L852 269L878 294L906 316L933 341L958 366L984 391L1012 414L1044 431L1079 439L1114 435L1150 433L1186 432L1219 444L1241 473L1247 508L1251 543L1274 571L1277 606L1266 640L1251 673L1234 704L1222 738L1218 774L1212 809L1199 843L1193 878L1204 912L1229 937L1248 967L1265 999L1293 995M72 -110L71 -108M150 -190L118 -206L87 -224L62 -250L45 -282L37 -317L35 -353L22 -386L-1 -412L-31 -433L-56 -459L-79 -487L-96 -518L-114 -549L-137 -577L-159 -605L-177 -636L-189 -670L-206 -702L-229 -730L-253 -756L-281 -779L-304 -806L-329 -833L-357 -855L-389 -872L-422 -885L-456 -898L-490 -909L-524 -920L-556 -937L-587 -956L-615 -978L-641 -1003L-664 -1031L-678 -1064L-687 -1098L-691 -1134L-686 -1170L-689 -1206L-684 -1240L-665 -1271L-659 -1306L-670 -1340L-698 -1362L-729 -1380L-759 -1399L-786 -1423L-808 -1452L-829 -1481L-846 -1512L-843 -1547L-830 -1581L-814 -1613L-809 -1648L-814 -1684L-821 -1719L-832 -1753L-851 -1784L-881 -1804L-915 -1814L-946 -1832L-979 -1844L-1015 -1840L-1049 -1830L-1085 -1825L-1119 -1834L-1125 -1866L-1112 -1899L-1101 -1933L-1072 -1953L-1039 -1969L-1009 -1988L-977 -2003L-941 -2006L-905 -2013L-871 -2024L-848 -2051L-815 -2064L-780 -2073L-745 -2083L-725 -2109L-723 -2145L-718 -2181L-728 -2215L-717 -2247L-711 -2276L-743 -2293L-722 -2307L-686 -2310L-651 -2305L-615 -2304L-584 -2318L-579 -2354L-580 -2389L-585 -2425L-578 -2460L-579 -2496L-596 -2527L-626 -2547L-655 -2569L-679 -2595L-697 -2626L-700 -2643M150 -190L150 -190M1203 911L1204 947L1209 983L1213 1018L1220 1054L1236 1086L1257 1115L1281 1142L1302 1171L1328 1196L1358 1216L1389 1233L1422 1249L1455 1263L1487 1279L1518 1297L1545 1322L1567 1350L1592 1376L1619 1399L1647 1422L1675 1444L1704 1467L1730 1490L1760 1511L1792 1527L1825 1541L1859 1555L1891 1570L1922 1588L1950 1612L1981 1629L2014 1643L2050 1649L2085 1652L2121 1658L2154 1671L2183 1693L2209 1718L2233 1744L2257 1771L2283 1795L2315 1813L2345 1832L2374 1853L2401 1878L2421 1907L2441 1937L2460 1968L2477 2000L2492 2032L2506 2065L2519 2099L2533 2132L2548 2165L2565 2197L2583 2228L2604 2257L2632 2280L2661 2301L2689 2323L2716 2347L2740 2374L2760 2404L2783 2432L2805 2460L2817 2494L2822 2529L2823 2565L2822 2601L2827 2637L2839 2671L2864 2696L2897 2701L2927 2698M1203 911L1204 912M314 -278L347 -264L381 -251L414 -238L448 -225L482 -212L508 -195L503 -192M314 -278L314 -278M326 -312L360 -300L394 -289L429 -278L463 -266L497 -255L531 -244L565 -232L600 -221L634 -210L668 -199L702 -188L736 -177L770 -165L796 -149L781 -147M326 -312L329 -311M1120 -712L1130 -677L1152 -649L1179 -625L1210 -606L1244 -595L1279 -600L1310 -619L1344 -615L1365 -587L1368 -551L1363 -516L1350 -482L1332 -451L1339 -432L1354 -429M1120 -712L1119 -711M1329 -451L1293 -446L1258 -440L1223 -430L1216 -434M1329 -451L1330 -449"/><path class="top" d="M-1559 1041L-1528 1038L-1529 1073L-1529 1109L-1511 1139L-1488 1117L-1484 1081L-1485 1046L-1488 1010L-1493 974L-1479 941L-1456 914L-1425 895L-1392 880L-1360 863L-1328 848L-1295 832L-1262 819L-1227 811L-1192 803L-1159 789L-1128 770L-1099 749L-1073 724L-1047 699L-1019 677L-984 673L-948 674L-912 678L-876 676L-842 666L-807 655L-773 643L-739 632L-704 623L-668 619L-633 618L-597 612L-564 599L-537 575L-511 550L-483 527L-452 510L-420 493L-389 475L-358 457L-326 439L-294 423L-262 407L-232 388L-202 367L-170 350L-135 345L-100 350L-64 348L-38 327L-33 291L-37 256L-48 221L-60 188L-53 153L-37 121L-20 90L-4 57L10 24L31 -3L38 -38L50 -72L67 -103L90 -131L116 -156L142 -181L164 -209L194 -226L230 -230L265 -240L295 -259L319 -286L331 -319L335 -355L337 -391L347 -426L361 -458L382 -488L405 -516L430 -542L455 -567L481 -593L506 -618L531 -644L555 -671L578 -698L592 -731L599 -767L599 -803L603 -838L620 -869L649 -891L682 -904L718 -911L753 -919L788 -927L823 -933L857 -945L891 -957L924 -972L957 -986L966 -958L963 -922L968 -887L1002 -888L1028 -873L1033 -837L1044 -803L1048 -767L1056 -733L1078 -704L1105 -695L1119 -711M72 -110L99 -86L128 -64L159 -47L193 -34L227 -25L263 -18L299 -15L333 -24L369 -31L404 -28L438 -14L471 -2L507 0L543 0L579 0L614 8L640 33L662 62L680 93L710 111L742 127L764 155L785 185L806 214L829 241L852 269L878 294L906 316L933 341L958 366L984 391L1012 414L1044 431L1079 439L1114 435L1150 433L1186 432L1219 444L1241 473L1247 508L1251 543L1274 571L1277 606L1266 640L1251 673L1234 704L1222 738L1218 774L1212 809L1199 843L1193 878L1204 912L1229 937L1248 967L1265 999L1293 995M72 -110L71 -108M150 -190L118 -206L87 -224L62 -250L45 -282L37 -317L35 -353L22 -386L-1 -412L-31 -433L-56 -459L-79 -487L-96 -518L-114 -549L-137 -577L-159 -605L-177 -636L-189 -670L-206 -702L-229 -730L-253 -756L-281 -779L-304 -806L-329 -833L-357 -855L-389 -872L-422 -885L-456 -898L-490 -909L-524 -920L-556 -937L-587 -956L-615 -978L-641 -1003L-664 -1031L-678 -1064L-687 -1098L-691 -1134L-686 -1170L-689 -1206L-684 -1240L-665 -1271L-659 -1306L-670 -1340L-698 -1362L-729 -1380L-759 -1399L-786 -1423L-808 -1452L-829 -1481L-846 -1512L-843 -1547L-830 -1581L-814 -1613L-809 -1648L-814 -1684L-821 -1719L-832 -1753L-851 -1784L-881 -1804L-915 -1814L-946 -1832L-979 -1844L-1015 -1840L-1049 -1830L-1085 -1825L-1119 -1834L-1125 -1866L-1112 -1899L-1101 -1933L-1072 -1953L-1039 -1969L-1009 -1988L-977 -2003L-941 -2006L-905 -2013L-871 -2024L-848 -2051L-815 -2064L-780 -2073L-745 -2083L-725 -2109L-723 -2145L-718 -2181L-728 -2215L-717 -2247L-711 -2276L-743 -2293L-722 -2307L-686 -2310L-651 -2305L-615 -2304L-584 -2318L-579 -2354L-580 -2389L-585 -2425L-578 -2460L-579 -2496L-596 -2527L-626 -2547L-655 -2569L-679 -2595L-697 -2626L-700 -2643M150 -190L150 -190M1203 911L1204 947L1209 983L1213 1018L1220 1054L1236 1086L1257 1115L1281 1142L1302 1171L1328 1196L1358 1216L1389 1233L1422 1249L1455 1263L1487 1279L1518 1297L1545 1322L1567 1350L1592 1376L1619 1399L1647 1422L1675 1444L1704 1467L1730 1490L1760 1511L1792 1527L1825 1541L1859 1555L1891 1570L1922 1588L1950 1612L1981 1629L2014 1643L2050 1649L2085 1652L2121 1658L2154 1671L2183 1693L2209 1718L2233 1744L2257 1771L2283 1795L2315 1813L2345 1832L2374 1853L2401 1878L2421 1907L2441 1937L2460 1968L2477 2000L2492 2032L2506 2065L2519 2099L2533 2132L2548 2165L2565 2197L2583 2228L2604 2257L2632 2280L2661 2301L2689 2323L2716 2347L2740 2374L2760 2404L2783 2432L2805 2460L2817 2494L2822 2529L2823 2565L2822 2601L2827 2637L2839 2671L2864 2696L2897 2701L2927 2698M1203 911L1204 912M314 -278L347 -264L381 -251L414 -238L448 -225L482 -212L508 -195L503 -192M314 -278L314 -278M326 -312L360 -300L394 -289L429 -278L463 -266L497 -255L531 -244L565 -232L600 -221L634 -210L668 -199L702 -188L736 -177L770 -165L796 -149L781 -147M326 -312L329 -311M1120 -712L1130 -677L1152 -649L1179 -625L1210 -606L1244 -595L1279 -600L1310 -619L1344 -615L1365 -587L1368 -551L1363 -516L1350 -482L1332 -451L1339 -432L1354 -429M1120 -712L1119 -711M1329 -451L1293 -446L1258 -440L1223 -430L1216 -434M1329 -451L1330 -449"/><path class="ferry" d="M1293 996L2123 912"/><path class="thread" d="M0 0L-760 160"/><circle cx="0" cy="0" r="26"/><path class="thread" d="M493 -107L393 793"/><circle cx="493" cy="-107" r="26"/><path class="thread" d="M763 -95L1323 300"/><circle cx="763" cy="-95" r="26"/><path class="thread" d="M1395 -418L2295 -618"/><circle cx="1395" cy="-418" r="26"/><path class="thread" d="M1190 -505L860 -1025"/><circle cx="1190" cy="-505" r="26"/><path class="thread" d="M1220 -795L1550 -1755"/><circle cx="1220" cy="-795" r="26"/><path class="thread" d="M2123 912L2503 1002"/><circle cx="2123" cy="912" r="26"/><path class="thread" d="M3026 2692L2966 2692"/><circle cx="3026" cy="2692" r="26"/></svg>
+            <a href="#rest" style="left:26.10%;top:52.42%"><img src="media/antique-road/map-rest.webp" width="320" height="320" alt="" loading="lazy"><span>The Herdsman’s Rest</span></a>
+            <a href="#labyrinth" style="left:45.64%;top:62.02%"><img src="media/antique-road/map-labyrinth.webp" width="320" height="320" alt="" loading="lazy"><span>The Green Labyrinth</span></a>
+            <a href="#roses" style="left:61.41%;top:54.55%"><img src="media/antique-road/map-roses.webp" width="320" height="320" alt="" loading="lazy"><span>The Rose Gardens</span></a>
+            <a href="#church" style="left:77.88%;top:40.64%"><img src="media/antique-road/map-church.webp" width="320" height="320" alt="" loading="lazy"><span>The Burned Church</span></a>
+            <a href="#acque" style="left:53.56%;top:34.47%"><img src="media/antique-road/map-acque.webp" width="320" height="320" alt="" loading="lazy"><span>Castel Sette Acque</span></a>
+            <a href="#vermiglia" style="left:65.25%;top:23.41%"><img src="media/antique-road/map-vermiglia.webp" width="320" height="320" alt="" loading="lazy"><span>Rocca Vermiglia</span></a>
+            <a href="#tufara" style="left:10.27%;top:66.44%"><img src="media/antique-road/map-tufara.webp" width="320" height="320" alt="" loading="lazy"><span>Tufara</span></a>
+            <a href="#morgana" style="left:81.41%;top:65.18%"><img src="media/antique-road/map-morgana.webp" width="320" height="320" alt="" loading="lazy"><span>Isola Morgana</span></a>
+            <a href="#brina" style="left:27.19%;top:8.73%"><img src="media/antique-road/map-brina.webp" width="320" height="320" alt="" loading="lazy"><span>Castel Brina</span></a>
+            <a href="#seat" style="left:89.25%;top:90.79%"><img src="media/antique-road/map-seat.webp" width="320" height="320" alt="" loading="lazy"><span>The White Seat</span></a>
+        </div>
+        <div class="words">
+            <h2>One valley, on foot or on a grey mare</h2>
+            <p>The map is painted, but the land under it is real: every road on it can be walked, from the snow down to the sea. Choose a place to see it.</p>
+            <div class="ways">
+                <div><div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/ride.mp4" data-poster="media/antique-road/ride.webp" aria-label="Riding the grey mare, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for Riding the grey mare"></button></div><p><b>Ride.</b> She comes home every night, saddled, with fresh clay on her hooves. Nobody knows who still brushes her.</p></div>
+                <div><div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="media/antique-road/climb.mp4" data-poster="media/antique-road/climb.webp" aria-label="Climbing and sliding, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for Climbing and sliding"></button></div><p><b>Climb.</b> Haul yourself up a ruin, swing on a rope, slide down a hill of poppies.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="music">
+        <button type="button" id="theme" aria-pressed="false" aria-label="Play the theme"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="go" d="M18 12l20 12-20 12z"/><path class="rest" d="M16 12h6v24h-6zM27 12h6v24h-6z"/></svg></button>
+        <div><h2>The Road Remembers</h2><p>The theme of the game, written for harp, flute, strings, voices, horn and frame drum.</p><div class="line"><i></i></div></div>
+    </section>
+
+    <section class="begin">
+        <div>
+            <h2>Take up the staff</h2>
+            <p>The game is free to play, from the first stone to the last, and it keeps your place. It looks best on a computer with a recent Chrome, Edge or Safari. Phones and tablets have touch controls. Headphones are worth it.</p>
+            <p>The riddles wait for you. If you’re stuck for a while, Isaura says what she notices.</p>
+            <div class="acts"><a class="play" href="play/antique-road/" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </div>
+        <dl>
+            <div><dt>Walk</dt><dd>WASD or arrows</dd></div><div><dt>Run</dt><dd>Shift</dd></div><div><dt>Look around</dt><dd>Mouse</dd></div><div><dt>Speak, mend, ride</dt><dd>E</dd></div><div><dt>Ask the way</dt><dd>Q</dd></div><div><dt>Map and journal</dt><dd>M</dd></div>
+        </dl>
+        <p class="small"><a href="antiqueroadprivacy.html">Privacy and support</a><a href="play/antique-road/credits.txt">Credits and licences</a></p>
+    </section>
+    </main>
+    <footer class="footer-area">
+        <div class="container">
+            <div class="row d-flex flex-wrap align-items-center">
+                <div class="col-12 col-md-6">
+                    <a href="#"><img src="img/core-img/logo.png" alt=""></a>
+                    <p class="copywrite-text"><a href="#">Copyright &copy; 2019 All rights reserved | Oana Rinaldi Art, Algorithms &#38; Architecture</a></p>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="paintings.html">Art</a></li>
+                            <li><a href="apps.html">Algorithms</a></li>
+                            <li><a href="architecture.html">Architecture</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ##### Footer Area Start ##### -->
+
+    <!-- ##### All Javascript Script ##### -->
+    <!-- jQuery-2.2.4 js -->
+    <script src="js/jquery/jquery-2.2.4.min.js"></script>
+    <!-- Popper js -->
+    <script src="js/bootstrap/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <!-- All Plugins js -->
+    <script src="js/plugins/plugins.js"></script>
+    <!-- Active js -->
+    <script src="js/active.js?v=20261217-shared"></script>
+</body>
+
+</html>
