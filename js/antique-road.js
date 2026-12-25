@@ -1,4 +1,4 @@
-// Antique Road page: a silent opening and the trailer on request, the drawing that loses its face, the stone that speaks, one film that follows the scroll
+// Antique Road page: a silent opening, the trailer on request, the drawing that loses its face, the stone that speaks, one film that follows the scroll
 // through ten places, a film for each place, people to listen to, and the theme. Only what is near is loaded, and only one thing sounds at a time.
 (() => {
   'use strict';
@@ -9,12 +9,16 @@
   // One voice at a time: whoever starts to sound calls hush(name), and the others stop.
   const stops = {}, hush = who => { for (const k in stops) if (k !== who) stops[k](); };
 
-  // Opening and trailer
-  const film = $('#film'), top = $('.opening'); let watching = false;
-  const opening = () => { watching = false; top.classList.remove('playing', 'live'); film.controls = false; film.muted = film.loop = true; if (calm) { film.removeAttribute('src'); film.load(); return; } Films.open(film, `${film.dataset.opening}-${shape()}.mp4`); };
-  film.addEventListener('playing', () => top.classList.add('live')); film.addEventListener('filmready', () => wake()); film.addEventListener('letgo', () => top.classList.remove('live')); film.addEventListener('ended', opening);
-  $('#trailer').addEventListener('click', () => { hush('trailer'); watching = true; Films.close(film); film.loop = film.muted = false; film.controls = true; film.src = film.dataset[small ? 'small' : 'src']; top.classList.add('playing'); scrollTo({ top: 0, behavior: 'instant' }); run(film); film.focus({ preventScroll: true }); });
-  stops.trailer = () => { if (watching) film.pause(); };
+  // The silent opening
+  const film = $('#film'), top = $('.opening');
+  const opening = () => { top.classList.remove('live'); if (!calm) Films.open(film, `${film.dataset.opening}-${shape()}.mp4`); };
+  film.addEventListener('playing', () => top.classList.add('live')); film.addEventListener('filmready', () => wake()); film.addEventListener('letgo', () => top.classList.remove('live'));
+
+  // The trailer, on request, in its own place under the opening
+  const show = $('.trailer'), long = $('video', show), press = $('button', show);
+  const watch = () => { hush('trailer'); if (!long.getAttribute('src')) long.src = long.dataset[small ? 'small' : 'src']; long.controls = true; show.classList.add('playing'); run(long); long.focus({ preventScroll: true }); };
+  stops.trailer = () => long.pause(); press.addEventListener('click', watch); long.addEventListener('play', () => hush('trailer')); long.addEventListener('ended', () => { long.controls = false; show.classList.remove('playing'); long.load(); });
+  $('#watch').addEventListener('click', e => { e.preventDefault(); show.scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'center' }); if (!press.disabled) watch(); });
 
   // The face goes while the third sentence passes the middle of the screen.
   const face = $('.sheet .drawn'), third = $$('.tale p')[2];
@@ -45,7 +49,7 @@
   const start = () => { const v = now && $('video', now); if (!v) return; Films.open(v, v.dataset.src); if (v.getAttribute('src') && v.paused) run(v); };
   function pick() {
     if (calm) return; let best = null, gap = 1e9;
-    if (!document.hidden && !(watching && !film.paused)) for (const r of reels) { const q = r.getBoundingClientRect(), on = Math.min(q.bottom, innerHeight) - Math.max(q.top, 0), d = Math.abs((q.top + q.bottom) / 2 - innerHeight / 2) + Math.abs(q.left + q.right - innerWidth) / 9; if (on > Math.min(q.height, innerHeight) * .45 && d < gap) { gap = d; best = r; } }
+    if (!document.hidden && long.paused) for (const r of reels) { const q = r.getBoundingClientRect(), on = Math.min(q.bottom, innerHeight) - Math.max(q.top, 0), d = Math.abs((q.top + q.bottom) / 2 - innerHeight / 2) + Math.abs(q.left + q.right - innerWidth) / 9; if (on > Math.min(q.height, innerHeight) * .45 && d < gap) { gap = d; best = r; } }
     if (heard && heard !== best) { const q = heard.getBoundingClientRect(); if (!document.hidden && q.bottom > 90 && q.top < innerHeight - 90) best = heard; else stops.reel(); }
     if (best === now) return; if (now) $('video', now).pause(); now = best; clearTimeout(rest); if (now) rest = setTimeout(start, now === heard ? 0 : 200);
   }
@@ -70,7 +74,8 @@
   let raf = 0; const wake = () => { raf ||= requestAnimationFrame(step); };
   function step() {
     raf = 0; const H = innerHeight, first = top.getBoundingClientRect().bottom;
-    if (watching) { if (first < 0) film.pause(); } else if (!calm) { if (first < H * .15 || document.hidden) film.pause(); else if (!film.film) opening(); else if (film.paused && film.getAttribute('src')) run(film); }
+    if (!calm) { if (first < H * .15 || document.hidden) film.pause(); else if (!film.film) opening(); else if (film.paused && film.getAttribute('src')) run(film); }
+    if (!long.paused) { const q = show.getBoundingClientRect(); if (q.bottom < 0 || q.top > H * 1.5 || document.hidden) long.pause(); }
     if (talks) { const q = talks.getBoundingClientRect(); if (q.bottom < 0 || q.top > H || document.hidden) stops.person(); }
     if (told && (document.hidden || listen.getBoundingClientRect().bottom < -H || listen.getBoundingClientRect().top > 2 * H)) stops.stone();
     pick(); if (calm || document.hidden) return;
@@ -81,6 +86,6 @@
     if (road.duration && !road.seeking && Math.abs(road.currentTime - at) > .015) road.currentTime = Math.min(at, road.duration - .04);
     if (at !== goal) wake();
   }
-  place(0); if (!calm) setTimeout(opening); tall.addEventListener('change', () => { if (!watching) opening(); wake(); });
+  place(0); if (!calm) setTimeout(opening); tall.addEventListener('change', () => { opening(); wake(); });
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); addEventListener('pageshow', wake); addEventListener('pagehide', () => hush()); document.addEventListener('visibilitychange', wake); wake();
 })();

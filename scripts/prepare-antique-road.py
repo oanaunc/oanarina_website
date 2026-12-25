@@ -69,6 +69,7 @@ def trailer():
     f=CLEAN/'trailer.mp4'
     if not f.exists(): print('no trailer yet'); return
     ff('-i',f,*X,'-crf',21,'-maxrate','9M','-bufsize','18M',*A,OUT/'trailer.mp4'); ff('-i',f,'-vf','scale=1280:720',*X,'-crf',24,'-maxrate','3M','-bufsize','6M',*A,OUT/'trailer-small.mp4')
+    png=CLEAN/'trailer.png'; subprocess.run(['cwebp','-quiet','-q','80','-resize','1920','0',str(png),'-o',str(OUT/'trailer.webp')],check=True) if png.exists() else still(OUT/'trailer.mp4','trailer',20,1920)
 JOBS={'road-wide':lambda:road('wide'),'road-tall':lambda:road('tall'),'opening-wide':lambda:opening('wide'),'opening-tall':lambda:opening('tall'),'ride':ride,'climb':climb,'trailer':trailer,
  **{i:(lambda i=i:place(i)) for i in PLACES},**{'person-'+n:(lambda n=n:person(n)) for n in PEOPLE}}
 for n in (sys.argv[1:] or JOBS): JOBS[n]()

@@ -59,15 +59,20 @@ const html = `<!doctype html>
 
     <section class="opening" aria-label="Antique Road">
         <picture><source media="(max-aspect-ratio: 1/1)" srcset="${M}opening-tall.webp"><img src="${M}opening-wide.webp" width="1920" height="1080" alt="A woman in a red coat walks through poppies towards a lit house under a broken aqueduct" fetchpriority="high"></picture>
-        <video id="film" muted loop playsinline preload="none" data-opening="${M}opening" data-src="${M}trailer.mp4" data-small="${M}trailer-small.mp4" tabindex="-1" aria-label="Antique Road trailer, three minutes, with music"></video>
+        <video id="film" muted loop playsinline preload="none" data-opening="${M}opening" tabindex="-1" aria-hidden="true"></video>
         <div class="over">
             <h1>Antique Road</h1>
             <p>The road remembers everyone who walked it. Now it is forgetting your mother.</p>
-            <div class="acts">${play}<button type="button" class="plain" id="trailer"${TRAILER ? '' : ' disabled'}>${TRAILER ? 'Watch the trailer' : 'Trailer, 3 minutes: still to come'}</button>${stores}</div>
+            <div class="acts">${play}<a class="plain" id="watch" href="#trailer">Watch the trailer</a>${stores}</div>
         </div>
     </section>
 
     <main class="road">
+    <section class="trailer" id="trailer" aria-label="Trailer">
+        <video playsinline preload="none" width="1920" height="1080" poster="${M}${fs.existsSync(new URL(M + 'trailer.webp', root)) ? 'trailer' : 'road-vermiglia-wide'}.webp" data-src="${M}trailer.mp4" data-small="${M}trailer-small.mp4" aria-label="Antique Road trailer, three minutes, with sound"></video>
+        <button type="button"${TRAILER ? '' : ' disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11l21 13-21 13z"/></svg><span>${TRAILER ? 'Watch the trailer' : 'The trailer is still to come'}</span></button>
+    </section>
+
     <section class="mother" aria-label="The story">
         <figure><div class="sheet"><img class="gone" src="${M}mother-gone.webp" width="900" height="1200" alt="" loading="lazy"><img class="drawn" src="${M}mother.webp" width="900" height="1200" alt="Pencil portrait of Oriana Vell, a woman of about sixty with a braid around her head" loading="lazy"></div>
             <figcaption>Oriana Vell. My mother.<br>So that I do not forget.</figcaption></figure>

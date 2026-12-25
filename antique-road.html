@@ -24,15 +24,20 @@
 
     <section class="opening" aria-label="Antique Road">
         <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/antique-road/opening-tall.webp"><img src="media/antique-road/opening-wide.webp" width="1920" height="1080" alt="A woman in a red coat walks through poppies towards a lit house under a broken aqueduct" fetchpriority="high"></picture>
-        <video id="film" muted loop playsinline preload="none" data-opening="media/antique-road/opening" data-src="media/antique-road/trailer.mp4" data-small="media/antique-road/trailer-small.mp4" tabindex="-1" aria-label="Antique Road trailer, three minutes, with music"></video>
+        <video id="film" muted loop playsinline preload="none" data-opening="media/antique-road/opening" tabindex="-1" aria-hidden="true"></video>
         <div class="over">
             <h1>Antique Road</h1>
             <p>The road remembers everyone who walked it. Now it is forgetting your mother.</p>
-            <div class="acts"><a class="play" href="play/antique-road/" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="plain" id="trailer" disabled>Trailer, 3 minutes: still to come</button></div>
+            <div class="acts"><a class="play" href="play/antique-road/" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="plain" id="watch" href="#trailer">Watch the trailer</a></div>
         </div>
     </section>
 
     <main class="road">
+    <section class="trailer" id="trailer" aria-label="Trailer">
+        <video playsinline preload="none" width="1920" height="1080" poster="media/antique-road/road-vermiglia-wide.webp" data-src="media/antique-road/trailer.mp4" data-small="media/antique-road/trailer-small.mp4" aria-label="Antique Road trailer, three minutes, with sound"></video>
+        <button type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11l21 13-21 13z"/></svg><span>The trailer is still to come</span></button>
+    </section>
+
     <section class="mother" aria-label="The story">
         <figure><div class="sheet"><img class="gone" src="media/antique-road/mother-gone.webp" width="900" height="1200" alt="" loading="lazy"><img class="drawn" src="media/antique-road/mother.webp" width="900" height="1200" alt="Pencil portrait of Oriana Vell, a woman of about sixty with a braid around her head" loading="lazy"></div>
             <figcaption>Oriana Vell. My mother.<br>So that I do not forget.</figcaption></figure>
