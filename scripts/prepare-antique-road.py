@@ -2,7 +2,7 @@
    python3 scripts/prepare-antique-road.py [name ...]   (no name: everything)
 Clean takes in FILMS/page/ win over the pieces below, which crop the screen signs out of the longer films:
    page/road-ID-wide.mp4, page/road-ID-tall.mp4, page/opening-walk-wide.mp4, page/opening-walk-tall.mp4,
-   page/place-ID.mp4, page/person-NAME.mp4, page/ride.mp4, page/climb.mp4, page/trailer.mp4 (+ trailer.png)"""
+   page/place-ID.mp4, page/person-NAME.mp4, page/ride.mp4, page/climb.mp4, page/trailer.mp4"""
 import subprocess,sys
 from pathlib import Path
 FILMS=Path.home()/'Desktop/antique_road_videos/captures/films'; CLEAN=FILMS/'page'
@@ -68,8 +68,11 @@ def climb():
 def trailer():
     f=CLEAN/'trailer.mp4'
     if not f.exists(): print('no trailer yet'); return
-    ff('-i',f,*X,'-crf',21,'-maxrate','9M','-bufsize','18M',*A,OUT/'trailer.mp4'); ff('-i',f,'-vf','scale=1280:720',*X,'-crf',24,'-maxrate','3M','-bufsize','6M',*A,OUT/'trailer-small.mp4')
-    png=CLEAN/'trailer.png'; subprocess.run(['cwebp','-quiet','-q','80','-resize','1920','0',str(png),'-o',str(OUT/'trailer.webp')],check=True) if png.exists() else still(OUT/'trailer.mp4','trailer',20,1920)
+    # Two passes to a set size: a file over 100 MB can't go to GitHub.
+    for name,size,rate in (('trailer','1920:1080','3900k'),('trailer-small','1280:720','1650k')):
+        for n in (1,2):
+            ff('-i',f,'-vf',f'scale={size}:flags=lanczos,fps=30',*X,'-b:v',rate,'-maxrate','9M','-bufsize','18M','-pass',n,'-passlogfile',f'/tmp/{name}-pass',*(['-an','-f','mp4','/dev/null'] if n==1 else [*A,OUT/f'{name}.mp4']))
+        print(name,round((OUT/f'{name}.mp4').stat().st_size/1e6,1),'MB',flush=True)
 JOBS={'road-wide':lambda:road('wide'),'road-tall':lambda:road('tall'),'opening-wide':lambda:opening('wide'),'opening-tall':lambda:opening('tall'),'ride':ride,'climb':climb,'trailer':trailer,
  **{i:(lambda i=i:place(i)) for i in PLACES},**{'person-'+n:(lambda n=n:person(n)) for n in PEOPLE}}
 for n in (sys.argv[1:] or JOBS): JOBS[n]()

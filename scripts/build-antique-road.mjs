@@ -69,7 +69,7 @@ const html = `<!doctype html>
 
     <main class="road">
     <section class="trailer" id="trailer" aria-label="Trailer">
-        <video playsinline preload="none" width="1920" height="1080" poster="${M}${fs.existsSync(new URL(M + 'trailer.webp', root)) ? 'trailer' : 'road-vermiglia-wide'}.webp" data-src="${M}trailer.mp4" data-small="${M}trailer-small.mp4" aria-label="Antique Road trailer, three minutes, with sound"></video>
+        <video playsinline preload="none" width="1920" height="1080" poster="${M}road-acque-wide.webp" data-src="${M}trailer.mp4" data-small="${M}trailer-small.mp4" aria-label="Antique Road trailer, three minutes, with sound"></video>
         <button type="button"${TRAILER ? '' : ' disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11l21 13-21 13z"/></svg><span>${TRAILER ? 'Watch the trailer' : 'The trailer is still to come'}</span></button>
     </section>
 
