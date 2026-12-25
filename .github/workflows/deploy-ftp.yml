@@ -38,6 +38,25 @@ jobs:
             ls -la "downloads/archi-tool/$name"
           done
 
+      # Antique Road is a large game (about 600 MB), so its files are not in the history of this branch. Each finished
+      # version is a tag of its own, without history, that holds only the files of the game. The first line of
+      # .github/antique-road.version is "<tag> <full commit>": exactly that commit is unpacked, or the deploy stops.
+      - name: Antique Road game files from their own tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          pin=.github/antique-road.version
+          [ -f "$pin" ] || exit 0
+          read -r tag commit < "$pin"
+          [[ "$tag" =~ ^antique-road-[0-9]+\.[0-9]+\.[0-9]+$ && "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::$pin is not valid"; exit 1; }
+          git fetch --no-tags --depth 1 origin "refs/tags/$tag"
+          got="$(git rev-parse 'FETCH_HEAD^{commit}')"
+          [ "$got" = "$commit" ] || { echo "::error::$tag is $got, expected $commit"; exit 1; }
+          mkdir -p play/antique-road
+          git archive "$commit" | tar -x -C play/antique-road
+          [ -s play/antique-road/index.html ] || { echo "::error::no index.html in $tag"; exit 1; }
+          du -sh play/antique-road
+
       # Strip BOM/CR/LF from secrets (common when pasting). Resolve hostname to IPv4 for the
       # FTP client: many hosts mis-report PASV; using the literal IP avoids getaddrinfo ENOTFOUND
       # on the control/data path (see SamKirkland/FTP-Deploy-Action issues #293, #400).
