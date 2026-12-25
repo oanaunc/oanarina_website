@@ -2218,3 +2218,20 @@ section:has(#itinerary) {
   #balance {margin-top:8px}
   #trackInfo {margin:6px 0}
 }
+
+/* Locked cars and the two next goals */
+#carPrice {margin-left: 1em; font: 800 clamp(14px,2vh,20px) Body}
+#catalog button {position: relative}
+#catalog em {position: absolute; top: 8px; right: 8px; padding: 4px 9px; border-radius: 7px; background: #0b1017d9; font: 800 14px Body}
+#panel:has(#goals) {text-align: left}
+#panel:has(#goals) h2 {font: 400 clamp(26px,4vh,40px) Race; text-transform: uppercase; margin: 0 0 12px}
+#goals {display: grid; grid-template-columns: 1fr 1fr; gap: 10px}
+#panel #goals button {display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 10px; margin: 0; padding: 14px; min-width: 0; min-height: clamp(110px,24vh,190px); align-content: end; text-align: left; background-size: cover; background-position: center; border-radius: 10px}
+#goals small {grid-column: 1/-1; color: var(--signal-light)}
+#goals strong {font: 400 clamp(22px,3.4vh,36px)/1 Race; text-transform: uppercase; color: white}
+#goals .coin {font: 800 16px Body}
+#goals progress {grid-column: 1/-1; width: 100%; height: 6px; accent-color: #ffce5c}
+#payment:has(#buyTrack[hidden]) {grid-template-columns: 1fr}
+@media (max-width:520px) {
+  #goals {grid-template-columns: 1fr}
+}
