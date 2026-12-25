@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "slug": "photograph-the-holiday-table-from-a-guests-seat",
+  "title": "Photograph the holiday table from a guest’s seat",
+  "category": "Creativity",
+  "description": "Use one place setting, a few familiar details and a seated viewpoint to make a holiday photograph worth keeping.",
+  "image": "photograph-the-holiday-table-from-a-guests-seat.webp",
+  "alt": "A seated guest’s view along a walnut holiday table with a cranberry napkin on an ivory plate, clementines, evergreen sprigs and candlelight.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Sit down before you take the picture",
+      "paragraphs": [
+        "The holiday table is often easiest to photograph before everyone sits down. You have a minute before the chairs fill, and the napkin someone folded or the dish someone brought is still in its place. Take a seat and look along the table from the position a guest will actually have.",
+        "Begin with the place in front of you. Bring the phone down to about the height of your eyes when seated. Include the edge of a plate or a folded napkin in the foreground, then look for something farther away that can hold the middle of the picture. A bowl of clementines, a candle or a serving dish can give the eye somewhere to go."
+      ]
+    },
+    {
+      "heading": "Let one detail lead the picture",
+      "paragraphs": [
+        "Take a first photograph with the near place setting sharp. Then tap the screen to focus on the centerpiece and take another from the same seat. Compare what each version is about. The first might be a picture of the place someone made for you. The second might show how the table looked just before everyone sat down.",
+        "Try moving the phone a few centimeters to the left or right. A glass in the foreground can hide a candle behind it, and a small change in position can separate them. If a lamp or window is competing with the table, frame a little tighter or shift your angle until the details you want are easy to pick out."
+      ]
+    },
+    {
+      "heading": "Keep a version that feels like the room",
+      "paragraphs": [
+        "Choose one photograph and make a copy for editing. Start with a simple crop. Keep enough of the foreground place setting to explain where you were sitting. If the white plate looks much brighter than it did in the room, try easing back the highlights. A small lift in the shadows can bring back the napkin’s folds or the grain of the table.",
+        "Keep an unedited original and save a separate version to share. If you like, add the date and a few words to a print or a private album. The name of a dish or who brought it may matter to you more next year than how neatly the table was arranged."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "Oanarina Photo Editor",
+    "description": "Open a copy of your photograph and refine its light and color with editable adjustments. Save a layered .comp project if you want to revisit your changes, then save a separate JPEG or PNG to share. The current Mac preview is free, requires macOS 26.5 or later, and keeps editing on your device.",
+    "links": [
+      {
+        "label": "Mac preview and user guide",
+        "url": "https://oanarinaldi.com/photo-editor.html"
+      }
+    ]
+  }
+}
