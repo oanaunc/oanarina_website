@@ -1,7 +1,7 @@
 // node scripts/build-antique-road.mjs : writes antique-road.html. Edit the texts here, then run it again. The pictures and films come from scripts/prepare-antique-road.py.
 // TRAILER and STORES are switched on when they exist. Nothing on this page may give away an ending, the solution of a riddle, or who comes along the road at dusk.
 import fs from 'node:fs'
-const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=1'
+const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=2', CUT = 'v=2' // raise CUT when films of places or people change
 const TRAILER = fs.existsSync(new URL(M + 'trailer.mp4', root)), STORES = { apple: '', google: '' }
 // id, name, line on the scroll film, text, x and z in metres from the first house (east, south)
 const ROAD = [
@@ -16,18 +16,19 @@ const ROAD = [
   ['brina', 'Castel Brina', 'Ice keeps every sound', 'Somebody cut a castle out of a glacier, and the voices of that winter are still in its walls. Borrow a cloak, follow the bells through the snow, and play the ice like an instrument.', -696, -2724],
   ['seat', 'The White Seat', 'They have been expecting you', 'White gardens without a scent, statues without faces, a palace in the shape of an empty throne. Tonight there’s a masked ball, and every guest at it has sold a memory.', 3026, 2692]
 ]
+const q = t => `<q>${t}</q>`
 const PEOPLE = [
-  ['bastiano', 'Bastiano', 'innkeeper at the Herdsman’s Rest', 'Come in out of the wet. You walk like a road-mender. We had one here before you, with the same eyes.'],
-  ['nerina', 'Nerina', 'ferry pilot, ten years old', 'Nobody. I draw them, and Donna Isotta burns the drawings. She says a town that never existed can still get you arrested.'],
-  ['tullia', 'Captain Tullia', 'commands the red fortress', 'Two hundred and six mornings. I count them from the wall. Every morning there are as many as the day before. That is what frightens me.'],
-  ['ilario', 'Ilario', 'miller, on good terms with his wheel', 'No, you turn the other way. The other way. I told you yesterday, and I was very patient.'],
-  ['pero', 'Sergeant Pero', 'keeps the gate shut', 'Halt. Red coat, staff, no cart. You are not a driver, and today I am only opening for drivers.'],
-  ['viola', 'Viola', 'grows three hundred roses', 'Come in, come in. That red suits my garden. Sit down. Nobody stands in my court except the walls.']
+  ['isaura', 'Isaura', 'mends roads, and is looking for her mother', q('I have to find her first. From up there I saw a cliff, with seven white lines on it. She would have liked a place like that.')],
+  ['bastiano', 'Bastiano', 'innkeeper, asked who the second plate is for', q('I hoped you might tell me. I lay it every evening. My hands know why. I do not.')],
+  ['viola', 'Viola', 'grows three hundred roses', q('Three hundred roses. I know every one of them in the dark, by her thorns. People think I am showing off.')],
+  ['ginevra', 'Ginevra', 'glazier. Isaura says she’ll want her rope back in the spring', q('In the spring I will buy a new one.')],
+  ['tullia', 'Captain Tullia', 'commands the red fortress', q('You have crossed two armies to stand in front of me. Sit down, then, and tell me which one sent you.')],
+  ['nerina', 'Nerina', 'ferry pilot, ten years old', q('I can take you across. You have to sit in the middle, and you are not allowed to laugh at the ducks.')]
 ]
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 const play = `<a class="play" href="${PLAY}" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser ${arrow}</a>`
 const stores = [['apple', 'App Store'], ['google', 'Google Play']].filter(([k]) => STORES[k]).map(([k, n]) => `<a class="plain" href="${STORES[k]}" target="_blank" rel="noopener">${n} ${arrow}</a>`).join('')
-const reel = (id, name) => `<div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="${M}${id}.mp4" data-poster="${M}${id}.webp" aria-label="${name}, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for ${name}"></button></div>`
+const reel = (id, name) => `<div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="${M}${id}.mp4?${CUT}" data-poster="${M}${id}.webp?${CUT}" aria-label="${name}, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for ${name}"></button></div>`
 const BOX = [-2300, -3300, 5900, 6600], roads = fs.readFileSync(new URL('antique-road-roads.txt', import.meta.url), 'utf8').trim()
 const pct = (v, o, s) => ((v - o) / s * 100).toFixed(2) + '%'
 // Where the names stand on the map, so that none covers another: offset of the picture from the true spot, in metres.
@@ -118,7 +119,7 @@ ${ROAD.map(([id, name, , text]) => `        <article id="${id}" class="${id}">
     <section class="people">
         <header><h2>Everybody has lost somebody</h2><p>All of them speak, and most of them would rather talk about something else. Choose a face to hear one.</p></header>
         <div class="faces">
-${PEOPLE.map(([id, name, who, line]) => `            <button type="button" class="face" aria-label="Hear ${name}, ${who}"><video width="960" height="540" playsinline preload="none" data-src="${M}person-${id}.mp4" data-poster="${M}person-${id}.webp" tabindex="-1" aria-hidden="true"></video><span class="name"><b>${name}</b> ${who}</span>${line ? `<q>${line}</q>` : ''}</button>`).join('\n')}
+${PEOPLE.map(([id, name, who, line]) => `            <button type="button" class="face" aria-label="Hear ${name}, ${who}"><video width="960" height="540" playsinline preload="none" data-src="${M}person-${id}.mp4?${CUT}" data-poster="${M}person-${id}.webp?${CUT}" tabindex="-1" aria-hidden="true"></video><span class="name"><b>${name}</b> ${who}</span>${line}</button>`).join('\n')}
         </div>
     </section>
 
@@ -133,7 +134,7 @@ ${ROAD.map(([id, name, , , x, z]) => `            <a href="#${id}" style="left:$
             <p>The map is painted, but the land under it is real: every road on it can be walked, from the snow down to the sea. Choose a place to see it.</p>
             <div class="ways">
                 <div>${reel('ride', 'Riding the grey mare')}<p><b>Ride.</b> She comes home every night, saddled, with fresh clay on her hooves. Nobody knows who still brushes her.</p></div>
-                <div>${reel('climb', 'Climbing and sliding')}<p><b>Climb.</b> Haul yourself up a ruin, swing on a rope, slide down a hill of poppies.</p></div>
+                <div>${reel('climb', 'Climbing and sliding')}<p><b>Climb.</b> Haul yourself up ladders and ruins, swing on a rope, slide down a hill of poppies.</p></div>
             </div>
         </div>
     </section>

@@ -2,7 +2,7 @@
    python3 scripts/prepare-antique-road.py [name ...]   (no name: everything)
 Clean takes in FILMS/page/ win over the pieces below, which crop the screen signs out of the longer films:
    page/road-ID-wide.mp4, page/road-ID-tall.mp4, page/opening-walk-wide.mp4, page/opening-walk-tall.mp4,
-   page/place-ID.mp4, page/person-NAME.mp4, page/ride.mp4, page/climb.mp4, page/trailer.mp4"""
+   page/place-ID.mp4, page/person-NAME.mp4, page/riding.mp4, page/climbing.mp4, page/trailer.mp4"""
 import subprocess,sys
 from pathlib import Path
 FILMS=Path.home()/'Desktop/antique_road_videos/captures/films'; CLEAN=FILMS/'page'
@@ -17,7 +17,7 @@ PLACES={'rest':[(8,6),(29.5,5),(47.6,4.4),(83,5)],'labyrinth':[(5.4,6),(15.4,4),
  'church':[(4.6,7),(62.2,5),(73,5),(96.5,4.6)],'acque':[(11.5,6),(32,6),(121,6),(129,5)],'vermiglia':[(1.5,4),(9,6),(24.5,6),(50.2,6)],
  'tufara':[(27,5),(37.2,6),(72,5),(122,5)],'morgana':[(14,5),(82,7),(106,5),(154.6,5)],'brina':[(2,6),(102,5),(133.5,5),(148.6,5),(166,4)],
  'seat':[(5,3.4),(24.4,6),(64.5,6),(78,5)]}
-PEOPLE={'bastiano':('rest',56.1,6.9),'nerina':('morgana',36.1,8.4),'tullia':('vermiglia',138.2,9.2),'ilario':('acque',61.1,6.2),'pero':('vermiglia',82.2,7.2),'viola':('roses',18.2,5.8)}
+PEOPLE='isaura bastiano viola ginevra tullia nerina'.split()
 X=['-c:v','libx264','-preset','slow','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart']
 A=['-c:a','aac','-b:a','112k','-ar','48000','-ac','2']
 def ff(*a): subprocess.run(['nice','-n','15','ffmpeg','-v','error','-y','-threads','4',*map(str,a)],check=True,stdin=subprocess.DEVNULL)
@@ -58,13 +58,12 @@ def place(id):
     else: join([(web(id),s,l,SIGNS) for s,l in PLACES[id]],'1280:720',id,.5,True,24)
     still(OUT/f'{id}.mp4',id,1.5,1280)
 def person(n):
-    f=CLEAN/f'person-{n}.mp4'; film,s,l=PEOPLE[n]
-    crop={'pero':'crop=1200:675:360:130','viola':'crop=1040:585:480:120','nerina':'crop=1040:585:480:250'}.get(n,'crop=1200:675:360:180')
-    join([(f,0,l,'') if f.exists() else (web(film),s,l,crop)],'960:540','person-'+n,.4,True,24); still(OUT/f'person-{n}.mp4','person-'+n,2,960)
-def ride():
-    f=CLEAN/'ride.mp4'; join([(f,0,10,'')] if f.exists() else [(web('horse'),41.8,7,SIGNS),(web('horse'),97.5,5.5,SIGNS)],'1280:720','ride',.5,True,24); still(OUT/'ride.mp4','ride',2,1280)
-def climb():
-    f=CLEAN/'climb.mp4'; join([(f,0,10,'')] if f.exists() else [(web('moves'),6.5,7.5,SIGNS),(web('moves'),38.5,6,SIGNS)],'1280:720','climb',.5,True,24); still(OUT/'climb.mp4','climb',3,1280)
+    ff('-i',CLEAN/f'person-{n}.mp4','-vf','scale=960:540:flags=lanczos,fps=30',*X,'-crf',23,*A,OUT/f'person-{n}.mp4'); still(OUT/f'person-{n}.mp4','person-'+n,STILL.get(n,2),960)
+STILL={'tullia':3.4,'ginevra':2.6}    # second of the picture shown before the film plays
+def move(src,name):
+    ff('-i',CLEAN/f'{src}.mp4','-vf','scale=1280:720:flags=lanczos,fps=30',*X,'-crf',24,*A,OUT/f'{name}.mp4'); still(OUT/f'{name}.mp4',name,2,1280)
+def ride(): move('riding','ride')
+def climb(): move('climbing','climb')
 def trailer():
     f=CLEAN/'trailer.mp4'
     if not f.exists(): print('no trailer yet'); return
