@@ -79,7 +79,7 @@
     if (talks) { const q = talks.getBoundingClientRect(); if (q.bottom < 0 || q.top > H || document.hidden) stops.person(); }
     if (told && (document.hidden || listen.getBoundingClientRect().bottom < -H || listen.getBoundingClientRect().top > 2 * H)) stops.stone();
     pick(); if (calm || document.hidden) return;
-    const f = third.getBoundingClientRect(); face.style.opacity = 1 - clamp((H * .78 - f.top) / (H * .5));
+    const f = third.getBoundingClientRect(); const phone = tall.matches || innerWidth <= 820; face.style.opacity = 1 - clamp((H * (phone ? .92 : .78) - f.top) / (H * (phone ? .3 : .5)));
     const q = walk.getBoundingClientRect(); if (q.top > H * 1.2 || q.bottom < -H * .5) { if (file && (q.top > H * 1.8 || q.bottom < -H)) Films.close(road); return; }
     const want = `${walk.dataset.film}-${shape()}.mp4`; if (file !== want) { road.preload = 'auto'; Films.open(road, want); file = want; }
     const goal = clamp(-q.top / (q.height - H)) * (LONG - .06); at += (goal - at) * .2; if (Math.abs(goal - at) < .004) at = goal; place(at);

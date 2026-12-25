@@ -113,7 +113,7 @@
   .opening .over{inset:0;padding:clamp(96px,13svh,150px) var(--side) 24px;background:linear-gradient(#14161cb3,#14161c40 24%,transparent 36%,transparent 62%,#14161cd9 86%)}.opening h1{font-size:min(16.9vw,170px);white-space:nowrap}.opening p{margin:auto 0 .8em}
   .mother{display:block}.mother figure{height:auto;top:0;padding:88px 0 18px;background:#d9cfb8;z-index:1;gap:10px}.sheet{height:min(38svh,96vw)}.mother figcaption{font-size:18px}
   .tale{padding:0 var(--side)}.tale p,.tale p:first-child,.tale p:last-child{min-height:0;padding:0 0 26svh;font-size:27px}.tale p:first-child{padding-top:5svh}.tale p:last-child{padding-bottom:9svh}
-  .stone img{height:62svh;max-height:none;min-height:340px;object-position:30% 50%}.stone .words{position:static;width:auto;padding:30px var(--side) 34px}
+  .stone img{height:62svh;max-height:none;min-height:340px;object-position:52% 20%}.stone .words{position:static;width:auto;padding:30px var(--side) 34px}
   .walk{height:800svh}.sign{inset:0 0 auto;width:auto;height:auto;padding:92px var(--side) 0;flex-direction:row;justify-content:flex-start;gap:16px}.sign ol{flex:1;height:120px}.disc{width:84px;height:84px;flex:none}.disc .me{left:32px;top:32px;width:20px;height:20px}.sign b{font-size:clamp(28px,8vw,52px)}.sign li span{font-size:19px;margin-top:.35em}
   .hold::after{background:linear-gradient(#0e1014d9,#0e10149e 22%,transparent 40%)}
   .places article,.places article:nth-child(even){display:block}.places .reel video{height:auto;aspect-ratio:16/10}.places .words{padding:26px var(--side) 54px}
