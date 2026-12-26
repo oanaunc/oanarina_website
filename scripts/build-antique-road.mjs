@@ -1,8 +1,8 @@
 // node scripts/build-antique-road.mjs : writes antique-road.html. Edit the texts here, then run it again. The pictures and films come from scripts/prepare-antique-road.py.
 // TRAILER and STORES are switched on when they exist. Nothing on this page may give away an ending, the solution of a riddle, or who comes along the road at dusk.
 import fs from 'node:fs'
-const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=2', CUT = { ride: 3 }, cut = id => `?v=${CUT[id] || 2}` // when a film is replaced, raise its number so that returning visitors get it
-const TRAILER = fs.existsSync(new URL(M + 'trailer.mp4', root)), STORES = { apple: '', google: '' }
+const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=3', CUT = { ride: 3 }, cut = id => `?v=${CUT[id] || 2}` // when a film is replaced, raise its number so that returning visitors get it
+const TRAILER = fs.existsSync(new URL(M + 'trailer.mp4', root)), STORES = { apple: '', google: 'https://play.google.com/store/apps/details?id=com.oanarinaldi.antiqueroad' }
 // id, name, line on the scroll film, text, x and z in metres from the first house (east, south)
 const ROAD = [
   ['rest', 'The Herdsman’s Rest', 'He lays two plates every evening', 'The innkeeper lays a table for two and can’t say who the second plate is for. Down in the cellar lie seven moments of one rainy night. Put them back in order, and he may get a name back.', 0, 0],
@@ -28,6 +28,7 @@ const PEOPLE = [
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 const play = `<a class="play" href="${PLAY}" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser ${arrow}</a>`
 const stores = [['apple', 'App Store'], ['google', 'Google Play']].filter(([k]) => STORES[k]).map(([k, n]) => `<a class="plain" href="${STORES[k]}" target="_blank" rel="noopener">${n} ${arrow}</a>`).join('')
+const soon = STORES.apple ? '' : '<p class="soon">Coming to the App Store</p>'
 const reel = (id, name) => `<div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="${M}${id}.mp4${cut(id)}" data-poster="${M}${id}.webp${cut(id)}" aria-label="${name}, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for ${name}"></button></div>`
 const BOX = [-2300, -3300, 5900, 6600], roads = fs.readFileSync(new URL('antique-road-roads.txt', import.meta.url), 'utf8').trim()
 const pct = (v, o, s) => ((v - o) / s * 100).toFixed(2) + '%'
@@ -64,7 +65,7 @@ const html = `<!doctype html>
         <div class="over">
             <h1>Antique Road</h1>
             <p>The road remembers everyone who walked it. Now it is forgetting your mother.</p>
-            <div class="acts">${play}<a class="plain" id="watch" href="#trailer">Watch the trailer</a>${stores}</div>
+            <div class="acts">${play}${stores}<a class="plain" id="watch" href="#trailer">Watch the trailer</a></div>${soon}
         </div>
     </section>
 
@@ -149,7 +150,7 @@ ${ROAD.map(([id, name, , , x, z]) => `            <a href="#${id}" style="left:$
             <h2>Take up the staff</h2>
             <p>The game is free to play, from the first stone to the last, and it keeps your place. It looks best on a computer with a recent Chrome, Edge or Safari. Phones and tablets have touch controls. Headphones are worth it.</p>
             <p>The riddles wait for you. If you’re stuck for a while, Isaura says what she notices.</p>
-            <div class="acts">${play}${stores}</div>
+            <div class="acts">${play}${stores}</div>${soon}
         </div>
         <dl>
             <div><dt>Walk</dt><dd>WASD or arrows</dd></div><div><dt>Run</dt><dd>Shift</dd></div><div><dt>Look around</dt><dd>Mouse</dd></div><div><dt>Speak, mend, ride</dt><dd>E</dd></div><div><dt>Ask the way</dt><dd>Q</dd></div><div><dt>Map and journal</dt><dd>M</dd></div>
