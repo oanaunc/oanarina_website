@@ -1,7 +1,7 @@
 // node scripts/build-antique-road.mjs : writes antique-road.html. Edit the texts here, then run it again. The pictures and films come from scripts/prepare-antique-road.py.
 // TRAILER and STORES are switched on when they exist. Nothing on this page may give away an ending, the solution of a riddle, or who comes along the road at dusk.
 import fs from 'node:fs'
-const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=2', CUT = 'v=2' // raise CUT when films of places or people change
+const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=2', CUT = { ride: 3 }, cut = id => `?v=${CUT[id] || 2}` // when a film is replaced, raise its number so that returning visitors get it
 const TRAILER = fs.existsSync(new URL(M + 'trailer.mp4', root)), STORES = { apple: '', google: '' }
 // id, name, line on the scroll film, text, x and z in metres from the first house (east, south)
 const ROAD = [
@@ -28,7 +28,7 @@ const PEOPLE = [
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 const play = `<a class="play" href="${PLAY}" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser ${arrow}</a>`
 const stores = [['apple', 'App Store'], ['google', 'Google Play']].filter(([k]) => STORES[k]).map(([k, n]) => `<a class="plain" href="${STORES[k]}" target="_blank" rel="noopener">${n} ${arrow}</a>`).join('')
-const reel = (id, name) => `<div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="${M}${id}.mp4?${CUT}" data-poster="${M}${id}.webp?${CUT}" aria-label="${name}, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for ${name}"></button></div>`
+const reel = (id, name) => `<div class="reel"><video width="1280" height="720" muted loop playsinline preload="none" data-src="${M}${id}.mp4${cut(id)}" data-poster="${M}${id}.webp${cut(id)}" aria-label="${name}, filmed in the game"></video><button type="button" class="sound" aria-pressed="false" aria-label="Sound for ${name}"></button></div>`
 const BOX = [-2300, -3300, 5900, 6600], roads = fs.readFileSync(new URL('antique-road-roads.txt', import.meta.url), 'utf8').trim()
 const pct = (v, o, s) => ((v - o) / s * 100).toFixed(2) + '%'
 // Where the names stand on the map, so that none covers another: offset of the picture from the true spot, in metres.
@@ -70,7 +70,7 @@ const html = `<!doctype html>
 
     <main class="road">
     <section class="trailer" id="trailer" aria-label="Trailer">
-        <video playsinline preload="none" width="1920" height="1080" poster="${M}road-acque-wide.webp" data-src="${M}trailer.mp4" data-small="${M}trailer-small.mp4" aria-label="Antique Road trailer, three minutes, with sound"></video>
+        <video playsinline preload="none" width="1920" height="1080" poster="${M}road-acque-wide.webp" data-src="${M}trailer.mp4${cut('trailer')}" data-small="${M}trailer-small.mp4${cut('trailer')}" aria-label="Antique Road trailer, three minutes, with sound"></video>
         <button type="button"${TRAILER ? '' : ' disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11l21 13-21 13z"/></svg><span>${TRAILER ? 'Watch the trailer' : 'The trailer is still to come'}</span></button>
     </section>
 
@@ -119,7 +119,7 @@ ${ROAD.map(([id, name, , text]) => `        <article id="${id}" class="${id}">
     <section class="people">
         <header><h2>Everybody has lost somebody</h2><p>All of them speak, and most of them would rather talk about something else. Choose a face to hear one.</p></header>
         <div class="faces">
-${PEOPLE.map(([id, name, who, line]) => `            <button type="button" class="face" aria-label="Hear ${name}, ${who}"><video width="960" height="540" playsinline preload="none" data-src="${M}person-${id}.mp4?${CUT}" data-poster="${M}person-${id}.webp?${CUT}" tabindex="-1" aria-hidden="true"></video><span class="name"><b>${name}</b> ${who}</span>${line}</button>`).join('\n')}
+${PEOPLE.map(([id, name, who, line]) => `            <button type="button" class="face" aria-label="Hear ${name}, ${who}"><video width="960" height="540" playsinline preload="none" data-src="${M}person-${id}.mp4${cut('person-' + id)}" data-poster="${M}person-${id}.webp${cut('person-' + id)}" tabindex="-1" aria-hidden="true"></video><span class="name"><b>${name}</b> ${who}</span>${line}</button>`).join('\n')}
         </div>
     </section>
 
