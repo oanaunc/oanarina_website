@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dragon Wings — Oana Rinaldi</title>
+    <meta name="description" content="You hatched yesterday. Everyone you meet has seen you before. Fly a dragon through eight realms and find out what he did. Play free in your browser.">
+    <meta property="og:title" content="Dragon Wings">
+    <meta property="og:description" content="You hatched yesterday. Everyone you meet has seen you before.">
+    <meta property="og:image" content="https://oanarinaldi.com/media/dragon-wings/opening.jpg">
+    <link rel="icon" href="img/core-img/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/music-navigation.css?v=20261217-shared">
+    <link rel="stylesheet" href="css/dragon-wings.css?v=1">
+    <script defer src="js/films.js?v=3"></script>
+    <script defer src="js/dragon-wings.js?v=1"></script>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader d-flex align-items-center justify-content-center">
+        <div class="lds-ellipsis">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- ##### Header Area Start ##### -->
+    <script src="js/site-menu.js"></script>
+    <!-- ##### Header Area End ##### -->
+
+    <main class="wings">
+        <section class="first" aria-label="Trailer">
+            <video id="film" playsinline muted preload="none" poster="media/dragon-wings/opening.jpg" data-opening="media/dragon-wings/opening.mp4" data-src="media/dragon-wings/trailer.mp4" data-small="media/dragon-wings/trailer-small.mp4" aria-label="Dragon Wings trailer, with music"></video>
+            <div class="say"><h1>Dragon Wings</h1><p>You hatched yesterday. Everyone you meet has seen you before.</p><div class="acts"><a class="act " href="play/dragon-wings/" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="act plain" id="watch">Watch the trailer</button></div></div>
+        </section>
+        <section class="tale">
+            <p>Some of them kneel. Some put out their lamps. An old soldier takes one look at you and sits down in the snow, because he has been waiting a hundred years for this.</p>
+            <p>And when the sun is low, the shadow that follows you over the ground is not yours. It is far too large.</p>
+        </section>
+        <section class="plain">
+            <h2>One day, a hundred years ago</h2>
+            <p>A dragon crossed the world and put out its eight great lights, one in each realm. Winters grew long and the sea roads were lost. Every realm saw one hour of that day, and built its whole history on it.</p>
+            <p>He left something behind in each of them. Find it, and you fly that hour as he did.</p>
+        </section>
+        <section class="realm " aria-labelledby="r-skarn">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/skarn.mp4" data-small="media/dragon-wings/skarn-small.mp4" data-poster="media/dragon-wings/skarn.jpg" aria-label="The dragon over a fjord in evening sun"></video>
+            <div class="say"><h2 id="r-skarn">Skarn</h2><p>Fjords at the end of the day, snow on the shoulders, turf farms and a dead light on a headland. You learn to glide here, and a girl with goats gives you a name.</p></div>
+        </section>
+        <section class="realm right" aria-labelledby="r-lantern">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/lantern.mp4" data-small="media/dragon-wings/lantern-small.mp4" data-poster="media/dragon-wings/lantern.jpg" aria-label="The dragon over red maple woods"></video>
+            <div class="say"><h2 id="r-lantern">The Lantern Woods</h2><p>Red maples and mist. People here light stone lanterns every night so that you will not come. Somebody in the last house knows you anyway.</p></div>
+        </section>
+        <section class="realm " aria-labelledby="r-sea">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/sea.mp4" data-small="media/dragon-wings/sea-small.mp4" data-poster="media/dragon-wings/sea.jpg" aria-label="The dragon low over the waves beside sailing ships"></video>
+            <div class="say"><h2 id="r-sea">The Open Sea</h2><p>Water to every horizon, and a fleet that never lands. Skim the waves, ride out the storm and ask the captain why.</p></div>
+        </section>
+        <section class="realm right" aria-labelledby="r-drowned">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/drowned.mp4" data-small="media/dragon-wings/drowned-small.mp4" data-poster="media/dragon-wings/drowned.jpg" aria-label="The dragon swimming between towers and kelp"></video>
+            <div class="say"><h2 id="r-drowned">The Drowned City</h2><p>Fold your wings and go under. Towers, kelp and slow light. Swimming is flying with weight.</p></div>
+        </section>
+        <section class="realm " aria-labelledby="r-desert">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/desert.mp4" data-small="media/dragon-wings/desert-small.mp4" data-poster="media/dragon-wings/desert.jpg" aria-label="The dragon over dunes beside a ruined observatory"></video>
+            <div class="say"><h2 id="r-desert">The Glass Desert</h2><p>Dunes that something once melted into glass. Find the hot air and it will carry you up until the pattern below makes sense.</p></div>
+        </section>
+        <section class="realm right" aria-labelledby="r-whitefall">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/whitefall.mp4" data-small="media/dragon-wings/whitefall-small.mp4" data-poster="media/dragon-wings/whitefall.jpg" aria-label="The dragon over sea ice under northern lights"></video>
+            <div class="say"><h2 id="r-whitefall">Whitefall</h2><p>Ice cliffs, blue caves and northern lights. There are people standing in the ice, and one of them is seventeen.</p></div>
+        </section>
+        <section class="realm " aria-labelledby="r-forge">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/forge.mp4" data-small="media/dragon-wings/forge-small.mp4" data-poster="media/dragon-wings/forge.jpg" aria-label="The dragon over dark water in front of a volcano"></video>
+            <div class="say"><h2 id="r-forge">The Forge</h2><p>A live volcano, black sand and rivers of lava. This is where dragons go to burn, and where new ones come from.</p></div>
+        </section>
+        <section class="realm right" aria-labelledby="r-quiet">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/quiet.mp4" data-small="media/dragon-wings/quiet-small.mp4" data-poster="media/dragon-wings/quiet.jpg" aria-label="The dragon above a sea of clouds and snowy summits"></video>
+            <div class="say"><h2 id="r-quiet">The High Quiet</h2><p>Summits above the clouds, hardly any air, and stars at noon. The last piece of the day is on the highest one.</p></div>
+        </section>
+        <section class="face">
+            <video muted loop playsinline preload="none" width="1920" height="1080" data-src="media/dragon-wings/fire.mp4" data-small="media/dragon-wings/fire-small.mp4" data-poster="media/dragon-wings/fire.jpg" aria-label="The dragon breathing fire over red woods"></video>
+            <div>
+                <h2>Your body remembers more than you do</h2>
+                <p>Each hour gives something back: the dive, fire, a longer breath, a way to ride hot air. With them you can reach places you have already flown past.</p>
+                <p>Once you have fire you can light the great lights again. People will thank you for it. The game never tells you whether you should.</p>
+                <p>There are three ways to end the story.</p>
+            </div>
+        </section>
+        <section class="plain last">
+            <h2>Play</h2>
+            <p>The whole game is free in your browser, with every realm open. It keeps your place on your own device, without an account. A computer with a good graphics card shows it at its best.</p>
+            <div class="acts"><a class="act " href="play/dragon-wings/" target="_blank" rel="noopener" aria-label="Play in browser (opens in a new tab)">Play in browser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <dl><div><dt>Climb, turn, descend</dt><dd>W A S D</dd></div><div><dt>Beat your wings</dt><dd>Space</dd></div><div><dt>Dive</dt><dd>Shift</dd></div><div><dt>Breathe fire</dt><dd>F</dd></div><div><dt>Land, touch, answer</dt><dd>E</dd></div><div><dt>Roar</dt><dd>R</dd></div><div><dt>Look around</dt><dd>Drag</dd></div></dl>
+            <p class="small">On a phone or tablet the controls are on the screen. A gamepad works too.</p>
+            <p class="small"><a href="dragonwingsprivacy.html">Privacy and support</a></p>
+        </section>
+    </main>
+    <footer class="footer-area">
+        <div class="container">
+            <div class="row d-flex flex-wrap align-items-center">
+                <div class="col-12 col-md-6">
+                    <a href="#"><img src="img/core-img/logo.png" alt=""></a>
+                    <p class="copywrite-text"><a href="#">Copyright &copy; 2019 All rights reserved | Oana Rinaldi Art, Algorithms &#38; Architecture</a></p>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="paintings.html">Art</a></li>
+                            <li><a href="apps.html">Algorithms</a></li>
+                            <li><a href="architecture.html">Architecture</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ##### Footer Area Start ##### -->
+
+    <!-- ##### All Javascript Script ##### -->
+    <!-- jQuery-2.2.4 js -->
+    <script src="js/jquery/jquery-2.2.4.min.js"></script>
+    <!-- Popper js -->
+    <script src="js/bootstrap/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <!-- All Plugins js -->
+    <script src="js/plugins/plugins.js"></script>
+    <!-- Active js -->
+    <script src="js/active.js?v=20261217-shared"></script>
+</body>
+
+</html>
