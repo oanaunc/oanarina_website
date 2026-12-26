@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eight Horizons — Oana Rinaldi</title>
-<meta name="description" content="A sailing mystery in eight seas. Follow a distress call from a ferry lost eleven years ago. Watch the trailer and play Eight Horizons in your browser.">
+<meta name="description" content="A sailing mystery in eight seas. Follow a distress call from a ferry lost eleven years ago. Watch the trailer and play Eight Horizons free in your browser or on Android.">
 <meta property="og:image" content="https://oanarinaldi.com/media/eight-horizons/trailer.jpg">
 <link rel="icon" href="img/core-img/favicon.ico">
 <link rel="stylesheet" href="style.css">
@@ -25,10 +25,23 @@
 .horizons .places{--b:#102a31}.horizons article:nth-child(2n){--b:#0a1f29}
 .horizons .words small,.voyage small{display:block;color:#e3c180;font:12px system-ui;letter-spacing:.18em;text-transform:uppercase;margin-bottom:15px}
 .horizons .voyage{padding:90px var(--side);max-width:970px;text-align:center;margin:auto}
-.horizons .voyage p{margin:23px auto 28px}.horizons .voyage a:not(.play){font-size:inherit;color:#edcc92}
-@media(max-width:700px){.horizons .letter{flex-direction:column;padding:64px var(--side)}.letter img{max-width:88%;margin-bottom:20px}.horizons .opening .over{padding-bottom:7vh}}
+.horizons .voyage p{margin:23px auto 28px}.horizons .voyage p a{font-size:inherit;color:#edcc92}
+@media(max-width:700px){.horizons .letter{flex-direction:column;padding:64px var(--side)}.letter img{max-width:88%;margin-bottom:20px}}
 .horizons .opening:after{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(#04141ea6,transparent);pointer-events:none}
-@media(max-width:700px){.horizons .opening h1{width:100%;font-size:min(19vw,12vh);white-space:normal;line-height:.86}.horizons .opening .over{inset:auto 0 0;padding:16vh 15px 9vh;display:flex;justify-content:flex-end;height:auto}.horizons .acts>*{font-size:18px;padding:8px 14px}}
+@media(max-width:700px){.horizons .opening h1{width:100%;font-size:min(19vw,12vh);white-space:normal;line-height:.86}.horizons .opening .over{inset:auto 0 0;padding:16vh 15px 9vh;display:flex;justify-content:flex-end;height:auto}
+.horizons .acts{width:100%;gap:10px}
+.horizons .acts>a{font-size:clamp(16px,4.7vw,18px);padding:8px 6px;flex:1 1 40%;min-height:46px;gap:7px}
+.horizons .acts #watch{flex-basis:100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+.horizons .opening .over{padding:64px 14px 16px}
+.horizons .opening h1{font-size:min(12vh,9vw)}
+.horizons .opening p{margin:8px auto 15px;font-size:18px}
+.horizons .opening .acts{width:auto}
+.horizons .opening .acts a{flex:0 1 auto;padding:8px 12px;font-size:17px;min-height:40px}
+.horizons .opening .acts #watch{flex-basis:auto}
+.horizons .over small{margin-top:12px}
+}
 html{scroll-behavior:smooth}
 .horizons .opening{position:sticky;top:0;isolation:isolate}
 .horizons .over{z-index:2;text-shadow:0 2px 20px #000b}
@@ -62,7 +75,10 @@ html{scroll-behavior:smooth}
 <div class="over">
 <h1>Eight Horizons</h1>
 <p>Your sister has one minute left.<br>You’ve been looking for her for eleven years.</p>
-<div class="acts"><a class="play" href="play/eight-horizons/" target="_blank" rel="noopener">Play in browser ↗</a><a class="plain" id="watch" href="#trailer">Watch trailer · 3 min</a></div>
+<div class="acts">
+<a class="play" href="play/eight-horizons/" target="_blank" rel="noopener">Play in browser ↗</a>
+<a class="plain" href="https://play.google.com/store/apps/details?id=com.oanarinaldi.eighthorizons" target="_blank" rel="noopener" aria-label="Get Eight Horizons on Google Play">Google Play ↗</a>
+<a class="plain" id="watch" href="#trailer">Watch trailer · 3 min</a></div>
 <small>Scroll to sail ↓</small>
 </div>
 <div class="tide"><i></i></div></section></div>
@@ -199,8 +215,11 @@ html{scroll-behavior:smooth}
 <dialog id="cinema"><form method="dialog"><span></span><button aria-label="Close film">Close ×</button></form><video controls playsinline></video></dialog></section>
 <section class="voyage"><small>At the helm</small><h2>Choose your crossing</h2>
 <p>Use the arrow keys to sail, Shift to boost and E to interact. On Petrel, tap the wheel or press H to go inside. Press C for the quarter view or V to stand on deck. Open the chart with M or the radio log with J. On a touch screen use the arrows and tap the action as you draw alongside.</p>
-<p>Explore every shore for free. Your chart and journal stay on this device. The iPhone, iPad and Android editions are in development. Optional mobile passes will give early fast travel to a shore of your choice.</p>
+<p>Explore all eight shores for free in your browser or on Android. Optional one-time passes on Google Play let you skip the first crossing to a shore of your choice. Your chart and journal stay on this device.</p>
+<div class="acts">
 <a class="play" href="play/eight-horizons/" target="_blank" rel="noopener">Play in browser ↗</a>
+<a class="plain" href="https://play.google.com/store/apps/details?id=com.oanarinaldi.eighthorizons" target="_blank" rel="noopener" aria-label="Get Eight Horizons on Google Play">Google Play ↗</a>
+</div>
 <p><a href="eighthorizonsprivacy.html">Privacy and support</a> · <a href="mailto:oanarinaldi@gmail.com">Contact Oana</a> · <a href="play/eight-horizons/credits.txt">Credits</a></p></section>
 </main>
 <script>
