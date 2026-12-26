@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-26",
+  "slug": "compare-two-window-positions-with-a-paper-model",
+  "title": "Compare two window positions with a paper model",
+  "category": "Architecture",
+  "description": "Build a simple room from card and move one opening to see how window placement changes a view, a patch of light and a place to sit.",
+  "image": "compare-two-window-positions-with-a-paper-model.webp",
+  "alt": "An ivory cardstock room model on an oak worktable, with warm light entering a rectangular opening and falling across the pale model floor.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Make the wall you can change",
+      "paragraphs": [
+        "A window can look well placed in a drawing and feel quite different when you imagine sitting beside it. A small paper model lets you compare the same room with the opening in two different places. You need stiff card, scissors, paper tape and a desk lamp. If you have a plan, use its proportions. For a rough model of a room four meters by three, a floor rectangle of 20 by 15 centimeters is enough to get started.",
+        "Fold or tape three walls around the floor and leave the top open. Make two versions of the fourth wall, with a window the same size and height in each. Cut one opening at the center and put the other closer to a corner. Mark which way the floor faces and use a rolled bit of tape to hold each wall in the same position. Add a folded scrap of card to stand in for the chair or desk you care about."
+      ]
+    },
+    {
+      "heading": "Swap the wall and keep the lamp still",
+      "paragraphs": [
+        "Move the opening and watch what changes. Set the lamp outside the model, angled toward the window. Keep the lamp, model and furniture in the same positions while you swap the walls. Take a photograph of each arrangement from the same spot above the open roof. Then lower your phone to the height of the model chair and compare how much wall and window you can see.",
+        "Try a simple observation in each view. Does the bright patch fall across the chair or reach an empty corner? Does the edge of the opening line up with the seat, or would you look past a pier of blank wall? If the room is for reading, try turning the chair a quarter turn in both versions and compare the two again."
+      ]
+    },
+    {
+      "heading": "Keep a small record of the difference",
+      "paragraphs": [
+        "Put the photographs side by side and add a sentence under each. You might write that the centered opening gives a more balanced view from the door, while the offset opening belongs more naturally to the chair. Mark one follow-up to check with the real room or drawings, such as what is visible outside at seated height.",
+        "Use the lamp to compare the two ideas under the same conditions. Actual daylight also depends on orientation, season and what stands outside. If one version feels promising, keep the model photos as a record of what you want the window to do when you develop the design."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "Forma",
+    "description": "Put the two model photographs side by side on a Forma whiteboard and use sticky notes to record what changed and what to check next. The Mac app is currently available as a free preview. The product page also has an editable desktop-browser demo.",
+    "links": [
+      {
+        "label": "Mac preview and browser demo",
+        "url": "https://oanarinaldi.com/forma.html"
+      }
+    ]
+  },
+  "image_prompt": "Landscape 3:2 feature photo for a refined lifestyle and design journal. A realistic hand-built open-top ivory cardstock scale model of a simple rectangular room, on a warm honey-oak architect's worktable, photographed from a diagonal overhead angle. One long cardstock wall has a crisply cut single rectangular window with a visible thin frame; warm raking light enters this actual opening and forms a soft quadrilateral on the pale matte model floor. A separate spare light-cardstock wall with a rectangular cutout in a different position rests flat in the background, beside one plain sharpened pencil. A single tiny block representing a seat rests on the model floor. Muted ochre, ivory, espresso and oak palette, strongly tactile paper edges, beautifully directional natural-looking light, clean arrangement and subtle editorial grain. Compose the room model and window near center so they remain visible when cropped or reframed. Photorealistic miniature, quietly domestic. No people, hands, letters, labels, logos, watercolor or split panel."
+}
