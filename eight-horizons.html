@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight Horizons — Oana Rinaldi</title>
+<meta name="description" content="A sailing mystery in eight seas. Follow a distress call from a ferry lost eleven years ago. Watch the trailer and play Eight Horizons in your browser.">
+<meta property="og:image" content="https://oanarinaldi.com/media/eight-horizons/trailer.jpg">
+<link rel="icon" href="img/core-img/favicon.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/music-navigation.css?v=20261217-shared">
+<link rel="stylesheet" href="css/antique-road.css?v=3">
+<style>
+.horizons{--ivory:#fff5da;--ink:#071c24;--coat:#19656b;--night:#071820;--side:clamp(20px,5vw,86px);background:var(--night)}
+.horizons .opening .over{padding:24vh var(--side) 8vh;background:linear-gradient(transparent,#07182040 28%,#041118de);align-items:center;text-align:center}
+.horizons .opening h1{font-size:clamp(66px,10vw,172px);font-variant:small-caps;line-height:.96;letter-spacing:-.03em}
+.horizons .opening p{max-width:42ch;margin:15px auto 25px;font-size:clamp(21px,1.9vw,31px);color:inherit;line-height:1.26}
+.horizons .acts{justify-content:center}
+.horizons .play{color:#102127;background:#eaca91}
+.horizons .play:hover{background:#ffdfae!important}
+.horizons .opening video{object-position:center 42%}
+.horizons .letter{background:#e8ddc6;color:#182d32;padding:8vw var(--side);display:flex;align-items:center;gap:6vw;justify-content:center}
+.letter img{max-width:40%;width:490px;aspect-ratio:5/4;object-fit:cover;box-shadow:0 12px 40px #34291542;transform:rotate(-2deg);border:9px solid #fff9e6}
+.letter div{max-width:550px}.letter h2,.letter p+p{margin:0 0 22px}.letter p{margin-bottom:20px}
+.horizons .places{--b:#102a31}.horizons article:nth-child(2n){--b:#0a1f29}
+.horizons .words small,.voyage small{display:block;color:#e3c180;font:12px system-ui;letter-spacing:.18em;text-transform:uppercase;margin-bottom:15px}
+.horizons .voyage{padding:90px var(--side);max-width:970px;text-align:center;margin:auto}
+.horizons .voyage p{margin:23px auto 28px}.horizons .voyage a:not(.play){font-size:inherit;color:#edcc92}
+@media(max-width:700px){.horizons .letter{flex-direction:column;padding:64px var(--side)}.letter img{max-width:88%;margin-bottom:20px}.horizons .opening .over{padding-bottom:7vh}}
+.horizons .opening:after{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(#04141ea6,transparent);pointer-events:none}
+@media(max-width:700px){.horizons .opening h1{width:100%;font-size:min(19vw,12vh);white-space:normal;line-height:.86}.horizons .opening .over{inset:auto 0 0;padding:16vh 15px 9vh;display:flex;justify-content:flex-end;height:auto}.horizons .acts>*{font-size:18px;padding:8px 14px}}
+html{scroll-behavior:smooth}
+.horizons .opening{position:sticky;top:0;isolation:isolate}
+.horizons .over{z-index:2;text-shadow:0 2px 20px #000b}
+.horizons .over a{text-shadow:none}
+.landfall{height:225svh}
+.tide{position:absolute;bottom:0;left:0;right:0;height:4px;background:#d7ad6926;z-index:3}
+.tide i{display:block;width:100%;height:100%;background:#ffdf9a;transform-origin:left;transform:scaleX(0)}
+#trailer video{width:min(1400px,100%);margin:auto}
+.horizons .trailer video{object-fit:contain}
+.horizons .voyage small{color:#ebc98e}
+.horizons #log{background:linear-gradient(145deg,#173b40,#06151c);padding:75px var(--side)}
+.horizons #log h2{margin-bottom:20px}
+.horizons #log small,.over small{color:#fdd993;font:600 12px system-ui;letter-spacing:3px;text-transform:uppercase}
+.over small{display:block;margin-top:24px}
+.horizons #log .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 32px;scrollbar-color:#d6bb84 #0c2129}
+.horizons .strip button{border:0;background:none;color:var(--ivory);text-align:left;flex:0 0 min(78vw,340px);font-size:23px;scroll-snap-align:start;cursor:pointer}
+.horizons .strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px;border:1px solid #e8c07c66}
+.strip button:hover img{filter:brightness(1.16)}
+#cinema{padding:0;background:#05151b;color:#fff4dc;border:1px solid #d5bd85;width:min(95vw,1280px)}
+#cinema::backdrop{background:#020a10e8}
+#cinema video{width:100%;max-height:76svh;display:block}
+#cinema form{display:flex;align-items:center;justify-content:space-between;font-size:23px;padding:8px 17px}
+#cinema button{background:none;color:inherit;border:none;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.landfall{height:auto}html{scroll-behavior:auto}.over small{display:none}}
+</style>
+</head>
+<body class="horizons">
+<script src="js/site-menu.js"></script>
+<div class="landfall"><section class="opening live" aria-label="Eight Horizons">
+<video muted playsinline loop poster="media/eight-horizons/approach.jpg" data-src="media/eight-horizons/approach.mp4" aria-hidden="true"></video>
+<div class="over">
+<h1>Eight Horizons</h1>
+<p>Your sister has one minute left.<br>You’ve been looking for her for eleven years.</p>
+<div class="acts"><a class="play" href="play/eight-horizons/" target="_blank" rel="noopener">Play in browser ↗</a><a class="plain" id="watch" href="#trailer">Watch trailer · 3 min</a></div>
+<small>Scroll to sail ↓</small>
+</div>
+<div class="tide"><i></i></div></section></div>
+<main class="road">
+<section class="letter"><img src="play/eight-horizons/mira.webp" loading="lazy" alt="Mira, captain of the lost ferry">
+<div><h2>The last crossing</h2><p>The night the ferry disappeared, Lea left her ticket on the kitchen table. Her sister Mira sailed without her.</p>
+<p>Eleven years later a flare goes up in Vesper Bay. A woman in a leaking launch holds out the front door key. It’s still warm from Mira’s hand.</p>
+<p>Take the helm as Lea. Follow the voices of thirty-two passengers, recover their belongings and decide which shore will be home.</p></div></section>
+<section class="trailer playing" id="trailer" aria-label="Trailer"><video controls playsinline preload="none" poster="media/eight-horizons/trailer.jpg" src="media/eight-horizons/trailer.mp4" aria-label="Eight Horizons · Three-minute gameplay trailer"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/trailer.vtt"></video></section>
+<section class="voyage"><small>Field notes</small><h2>Eight seas, eight lights</h2><p>Set out in a harbor tug. Trade it for a square rigger or a catamaran when you reach another coast. Watch for black sails between islands and for a message in the water when lightning strikes.</p></section>
+<section class="places" aria-label="Sailing the eight realms">
+<article id="vesper">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/vesper.jpg" data-src="media/eight-horizons/vesper.mp4" aria-label="Vesper Bay in the game"></video></div>
+<div class="words"><small>01 · Copper dusk</small><h2>Vesper Bay</h2><p>A red flare burns below the observatory. Slow alongside the launch, haul the line in short pulls and listen to what Pia remembers about the clocks.</p></div>
+</article>
+<article id="petrel">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/surge.jpg" data-src="media/eight-horizons/surge.mp4" aria-label="The Gale in the game"></video></div>
+<div class="words"><small>02 · Midnight squall</small><h2>The Gale</h2><p>Ada’s radio tender has gone silent. Find the crew in the rain and bring the aerial to the relay. The first voice you hear will be your own.</p></div>
+</article>
+<article id="saffron">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/saffron.jpg" data-src="media/eight-horizons/saffron.mp4" aria-label="Saffron Strait in the game"></video></div>
+<div class="words"><small>03 · Salt haze</small><h2>Saffron Strait</h2><p>At sunset three floating lamps emerge from the haze. Nerio has hidden a piece of glass in each one. Hold them together to see two versions of Mira.</p></div>
+</article>
+<article id="pale">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/pale.jpg" data-src="media/eight-horizons/pale.mp4" aria-label="Pale Reach in the game"></video></div>
+<div class="words"><small>04 · Polar snow</small><h2>Pale Reach</h2><p>Asta has sewn three positions into a mitten. Cut a path through the ice with Boreal and listen for the tapping of a spoon against a cup.</p><a class="play" href="play/eight-horizons/?ice" target="_blank" rel="noopener">Take the icebreaker ↗</a></div>
+</article>
+<article id="meridian">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/meridian.jpg" data-src="media/eight-horizons/meridian.mp4" aria-label="Meridian in the game"></video></div>
+<div class="words"><small>05 · Trade winds</small><h2>Meridian</h2><p>There are thirty-three names on a list of thirty-two passengers. Slip past the Salvers with the manifest and take it to Bo.</p></div>
+</article>
+<article id="narrows">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/narrows.jpg" data-src="media/eight-horizons/narrows.mp4" aria-label="Black Narrows in the game"></video></div>
+<div class="words"><small>06 · Cold rain</small><h2>Black Narrows</h2><p>A launch is following you into a trap. Wait for lightning, count the flashes and guide her past the false lights before she loses sight of you.</p><a class="play" href="play/eight-horizons/?narrows" target="_blank" rel="noopener">Guide the launch ↗</a></div>
+</article>
+<article id="cinder">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/cinder.jpg" data-src="media/eight-horizons/cinder.mp4" aria-label="Cinder Steps in the game"></video></div>
+<div class="words"><small>07 · Ember sky</small><h2>Cinder Steps</h2><p>A watchman has been saving a seat for the baker every night since the wreck. Carry the last supply of bread to the outer stations.</p></div>
+</article>
+<article id="blue">
+<div class="reel"><video muted loop playsinline preload="none" poster="media/eight-horizons/blue.jpg" data-src="media/eight-horizons/blue.mp4" aria-label="The Blue Hour in the game"></video></div>
+<div class="words"><small>08 · Still fog</small><h2>The Blue Hour</h2><p>Kira’s three photographs have faded from the glass. Follow a humpback through the twilight and catch the same three moments.</p><a class="play" href="play/eight-horizons/?whale" target="_blank" rel="noopener">Look through the lens ↗</a></div>
+</article>
+</section>
+<section class="voyage" id="distress"><small>Vesper coast radio</small><h2>A flare in the bay</h2>
+<p>The Orison has been missing for eleven years. Tonight, a woman calls from the ferry’s launch. She knows your name. Find her flare in the squall and haul her alongside before the towline slips.</p>
+<a class="play" href="play/eight-horizons/?rescue" target="_blank" rel="noopener">Answer the call ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/distress.jpg" src="media/eight-horizons/distress.mp4" aria-label="Pia calls for help and Petrel takes her launch in tow"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/distress.vtt"></video></section>
+<section class="voyage" id="silver"><small>The Blue Hour · Kira’s camera</small><h2>Three glass plates</h2>
+<p>Rui drew a notch in a whale’s tail eleven years ago. Tonight the same tail rises beside your boat. Catch the breath, the dive and the leap on Kira’s camera. Watch the brass shutters open above the sea steps. That’s your photograph in the glass.</p>
+<a class="play" href="play/eight-horizons/?whale" target="_blank" rel="noopener">Take the first photograph ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/silver.jpg" src="media/eight-horizons/silver.mp4" aria-label="Ren reads Mira’s note as Kira’s camera captures three photographs of the returning whale"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/silver.vtt"></video></section>
+<section class="voyage" id="daylight"><small>From the wheelhouse · Eight seas</small><h2>One minute of daylight</h2>
+<p>Lea asks for a bearing. A familiar voice tells her to look for names on the red buoys. At the glassworks it’s morning. Snow is falling over the bells of Pale Reach. Back in Vesper, the clock has barely moved.</p>
+<a class="play" href="play/eight-horizons/?stories" target="_blank" rel="noopener">Choose a crossing ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/daylight.jpg" src="media/eight-horizons/daylight.mp4" aria-label="Lea calls from Petrel’s wheelhouse. Cross all eight seas and listen for an answer beneath the Rain Gate."><track kind="captions" src="media/eight-horizons/daylight.vtt" srclang="en" label="English"></video></section>
+<section class="voyage" id="wheelhouse"><small>Petrel · Inside the wheelhouse</small><h2>The face on the chain</h2>
+<p>There’s a photograph of Mira hanging by the windscreen. It’s been eleven years since you saw your sister. Now a stranger on the radio says Mira sent her. Take the wheel and follow the flare before the waves hide it again.</p>
+<a class="play" href="play/eight-horizons/?helm" target="_blank" rel="noopener">Steer from the wheelhouse ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/wheelhouse.jpg" src="media/eight-horizons/wheelhouse.mp4" aria-label="Steering Petrel past the flare, the silk market, the ice and the observatory"><track kind="captions" src="media/eight-horizons/wheelhouse.vtt" srclang="en" label="English"></video></section>
+<section class="voyage" id="rain-gate"><small>Vesper Bay · The aqueduct</small><h2>The Rain Gate</h2>
+<p>The shipwright is building a little boat under the arches. When Lea was small, she could tell how many children had boarded her sister’s ferry by the time it took Mira to answer the bell. Take Petrel past the hanging gardens and listen under the arch. The ferry has been missing for eleven years.</p>
+<a class="play" href="play/eight-horizons/?gate" target="_blank" rel="noopener">Sail beneath the bell ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/gate.jpg" src="media/eight-horizons/gate.mp4" aria-label="A shipwright planes a plank at dawn. Petrel passes under the aqueduct and hears a reply from open water."><track kind="captions" src="media/eight-horizons/gate.vtt" srclang="en" label="English"></video></section>
+<section class="voyage" id="manifest"><small>Vesper Bay &amp; Meridian · The keepers</small><h2>The missing name</h2>
+<p>Enzo saw three passengers step off the Orison. Bo has the manifest, but someone has washed a name away. Call the pilot and the harbourmaster. Listen for the order of the bells and the whistle, then play it back to light the way home.</p>
+<a class="play" href="play/eight-horizons/?keepers" target="_blank" rel="noopener">Call a keeper ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/manifest.jpg" src="media/eight-horizons/manifest.mp4" aria-label="Enzo and Bo tell Lea what became of the ferry as two coastal lights come back on"><track kind="captions" src="media/eight-horizons/manifest.vtt" srclang="en" label="English"></video></section>
+<section class="voyage" id="wireless"><small>The Gale · Coast radio</small><h2>A voice on the wire</h2>
+<p>Ada calls the ferry at midnight. A woman answers from tomorrow and tells her when the mast will break. Tow the radio boat through the squall. At each amber buoy, cut the engine and listen to the voice on the wire. You’ve heard it all your life.</p>
+<a class="play" href="play/eight-horizons/?tow" target="_blank" rel="noopener">Take the tow ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/wireless.jpg" src="media/eight-horizons/wireless.mp4" aria-label="Ada calls the ferry as Petrel tows her radio boat to the third relay"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/wireless.vtt"></video></section>
+<section class="voyage" id="listening-arch"><small>Pale Reach · The Listening Arch</small><h2>The kitchen lights</h2>
+<p>When Lea was late coming home, Mira would leave the kitchen light on. Now there’s a whole row of windows moving behind the ice. Ring the bell beneath the arch. When you hear the whistle, ring it again.</p>
+<a class="play" href="play/eight-horizons/?arch" target="_blank" rel="noopener">Take Boreal through the arch ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/arch.jpg" src="media/eight-horizons/arch.mp4" aria-label="The Orison crosses the ice arch under the northern lights"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/arch.vtt"></video></section>
+<section class="voyage" id="soundings"><small>Pale Reach · Asta’s watch</small><h2>Bells under the ice</h2>
+<p>Eleven years ago, Vale poured a cup of tea aboard the Orison. The last drop still hangs in the air. Cut the engine when the ice breaks. Four knocks rise through the hull, and a bell answers from the empty harbour.</p>
+<a class="play" href="play/eight-horizons/?ice" target="_blank" rel="noopener">Listen for Vale ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/soundings.jpg" src="media/eight-horizons/soundings.mp4" aria-label="Linn remembers the ferry as Boreal breaks through the ice"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/soundings.vtt"></video></section>
+<section class="voyage" id="glassworks"><small>Saffron Strait · The glassworks</small><h2>Mother’s window</h2>
+<p>High above the water stairs, Lea spots the key to her kitchen door. Someone has cut its shape into Nerio’s window. Turn the brass ring and hold Leila’s prism to the light. There’s a letter hidden behind the glass.</p>
+<a class="play" href="play/eight-horizons/?glass" target="_blank" rel="noopener">Sail to the glassworks ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/glass.jpg" src="media/eight-horizons/glass.mp4" aria-label="Petrel approaches the glassworks and Lea reads the first clue in the window"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/glass.vtt"></video></section>
+<section class="voyage"><small>Through Leila’s prism</small><h2>The drowned district</h2>
+<p>Farid painted a secret on the rim of a porcelain bowl. Read his clue and choose an arch. On the other side, the glass holds a picture of your mother.</p>
+<a class="play" href="play/eight-horizons/?prism" target="_blank" rel="noopener">Sail the canals ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/prism.jpg" src="media/eight-horizons/prism.mp4" aria-label="Sirocco passing the first bridge"></video></section>
+<section class="voyage" id="second-flash"><small>Black Narrows · The pumping station</small><h2>The second flash</h2>
+<p>Eleven years ago, the pumps kept turning after the ferry went silent. Nera knows why. Below the iron wheel, a launch is waiting for you to lead her out. Look for the signal her father wired into the buoys.</p>
+<a class="play" href="play/eight-horizons/?narrows" target="_blank" rel="noopener">Take Rook through the reef ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/station.jpg" src="media/eight-horizons/station.mp4" aria-label="Nera’s warning and the rescue in Black Narrows"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/station.vtt"></video></section>
+<section class="voyage"><small>Under the Gale</small><h2>The drowned belfry</h2>
+<p>A whale is passing over the bell tower. Below it, you can still see the scarf Ada tied around the clapper. Follow the echoes at four wrecks to find out what the Salvers sold her.</p>
+<a class="play" href="play/eight-horizons/?dive=1" target="_blank" rel="noopener">Try the dive ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/depths.jpg" src="media/eight-horizons/depths.mp4" aria-label="Below the Gale, a humpback passes the bell"></video></section>
+<section class="voyage"><small>Night mail</small><h2>Thirty-two windows</h2>
+<p>Someone in Vesper Bay still waits for each passenger. A little boy has learned to fold swans while his grandmother has been at sea. Read the letters, return each keepsake and watch the windows light up along the quay.</p>
+<a class="play" href="play/eight-horizons/?post" target="_blank" rel="noopener">Deliver the night mail ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/post.jpg" src="media/eight-horizons/post.mp4" aria-label="Entering Vesper Bay after dark and returning Sofia’s keepsake"></video></section>
+<section class="voyage"><small>Vesper Bay · The clock over the steps</small><h2>One more minute</h2>
+<p>Mira bought two oranges the morning the ferry vanished. Follow three scraps of her handwriting through the harbour, from the fruit boats to the lamp room. Turn the hands to hear her voice. At midnight you decide whether the clock can let that last minute go.</p>
+<a class="play" href="play/eight-horizons/?clock" target="_blank" rel="noopener">Turn the hands ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/ward.jpg" src="media/eight-horizons/ward.mp4" aria-label="Mira remembers the last day in Vesper Bay"></video></section>
+<section class="voyage" id="ash-run"><small>Cinder Steps · The lava coast</small><h2>The ash run</h2>
+<p>Keep the steam to starboard. Beyond the basalt headland, a staircase leads down from the observatory to the old tidal mill. Its wheel has stood still for eleven years. Tonight a light is moving behind the boards.</p>
+<a class="play" href="play/eight-horizons/?caldera" target="_blank" rel="noopener">Sail to the bakery ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/ash.jpg" src="media/eight-horizons/ash.mp4" aria-label="Petrel passes the lava flows and Teo answers a call at the tidal mill"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/ash.vtt"></video></section>
+<section class="voyage"><small>Cinder Steps · The watchman</small><h2>The empty chair</h2>
+<p>Teo nailed the bakery shut eleven years ago. Tonight someone is knocking on the window from inside. Take his son’s wireless, find the glassblower and turn the wheel until two notes become one. Three stations carry a single message.</p>
+<a class="play" href="play/eight-horizons/?chair" target="_blank" rel="noopener">Take the wireless ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/chair.jpg" src="media/eight-horizons/chair.mp4" aria-label="Teo hears a knock and Nerio tunes the wireless"></video></section>
+<section class="voyage"><small>The eighth reply</small><h2>Through the wall</h2>
+<p>When Lea and Mira were small, they could talk through the bedroom wall without saying a word. Light a beacon, then listen for a private answer beneath the ship’s call. Repeat it with the horn, bell and whistle to find out what Mira remembers.</p>
+<a class="play" href="play/eight-horizons/?signal" target="_blank" rel="noopener">Call the ice diver ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/signal.jpg" src="media/eight-horizons/signal.mp4" aria-label="Linn describes the room in the ice and the ferry answers her signal"></video></section>
+<section class="voyage"><small>Two coastal lights</small><h2>The lamp room</h2>
+<p>In Vesper, Enzo still climbs the gallery stairs in the teeth of a storm. Far to the north, Linn waits for the aurora to return. Watch their lights cross the water.</p></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/lanterns.jpg" src="media/eight-horizons/lanterns.mp4" aria-label="The Vesper lamp in a squall and the winter observatory under the aurora"></video></section>
+<section class="voyage"><small>Meridian · The jade harbour</small><h2>Behind the red sails</h2>
+<p>Someone bought your place on the ferry. Follow three merchants through the limestone channels, keeping their sails between you and the Salvers. Each crew knows a little more about the woman who paid your fare.</p>
+<a class="play" href="play/eight-horizons/?customs" target="_blank" rel="noopener">Follow the merchants ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/customs.jpg" src="media/eight-horizons/customs.mp4" aria-label="The ticket boats and the red lanterns of Meridian"></video></section>
+<section class="voyage"><small>Meridian · The thread</small><h2>A ticket folded into a boat</h2>
+<p>When the sisters were small, their mother folded their ferry tickets into paper boats. Mira’s would sail straight to sea. Lea’s went round and round. Float a candle through three pairs of lights to hear what was pulling it back.</p>
+<a class="play" href="play/eight-horizons/?thread" target="_blank" rel="noopener">Sail to Luz’s landing ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/thread.jpg" src="media/eight-horizons/thread.mp4" aria-label="A paper boat under the customs arch"></video></section>
+<section class="voyage"><small>Open sea · The black sail</small><h2>Would you turn back?</h2>
+<p>Ada calls with seconds to spare. A breaker is coming, and the cutter on your tail is turning broadside. Take the wave bow first. When the radio crackles again, it’s the pirates asking for help. If you turn back, watch the captain’s hand. Ada knows that signal.</p>
+<a class="play" href="play/eight-horizons/?wall" target="_blank" rel="noopener">Take the helm ↗</a></section>
+<section class="trailer"><video controls playsinline preload="none" poster="media/eight-horizons/wall.jpg" src="media/eight-horizons/wall.mp4" aria-label="Ada calls as a wave sweeps under Petrel and the Salvers’ cutter"></video></section>
+<section id="log"><small>Short films from the game</small><h2>From the ship’s log</h2>
+<div class="strip" aria-label="Browse gameplay films"></div>
+<dialog id="cinema"><form method="dialog"><span></span><button aria-label="Close film">Close ×</button></form><video controls playsinline></video></dialog></section>
+<section class="voyage"><small>At the helm</small><h2>Choose your crossing</h2>
+<p>Use the arrow keys to sail, Shift to boost and E to interact. On Petrel, tap the wheel or press H to go inside. Press C for the quarter view or V to stand on deck. Open the chart with M or the radio log with J. On a touch screen use the arrows and tap the action as you draw alongside.</p>
+<p>Explore every shore for free. Your chart and journal stay on this device. The iPhone, iPad and Android editions are in development. Optional mobile passes will give early fast travel to a shore of your choice.</p>
+<a class="play" href="play/eight-horizons/" target="_blank" rel="noopener">Play in browser ↗</a>
+<p><a href="eighthorizonsprivacy.html">Privacy and support</a> · <a href="mailto:oanarinaldi@gmail.com">Contact Oana</a> · <a href="play/eight-horizons/credits.txt">Credits</a></p></section>
+</main>
+<script>
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const hero=document.querySelector('.opening video'),passage=document.querySelector('.landfall')
+const progress=document.querySelector('.tide i')
+let raised=false,frame=0
+function scrub(){
+ frame=0
+ if(motion.matches||!hero.duration)return
+ const bounds=passage.getBoundingClientRect()
+ const p=Math.min(1,Math.max(0,-bounds.top/Math.max(1,bounds.height-hero.clientHeight)))
+ progress.style.transform='scaleX('+p+')'
+ if(!p){
+  if(raised){raised=false;hero.play().catch(()=>{})}
+  return
+ }
+ if(!raised){hero.pause();raised=true}
+ const time=p*(hero.duration-.05)
+ if(!hero.seeking&&Math.abs(hero.currentTime-time)>.032)hero.currentTime=time
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(scrub)}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',schedule)
+hero.addEventListener('seeked',schedule)
+hero.addEventListener('loadedmetadata',schedule)
+const observer=new IntersectionObserver(entries=>{
+ for(const {target:v,isIntersecting} of entries){
+  if(isIntersecting&&!motion.matches){
+   if(!v.src)v.src=v.dataset.src
+   if(v!==hero||!raised)v.play().catch(()=>{})
+  }else v.pause()
+ }
+})
+document.querySelectorAll('video[data-src]').forEach(v=>observer.observe(v))
+const films={plotter:'Charting Pale Reach',lamplight:'When the keepers answer',tow:'Dead air',surge:'Over the bow',orison:'Pia’s key',homeward:'The last crossing',spindrift:'Spindrift',breakers:'Waterline',deck:'From the deck',kestrel:'Kestrel',swift:'Swift',petrel:'Petrel',message:'Look below',sunset:'Copper dusk',raider:'The chase',swell:'Into the swell',plume:'The wake',mayday:'Mayday',lifeline:'The tow',waterfront:'The merchant quay',night:'After dark',voyage:'The first voyage'}
+const dialog=document.querySelector('#cinema'),player=dialog.querySelector('video')
+dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load()})
+for(const [id,title] of Object.entries(films)){
+ const b=document.createElement('button')
+ const url='media/eight-horizons/'+id
+ b.innerHTML='<img loading="lazy" src="'+url+'.jpg" alt="">▷ &nbsp;'+title
+ b.onclick=()=>{
+  dialog.querySelector('span').textContent=title
+  player.src=url+'.mp4'
+  if(id==='lamplight'||id==='plotter'){
+   const cc=document.createElement('track')
+   Object.assign(cc,{kind:'captions',src:url+'.vtt',srclang:'en',label:'English'})
+   player.append(cc)
+  }
+  dialog.showModal()
+  player.play().catch(()=>{})
+ }
+ document.querySelector('.strip').append(b)
+}
+const trailers=document.querySelectorAll('video[controls]')
+for(const v of trailers)v.addEventListener('play',()=>{for(const other of trailers)if(other!==v)other.pause()})
+const trailer=document.querySelector('#trailer video')
+document.querySelector('#watch').onclick=()=>trailer.play().catch(()=>{})
+new IntersectionObserver(([e])=>{if(!e.isIntersecting)trailer.pause()}).observe(trailer)
+</script>
+    <footer class="footer-area">
+        <div class="container">
+            <div class="row d-flex flex-wrap align-items-center">
+                <div class="col-12 col-md-6">
+                    <a href="#"><img src="img/core-img/logo.png" alt=""></a>
+                    <p class="copywrite-text"><a href="#">Copyright &copy; 2019 All rights reserved | Oana Rinaldi Art, Algorithms &#38; Architecture</a></p>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="paintings.html">Art</a></li>
+                            <li><a href="apps.html">Algorithms</a></li>
+                            <li><a href="architecture.html">Architecture</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ##### Footer Area Start ##### -->
+
+    <!-- ##### All Javascript Script ##### -->
+    <!-- jQuery-2.2.4 js -->
+    <script src="js/jquery/jquery-2.2.4.min.js"></script>
+    <!-- Popper js -->
+    <script src="js/bootstrap/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <!-- All Plugins js -->
+    <script src="js/plugins/plugins.js"></script>
+    <!-- Active js -->
+    <script src="js/active.js?v=20261217-shared"></script>
+</body>
+
+</html>

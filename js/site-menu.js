@@ -85,6 +85,7 @@
                   <ul class="dropdown games-dropdown">
                     ${item('gamesbio.html', 'Games Bio')}
                     ${item('dragon-wings.html', 'Dragon Wings')}
+                    ${item('eight-horizons.html', 'Eight Horizons')}
                     ${item('antique-road.html', 'Antique Road')}
                     ${item('racing-speed.html', 'Racing Speed')}
                     ${item('afterlight.html', 'Afterlight')}
