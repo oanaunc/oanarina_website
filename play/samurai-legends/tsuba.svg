@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+ <defs>
+  <linearGradient id="gold" x2=".28" y2="1">
+   <stop stop-color="#fff5c3"/><stop offset=".23" stop-color="#cba364"/><stop offset=".54" stop-color="#91602c"/><stop offset=".84" stop-color="#e0b56d"/><stop offset="1" stop-color="#fff0b0"/>
+  </linearGradient>
+  <path id="reed" d="M60 4q-3 4-15 7 10 0 15-3 5 3 15 3-12-3-15-7M41 10l-3 3 4-1 2-3zM79 10l3 3-4-1-2-3z"/>
+ </defs>
+ <g fill="none" stroke="url(#gold)">
+  <circle cx="60" cy="60" r="57" stroke-width="2.1"/>
+  <circle cx="60" cy="60" r="50" stroke-opacity=".68"/>
+  <circle cx="60" cy="60" r="54" stroke-width="1.6" stroke-dasharray=".9 3.34" stroke-opacity=".69"/>
+ </g>
+ <g fill="url(#gold)">
+  <use href="#reed"/><use href="#reed" transform="rotate(90 60 60)"/><use href="#reed" transform="rotate(180 60 60)"/><use href="#reed" transform="rotate(270 60 60)"/>
+ </g>
+</svg>
