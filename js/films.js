@@ -144,11 +144,48 @@ window.Films = (() => {
     return games && [...document.querySelectorAll('video[controls]')].some(v => !v.paused && !v.ended);
   }
 
+  // On mobile Safari request short byte ranges. A complete MP4 request
+  // could hold up the next page even after its player had been released.
+  const phone = matchMedia('(max-width: 900px), (pointer: coarse)').matches || navigator.connection?.saveData;
+  const fallback = new WeakMap();
+  function trailer(v, mp4) {
+    if (!phone || navigator.vendor !== 'Apple Computer, Inc.' || !v.canPlayType('application/vnd.apple.mpegurl')) return mp4;
+    const game = location.pathname.split('/').pop().replace(/\.html$/, '');
+    const stream = 'media/mobile-trailers/stream/' + game + '.m3u8';
+    fallback.set(v, { stream, mp4 });
+    return stream;
+  }
+  function recover(v) {
+    const file = fallback.get(v);
+    if (!file || suspended || v.getAttribute('src') !== file.stream) return false;
+    const t = v.currentTime;
+    fallback.delete(v);
+    if (v.dataset.small === file.stream) v.dataset.small = file.mp4;
+    v.src = file.mp4;
+    if (t > 0) spot.set(v, [v.src, t]);
+    v.play().catch(() => { v.controls = true; });
+    return true;
+  }
   if (games) {
-    const phone = matchMedia('(max-width: 900px), (pointer: coarse)').matches || navigator.connection?.saveData;
-    if (phone) for (const v of document.querySelectorAll('video[data-phone]')) {
-      v.dataset.full = v.getAttribute('src');
-      v.src = v.dataset.phone;
+    // Keep the ordinary MP4 as a fallback for unsupported playlists,
+    // a slow startup or an interrupted segmented stream.
+    document.addEventListener('error', e => {
+      if (isVideo(e.target) && recover(e.target)) e.stopImmediatePropagation();
+    }, true);
+    document.addEventListener('play', e => {
+      const v = e.target, source = fallback.get(v);
+      if (!source || v.getAttribute('src') !== source.stream) return;
+      clearTimeout(source.timer);
+      source.timer = setTimeout(() => {
+        if (fallback.get(v) === source && !v.paused && v.readyState < 2) recover(v);
+      }, 8500);
+    }, true);
+    for (const event of ['playing','pause']) document.addEventListener(event, e => {
+      clearTimeout(fallback.get(e.target)?.timer);
+    }, true);
+    if (phone) {
+      for (const v of document.querySelectorAll('video[data-phone]')) v.src = trailer(v,v.dataset.phone);
+      for (const v of document.querySelectorAll('#film[data-small],#trailer video[data-small]')) v.dataset.small = trailer(v,v.dataset.small);
     }
     // A trailer link can be tapped before its offscreen player becomes
     // visible. Reattach synchronously to keep the gesture on iOS.
@@ -192,5 +229,5 @@ window.Films = (() => {
     addEventListener('pagehide', () => { queue = []; for (const v of all()) { v.pause(); drop(v); } tidy(0); });
   }
 
-  return { open, close };
+  return { open, close, trailer };
 })();

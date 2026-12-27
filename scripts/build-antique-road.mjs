@@ -53,7 +53,7 @@ const html = `<!doctype html>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/music-navigation.css?v=20261217-shared">
     <link rel="stylesheet" href="css/antique-road.css?${V}">
-    <script defer data-games src="js/films.js?v=5"></script>
+    <script defer data-games src="js/films.js?v=6"></script>
     <script defer src="js/antique-road.js?${V}"></script>
 </head>
 <body class="antique">

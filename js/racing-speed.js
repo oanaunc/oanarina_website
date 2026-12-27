@@ -15,7 +15,7 @@
   film.addEventListener('filmready', () => wake()); setTimeout(opening);
   $('.watch').addEventListener('click', () => {
     watching = true; hush(); Films.close(film); film.loop = film.muted = false; film.controls = true; film.poster = 'media/racing-speed/trailer.jpg';
-    film.src = `media/racing-speed/trailer${small ? '-small' : ''}.mp4`; start.classList.add('playing'); scrollTo({ top: 0, behavior: 'instant' }); run(film); film.focus({ preventScroll: true });
+    film.src = Films.trailer(film, `media/racing-speed/trailer${small ? '-small' : ''}.mp4`); start.classList.add('playing'); scrollTo({ top: 0, behavior: 'instant' }); run(film); film.focus({ preventScroll: true });
   });
   film.addEventListener('ended', opening);
 

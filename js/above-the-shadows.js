@@ -36,7 +36,7 @@
     panel.querySelector('a').href = src
     player.poster = link.dataset.poster || link.querySelector('img').src
     if (!panel.open) panel.showModal()
-    player.src = src
+    player.src = small ? Films.trailer(player, src) : src
     const captions = link.querySelector('template')
     if (captions) {
       // Some hosts serve .vtt as binary. Give WebKit typed, same-page captions.
