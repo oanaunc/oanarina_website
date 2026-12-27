@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-27",
+  "slug": "make-a-kitchen-copy-of-a-handwritten-recipe",
+  "title": "Make a kitchen copy of a handwritten recipe",
+  "category": "Everyday Life",
+  "description": "Scan a well-used recipe card, keep the notes and handwriting, and make a copy you can pull out when you cook.",
+  "image": "make-a-kitchen-copy-of-a-handwritten-recipe.webp",
+  "alt": "A few handwritten recipe cards lie on a walnut kitchen worktop beside a navy tea towel, a pen, a phone and a bowl of walnuts.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Begin with one card you reach for",
+      "paragraphs": [
+        "Pick a recipe that comes out of the box often. It might be the walnut cake with an extra spoonful of flour penciled into the margin, or the soup with a serving note on the back. A kitchen copy gives you a version you can set beside the mixing bowl while the original stays in its envelope.",
+        "Keep the notes that tell you how to cook it. Look at both sides before you scan. Notice a change in the oven time, an ingredient added in another hand or a line that says what size tin to use. Treat cuttings, loose slips and the back of the card as separate pages if they belong to the same recipe."
+      ]
+    },
+    {
+      "heading": "Give the handwriting enough light",
+      "paragraphs": [
+        "Set the card on a plain, matte surface near a window. A dark tea towel helps the corners of a pale card stand out. Hold the phone parallel to the paper and leave a little room around the edges so a short note at the corner makes it into the frame. If the phone casts a shadow, turn the card and your position together until the writing has even light.",
+        "Check the scan before putting the card away. Zoom into the smallest handwriting and make sure you can read the amount and its unit. Try the color version first if faint pencil or light ink starts to disappear in black and white. For writing that remains unclear, add a separate transcription with a question mark beside the doubtful word."
+      ]
+    },
+    {
+      "heading": "Save it where you’ll look next time",
+      "paragraphs": [
+        "Put the front and back in one PDF, with the front first. Name it for the dish so you can find it quickly. A filename like Walnut cake – recipe card says enough. If you have two versions, add a detail you recognize, such as Walnut cake – round tin. A second copy somewhere you already back up makes it easier to retrieve later.",
+        "Print a copy for the kitchen, or open the PDF where you can still see it with flour on your hands. Note any changes on your working copy as you cook. Keep the scanned original alongside it so you can go back and see what the card actually said."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "My Best Document Scanner",
+    "description": "Scan or import both sides of a card, reorder the pages and save them in a single PDF with the free tools. Optional Scanner Pro adds folders and searchable PDFs. Read faint handwriting in the original scan when checking a transcription.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/my-best-document-scanner/id6796480177"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.mydocumentscanner"
+      }
+    ]
+  },
+  "image_prompt": "Landscape 3:2 feature illustration for a quiet lifestyle journal, photoreal editorial still life from directly above. A small stack of unlined cream handwritten recipe cards sits on a walnut kitchen worktop, one aged recipe card set flat on a muted navy linen tea towel as if ready to scan. Card has a few soft indistinct pencil lines and original faint grease marks, no recognizable or readable words. A capped fountain pen, a slim dark smartphone lying face down to the side, and a shallow ivory bowl with a few walnuts sit outside the central rectangle. Soft diffuse winter window light, no glare, restrained parchment, ink-blue and walnut palette, tactile paper edges, sophisticated magazine styling, nothing overly posed. Compose the main card, towel and a hint of phone near center for reframing into portrait. No hands, people, legible text, logos, icons or type."
+}
