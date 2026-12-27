@@ -25,8 +25,6 @@ body{background:#0b1413;color:#f9edd8}
 #legends .pair{display:grid;grid-template-columns:1fr 1fr;gap:4vw;text-align:left}
 #legends video{display:block;width:100%;aspect-ratio:16/9;background:#080d0e;margin-bottom:26px;box-shadow:0 12px 50px #0006}
 #legends h3{font-size:clamp(30px,3vw,60px);margin-bottom:8px}
-#legends .costumes{grid-column:1/-1;display:grid;grid-template-columns:1.55fr 1fr;gap:4vw;align-items:center}
-#legends .costumes video{margin:0}
 #legends .pair p{font-size:clamp(18px,1.5vw,26px);color:#e0d4c2}
 #legends .paper{display:grid;grid-template-columns:38% auto;background:#ebdfc6;color:#242422}
 #legends .paper img{width:100%;height:100%;object-fit:cover}
@@ -37,8 +35,6 @@ body{background:#0b1413;color:#f9edd8}
 #legends .end p{margin:0 auto 34px;max-width:58ch}
 #legends .end>a{display:block;color:var(--gold);font-size:18px;margin-top:45px}
 @media(max-width:850px){
-#legends .costumes{display:block}
-#legends .costumes video{margin-bottom:26px}
 #legends .hero{align-items:flex-end;min-height:100svh;padding:45vh 15px 65px;background:linear-gradient(0deg,#0b1413 23%,#0b141389 53%,transparent 75%,#0b141399),url(media/samurai-legends/ren.webp) 68% top/auto 74% no-repeat}
 #legends .intro{width:100%}#legends h1{font-size:14vw}
 #legends .pair,#legends .paper{grid-template-columns:1fr;gap:42px}
@@ -57,12 +53,14 @@ body{background:#0b1413;color:#f9edd8}
 </div></section>
 <section class="films" id="films"><small>Gameplay films</small><h2>On the road with Ren</h2>
 <div class="pair">
+<article><video aria-label="Six sword duels with the interface hidden" controls playsinline preload="none" poster="media/samurai-legends/duels.jpg" src="media/samurai-legends/duels.mp4"></video>
+<h3>The sound of steel</h3><p>Listen for the ring of a parry and watch Ren roll past a sweeping blade. These six fights were recorded in the game. Press H or pause and choose Hide interface to play this way.</p></article>
+<article><video aria-label="Ren’s eight riding coats" controls playsinline preload="none" poster="media/samurai-legends/silk.jpg" src="media/samurai-legends/silk.mp4"></video>
+<h3>Eight roads, eight riding coats</h3><p>Finish a road to earn its colours and embroidery. Choose a coat in Ren’s journal, then pause and choose Camera or press C. Drag to frame your shot and tap the scene to hide the controls.</p></article>
 <article><video aria-label="The funeral procession and first duel" controls playsinline preload="none" poster="media/samurai-legends/funeral.jpg" src="media/samurai-legends/funeral.mp4"></video>
 <h3>The Funeral Road</h3><p>Meet Nao under the red maples, then face the first patrol. Watch the guard’s arm for the moment to counter.</p></article>
 <article><video aria-label="Gameplay from all eight roads" controls playsinline preload="none" poster="media/samurai-legends/roads.jpg" src="media/samurai-legends/roads.mp4"></video>
 <h3>Eight roads to White Heron Keep</h3><p>Follow Ren from the maple gate to the shore at Glasswater, through the bamboo and the lantern market, past the monastery, kilns and rice fields to the keep.</p></article>
-<article class="costumes"><video aria-label="Ren’s eight riding coats" controls playsinline preload="none" poster="media/samurai-legends/silk.jpg" src="media/samurai-legends/silk.mp4"></video>
-<div><h3>Eight roads, eight riding coats</h3><p>Finish a road to earn its colours and embroidery. Choose a coat in Ren’s journal, then pause and choose Camera or press C. Drag to frame your shot and tap the scene to hide the controls.</p></div></article>
 </div></section>
 <section class="paper"><img src="media/samurai-legends/nao.webp" alt="Nao, the undertaker" loading="lazy"><div><h2>“I gave them the weight of you in stone.”</h2>
 <p>Nao has buried an empty coffin. Ren’s sister has struck eight villages from the army roll. To find out who killed his father, Ren must decide how many of the living he can afford to name.</p>
