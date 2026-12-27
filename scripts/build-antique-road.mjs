@@ -1,8 +1,8 @@
 // node scripts/build-antique-road.mjs : writes antique-road.html. Edit the texts here, then run it again. The pictures and films come from scripts/prepare-antique-road.py.
 // TRAILER and STORES are switched on when they exist. Nothing on this page may give away an ending, the solution of a riddle, or who comes along the road at dusk.
 import fs from 'node:fs'
-const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=3', CUT = { ride: 3 }, cut = id => `?v=${CUT[id] || 2}` // when a film is replaced, raise its number so that returning visitors get it
-const TRAILER = fs.existsSync(new URL(M + 'trailer.mp4', root)), STORES = { apple: '', google: 'https://play.google.com/store/apps/details?id=com.oanarinaldi.antiqueroad' }
+const root = new URL('../', import.meta.url), M = 'media/antique-road/', PLAY = 'play/antique-road/', V = 'v=4', CUT = { ride: 3 }, cut = id => `?v=${CUT[id] || 2}` // when a film is replaced, raise its number so that returning visitors get it
+const TRAILER = fs.existsSync(new URL(M + 'trailer.mp4', root)), STORES = { apple: 'https://apps.apple.com/app/antique-road/id6852193891', google: 'https://play.google.com/store/apps/details?id=com.oanarinaldi.antiqueroad' }
 // id, name, line on the scroll film, text, x and z in metres from the first house (east, south)
 const ROAD = [
   ['rest', 'The Herdsman’s Rest', 'He lays two plates every evening', 'The innkeeper lays a table for two and can’t say who the second plate is for. Down in the cellar lie seven moments of one rainy night. Put them back in order, and he may get a name back.', 0, 0],
@@ -41,7 +41,7 @@ const html = `<!doctype html>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Antique Road — Oana Rinaldi</title>
-    <meta name="description" content="An open-world story game about a road that remembers everyone who walked it, and a daughter who is losing her mother’s face. Ten places, one red coat. Play it in your browser.">
+    <meta name="description" content="An open-world story game about a road that remembers everyone who walked it, and a daughter who is losing her mother’s face. Play in your browser or download Antique Road on the App Store or Google Play.">
     <meta property="og:title" content="Antique Road">
     <meta property="og:description" content="The road remembers everyone who walked it. Now it is forgetting your mother.">
     <meta property="og:image" content="https://oanarinaldi.com/${M}share.jpg">
