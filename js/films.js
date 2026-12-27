@@ -39,7 +39,17 @@ window.Films = (() => {
     let sum = 0; for (const s of store.values()) sum += s.size;
     for (const [url, s] of store) { if (sum <= limit) break; if (s.busy || users(url).length) continue; if (s.src) URL.revokeObjectURL(s.src); store.delete(url); sum -= s.size; }
   }
-  function pump() { while (!suspended && !leaving && busy < AT_ONCE && queue.length) { const url = queue.shift(); if (users(url).length && !store.get(url)?.busy) { busy++; fill(url).finally(() => { busy--; pump(); }); } } }
+  function pump() {
+    while (!suspended && !leaving && busy < AT_ONCE && queue.length) {
+      const url = queue.shift(), current = store.get(url);
+      // pageshow may have queued this URL during the initial range fetch.
+      // Completed entries have already released their parts. Reassembling
+      // them would replace the playing Blob with a zero-byte video.
+      if (current?.src || current?.busy || !users(url).length) continue;
+      busy++;
+      fill(url).finally(() => { busy--; pump(); });
+    }
+  }
   async function fill(url) {
     const s = store.get(url) || { parts: [], size: 0, total: Infinity }; store.set(url, s); s.busy = true; s.controller = new AbortController();
     try {
