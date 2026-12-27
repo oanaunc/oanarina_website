@@ -1,7 +1,8 @@
 Snowboarding Through Life
 Made by Oana Rinaldi.
 
-Code uses three.js (MIT License) and the Archivo typeface (SIL Open Font License 1.1).
+Code uses three.js (MIT License) and the Archivo and Londrina Solid typefaces (SIL Open Font License 1.1).
 
 Skies, snow, rock and boulder scans: Poly Haven (polyhaven.com), CC0.
 Trees, riders, boards, lifts, huts and ice were modelled for this game in Blender. The rider's body started from a MakeHuman base mesh, CC0.
+The ice of the menus, buttons and messages was cut from images made with Midjourney.

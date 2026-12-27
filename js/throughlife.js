@@ -5,11 +5,12 @@
   const $$ = s => [...document.querySelectorAll(s)], film = document.getElementById('film'), top = film.closest('.trailer'), loud = top.querySelector('.loud'), reels = $$('.reel');
 
   // First screen: a silent opening. With a trailer on the page, its button plays that with sound.
-  const opening = () => { film.controls = false; film.muted = film.loop = true; top.classList.remove('playing'); if (calm || !film.film) { film.removeAttribute('src'); film.load(); } if (!calm) Films.open(film, film.dataset.opening); };
+  const opening = () => { film.querySelector('track')?.remove(); film.controls = false; film.muted = film.loop = true; top.classList.remove('playing'); if (calm || !film.film) { film.removeAttribute('src'); film.load(); } if (!calm) Films.open(film, film.dataset.opening); };
   let watching = false, raf = 0; const wake = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; look(); }); };
   film.addEventListener('filmready', wake); if (!calm) setTimeout(opening);
   loud?.addEventListener('click', () => {
     watching = true; quiet(); Films.close(film); film.loop = film.muted = false; film.controls = true; film.src = film.dataset[small ? 'small' : 'src'];
+    const words = document.createElement('track'); Object.assign(words, { kind: 'captions', label: 'English', srclang: 'en', src: film.dataset.captions, default: true }); film.querySelector('track')?.remove(); film.append(words);
     top.classList.add('playing'); scrollTo({ top: 0, behavior: 'instant' }); film.play().catch(() => {}); film.focus({ preventScroll: true });
   });
   film.addEventListener('ended', () => { watching = false; opening(); });
