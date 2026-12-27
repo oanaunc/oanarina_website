@@ -2,53 +2,65 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samurai Legends — Oana Rinaldi</title>
-<meta name="description" content="A samurai comes home to his own funeral. Watch the three-minute trailer and play a free swordfighting mystery across eight roads.">
-<meta property="og:image" content="https://oanarinaldi.com/media/samurai-legends/ren.webp">
-<link rel="icon" href="media/samurai-legends/crest.svg"><link rel="stylesheet" href="style.css">
+<meta name="description" content="A samurai comes home to his own funeral. Watch the three-minute gameplay trailer, meet the Red Dragon and play the free browser demo.">
+<meta property="og:image" content="https://oanarinaldi.com/media/samurai-legends/maples.webp">
+<link rel="icon" href="images/games/samurai-legends.webp?v=maples">
+<link rel="apple-touch-icon" href="media/samurai-legends/ren-icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer data-games src="js/films.js?v=4"></script>
 <link rel="stylesheet" href="css/music-navigation.css?v=20261217-shared">
 <style>
 body{background:#0b1413;color:#f9edd8}
-#legends{--edge:clamp(22px,7vw,154px);--gold:#e4c185;background:#0b1413}
-#legends :is(p,h1,h2,h3,a){font:normal clamp(20px,1.8vw,32px)/1.35 Georgia,serif;color:inherit;margin:0}
-#legends .hero{isolation:isolate;position:relative;min-height:96svh;background:linear-gradient(90deg,#061010f5,#06101099 37%,transparent 73%),linear-gradient(0deg,#0b1413,transparent 30%,transparent 80%,#030f10a8),url(media/samurai-legends/ren.webp) 50% 30%/cover;display:flex;align-items:center;padding:155px var(--edge) 80px}
-#legends .intro{text-align:center;width:45%}
-#legends h1{font-size:clamp(48px,7.3vw,160px);letter-spacing:.025em;line-height:.96;text-transform:uppercase;margin:23px 0}
+#legends{--edge:clamp(22px,6vw,140px);--gold:#e4c185;background:#0b1413;color:#fff4e3}
+#legends :is(p,h1,h2,h3,a){font:normal clamp(19px,1.52vw,28px)/1.4 Georgia,serif;color:inherit;margin:0}
+#legends .hero{min-height:91svh;display:grid;grid-template-columns:37% 1fr;gap:4vw;align-items:center;padding:clamp(118px,16vh,200px) var(--edge) 62px;background:linear-gradient(0deg,#0b1413,transparent 37%,#080e10a6),linear-gradient(90deg,#090e0ff2,#110d0b72),url(media/samurai-legends/maples.webp) center/cover}
+#legends .intro{text-align:center}
+#legends h1{font-size:clamp(48px,6.1vw,160px);letter-spacing:.025em;line-height:.96;text-transform:uppercase;margin:20px auto}
 #legends h1 span{display:block;color:var(--gold);font-size:.84em;letter-spacing:.16em;margin-left:.14em}
-#legends small{font:500 12px/1.6 system-ui;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-#legends .intro p{max-width:29ch;margin:26px auto 36px;text-wrap:balance}
-#legends .buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-#legends .buttons a{display:inline-block;font-size:clamp(18px,1.5vw,25px);padding:14px 26px;border:1px solid #d5bc8a;text-decoration:none;background:#07131077}
-#legends .buttons a:first-child{background:#962e20}
+#legends small{font:500 12px/1.6 system-ui;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}
+#legends .intro p{max-width:28ch;margin:22px auto 28px;text-wrap:balance}
+#legends .buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+#legends .buttons a{display:inline-block;font-size:clamp(17px,1.3vw,23px);padding:13px 20px;border:1px solid #d5bc8a;text-decoration:none;background:#07131077}
+#legends .buttons a:first-child{background:#92291b}
 #legends .buttons a:hover{color:white;filter:brightness(1.3)}
-#legends #trailer{max-width:1480px;margin:0 auto;padding:54px var(--edge) 0;scroll-margin-top:80px;text-align:center}
-#legends #trailer video{margin:0 auto 20px;max-height:76svh;border:1px solid #d5bc8a45;object-fit:contain}
-#legends #trailer figcaption{font:normal clamp(19px,1.65vw,26px) Georgia,serif;color:#e4c185}
-#legends #trailer a{color:inherit;font-size:inherit;text-underline-offset:5px}
-#legends #trailer small{display:block;margin:10px auto 0}
-#legends #films{scroll-margin-top:44px}
-#legends .films{padding:90px var(--edge);text-align:center}
-#legends h2{font-size:clamp(44px,5vw,90px);line-height:1.04;margin:16px auto 45px}
-#legends .feature{display:grid;grid-template-columns:1.75fr 1fr;gap:4vw;text-align:left;align-items:center;margin-bottom:5vw}
-#legends .feature video{margin:0}
-#legends .feature small{display:block;margin-bottom:12px}
-#legends .pair{display:grid;grid-template-columns:1fr 1fr;gap:4vw;text-align:left}
-#legends video{display:block;width:100%;aspect-ratio:16/9;background:#080d0e;margin-bottom:26px;box-shadow:0 12px 50px #0006}
-#legends h3{font-size:clamp(30px,3vw,60px);margin-bottom:8px}
-#legends .feature p,#legends .pair p{font-size:clamp(18px,1.5vw,26px);color:#e0d4c2}
-#legends .paper{display:grid;grid-template-columns:38% auto;background:#ebdfc6;color:#242422}
+#legends video{display:block;width:100%;aspect-ratio:16/9;background:#080d0e;box-shadow:0 12px 50px #0006;object-fit:contain}
+#legends #trailer{margin:0;scroll-margin-top:94px;min-width:0}
+#legends #trailer video{height:auto;max-height:73svh;border:1px solid #d5bc8a70}
+#legends figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:15px 0}
+#legends figcaption a,#legends .films>a{color:var(--gold);font-size:17px;text-underline-offset:5px;text-decoration:underline}
+#legends .films{scroll-margin-top:64px;max-width:1900px;margin:auto;padding:62px var(--edge) 96px;text-align:center}
+#legends h2{font-size:clamp(40px,4.7vw,86px);line-height:1.04;margin:16px auto 32px;text-wrap:balance}
+#legends .films>p{max-width:56ch;margin:0 auto 50px;color:#d6cbb7;text-wrap:balance}
+#legends .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:66px 4vw;text-align:left;margin-bottom:64px}
+#legends article small{display:block;margin:22px auto 10px}
+#legends h3{font-size:clamp(29px,2.7vw,54px);margin-bottom:8px;line-height:1.1}
+#legends article p{color:#e0d4c2;max-width:51ch}
+#legends .paper{display:grid;grid-template-columns:44% auto;background:#ebdfc6;color:#242422}
 #legends .paper img{width:100%;height:100%;object-fit:cover}
-#legends .paper div{padding:7vw;align-self:center}
-#legends .paper h2{font-size:clamp(35px,4vw,85px);margin:0 0 30px}
-#legends .paper p+p{margin-top:24px}
+#legends .paper div{padding:6vw;align-self:center}
+#legends .paper h2{font-size:clamp(32px,3.8vw,72px);margin:0 0 28px}
 #legends .end{padding:86px var(--edge);text-align:center}
 #legends .end p{margin:0 auto 34px;max-width:58ch}
 #legends .end>a{display:block;color:var(--gold);font-size:18px;margin-top:45px}
-@media(max-width:850px){
-#legends .hero{align-items:flex-end;min-height:100svh;padding:45vh 15px 65px;background:linear-gradient(0deg,#0b1413 23%,#0b141389 53%,transparent 75%,#0b141399),url(media/samurai-legends/ren.webp) 68% top/auto 74% no-repeat}
-#legends .intro{width:100%}#legends h1{font-size:14vw}
-#legends .feature,#legends .pair,#legends .paper{grid-template-columns:1fr;gap:42px}
-#legends .feature{gap:24px;margin-bottom:42px}#legends .paper{gap:0}#legends .paper img{height:48vh;object-position:center 25%}
-#legends .buttons a{padding:13px 15px}
+@media(max-width:900px){
+#legends .hero{grid-template-columns:minmax(0,1fr);padding:100px 5vw 36px;gap:30px;min-height:auto}
+#legends .intro img{width:36px}
+#legends h1{font-size:min(13vw,74px);margin:14px auto}
+#legends .intro p{margin:14px auto 18px;font-size:18px}
+#legends .paper{grid-template-columns:1fr}
+#legends .paper img{height:min(75vw,440px);object-position:center 25%}
+#legends .paper div{padding:40px 7vw}
+#legends .buttons a{padding:11px 14px}
+#legends figcaption{justify-content:center}
+#legends .films{padding-top:36px}
+}
+@media(max-width:680px){
+#legends .reels{grid-template-columns:minmax(0,1fr);gap:44px}
+#legends article small{margin-top:16px}
+}
+@media(max-height:500px){
+#legends #trailer{scroll-margin-top:62px}
+#legends #trailer video{max-height:70svh}
 }
 </style></head>
 <body><script src="js/site-menu.js"></script>
@@ -58,57 +70,68 @@ body{background:#0b1413;color:#f9edd8}
 <h1>Samurai <span>Legends</span></h1>
 <small>The Book of the Drowned</small>
 <p>Ren came home to bury his father. The priest was reading Ren’s name.</p>
-<div class="buttons"><a href="play/samurai-legends/">Play in browser</a><a href="#trailer">Watch the trailer</a></div>
-</div></section>
+<div class="buttons"><a href="#trailer" id="watch">Watch the trailer</a><a href="play/samurai-legends/">Play in browser</a></div>
+</div>
 <figure id="trailer">
-<video width="1280" style="width:100%" controls playsinline preload="none" poster="media/samurai-legends/trailer.jpg" aria-label="Samurai Legends three-minute gameplay trailer with English captions" src="media/samurai-legends/trailer.mp4">
-<track kind="captions" src="media/samurai-legends/trailer.vtt" srclang="en" label="English">
-<a href="media/samurai-legends/trailer.mp4">Watch the gameplay trailer</a>
+<video controls playsinline preload="none" width="1280" height="720" poster="media/samurai-legends/trailer.jpg?v=bell" aria-label="Samurai Legends three-minute gameplay trailer with English captions" data-phone="media/samurai-legends/trailer-small.mp4" src="media/samurai-legends/trailer.mp4?v=bell">
+<track kind="captions" src="media/samurai-legends/trailer.vtt?v=bell" srclang="en" label="English">
 </video>
-<figcaption>Gameplay trailer · 3 minutes<small><a href="#films">Watch the short films ↓</a></small></figcaption>
-</figure>
-<section class="films" id="films"><small>Gameplay films</small><h2>On the road with Ren</h2>
-<article class="feature" id="glasswater">
-<video aria-label="Ren walks along the Glasswater shore and decides whether to free Sayo’s ferry" controls playsinline preload="none" poster="media/samurai-legends/glasswater.jpg" src="media/samurai-legends/glasswater.mp4"></video>
-<div><small>From the game · 22 seconds</small><h3>Two knots</h3><p>Sayo’s son is hiding under the sail. The clerk wants her boat as evidence. Ren already has the ledger, but will the court take his word for it? Follow the tide through Glasswater and decide whether to cut the line.</p></div>
+<figcaption><small>Gameplay trailer · 3 min</small><a href="media/samurai-legends/trailer.mp4?v=bell">Open video</a><a href="#films">10 short films ↓</a></figcaption>
+</figure></section>
+<section class="films" id="films"><small>Field notes</small><h2>Three things fell into my coffin</h2>
+<p>A bronze scale, a wet paw print and a thread of silk. Nao swears the lid was nailed shut before she heard them fall.</p>
+<div class="reels">
+<article>
+<video aria-label="The Red Dragon — The drowned belfry" controls playsinline preload="none" poster="media/samurai-legends/red-dragon.jpg" src="media/samurai-legends/red-dragon.mp4"></video>
+<small>The drowned belfry · 36 seconds</small><h3>The Red Dragon</h3><p>Each time the bell sounds, another stroke of Ren’s name appears on a bronze collar. Dodge the flames and get close enough to break it.</p>
 </article>
-<article class="feature" id="boat">
-<video aria-label="Ren finds Otsu under a red parasol and asks who sent her to a secret ferry" controls playsinline preload="none" poster="media/samurai-legends/boat.jpg" src="media/samurai-legends/boat.mp4"></video>
-<div><small>From the game · 16 seconds</small><h3>The ninth boat</h3><p>The army paid for eight ferries. Otsu carried a letter to a ninth. Find the four travellers in each district and piece together the night they sailed. Choose Explore, open Case notes and follow the jade diamonds.</p></div>
+<article>
+<video aria-label="Across the bamboo bridge — Hollow Grove" controls playsinline preload="none" poster="media/samurai-legends/bamboo.jpg" src="media/samurai-legends/bamboo.mp4"></video>
+<small>Hollow Grove · 20 seconds</small><h3>Across the bamboo bridge</h3><p>Follow the lanterns over the stream. Someone has tied a fresh red bib around the neck of a stone guardian.</p>
 </article>
-<article class="feature" id="cord">
-<video aria-label="Two parries and a roll persuade Ihei to surrender and speak" controls playsinline preload="none" poster="media/samurai-legends/cord.jpg" src="media/samurai-legends/cord.mp4"></video>
-<div><small>From the game · 15 seconds</small><h3>The White Cord</h3><p>Why would a seamstress measure a living man for a burial robe? At the first patrol in each passage, keep your sword still. Parry straight strikes and roll through sweeps. Hear four guards on a road to uncover a choice in Ren’s journal.</p></div>
+<article>
+<video aria-label="The Nine-Tailed Fox — Court of the other moon" controls playsinline preload="none" poster="media/samurai-legends/nine-tails.jpg" src="media/samurai-legends/nine-tails.mp4"></video>
+<small>Court of the other moon · 42 seconds</small><h3>The Nine-Tailed Fox</h3><p>Aya’s footprints end in a circle of lamps. Remember the order in which the fox lights them.</p>
 </article>
-<article class="feature" id="atlas">
-<video aria-label="Shun’s survey takes Ren from Glasswater to the snow at the Salt Stair" controls playsinline preload="none" poster="media/samurai-legends/atlas.jpg" src="media/samurai-legends/atlas.mp4"></video>
-<div><small>From the game · 23 seconds</small><h3>Shun’s survey</h3><p>Ren’s father drew a gap in the wall of White Heron Keep. What else did he leave in the margins? Open Eight roads and follow his notes from the ferry to the monastery. Each seal marks a place you can revisit for missed keepsakes and guard stories.</p></div>
+<article>
+<video aria-label="The Silk Widow — Ravine of letters" controls playsinline preload="none" poster="media/samurai-legends/silk-widow.jpg" src="media/samurai-legends/silk-widow.mp4"></video>
+<small>Ravine of letters · 27 seconds</small><h3>The Silk Widow</h3><p>A small hand knocks from inside a bundle in the web. Cut the three gold threads that hold it above the river.</p>
 </article>
-<article class="feature" id="ward">
-<video aria-label="Ren asks Nao about the second funeral and searches the village for evidence" controls playsinline preload="none" poster="media/samurai-legends/ward.jpg" src="media/samurai-legends/ward.mp4"></video>
-<div><small>From the game · 28 seconds</small><h3>A second funeral</h3><p>Nao bought enough silk for one burial. Why were two men in winding sheets at sunrise? Ask who sat beside the coffin, then follow the thread through the Undertakers’ Ward. Choose Explore or press V to visit a district. Drag to look around.</p></div>
+<article>
+<video aria-label="The bell in the heel — A clue in the grove" controls playsinline preload="none" poster="media/samurai-legends/watch-bell.jpg" src="media/samurai-legends/watch-bell.mp4"></video>
+<small>A clue in the grove · 51 seconds</small><h3>The bell in the heel</h3><p>Turn over a child’s sandal, lift the blue felt and ask Toma why the watch put bells in children’s shoes.</p>
 </article>
-<article class="feature" id="gardens">
-<video aria-label="Ren crosses the garden bridge in bamboo mist, autumn rain and spring blossom" controls playsinline preload="none" poster="media/samurai-legends/gardens.jpg" src="media/samurai-legends/gardens.mp4"></video>
-<div><small>From the game · 22 seconds</small><h3>The garden bridge</h3><p>Listen for the change under Ren’s feet as he steps from stone onto cedar. At the crest, pause for a moment. Below the red railing, the carp are stirring the water.</p></div>
+<article>
+<video aria-label="Bow your head — The Funeral Road" controls playsinline preload="none" poster="media/samurai-legends/undertaker.jpg" src="media/samurai-legends/undertaker.mp4"></video>
+<small>The Funeral Road · 26 seconds</small><h3>Bow your head</h3><p>Nao recognises the man she just buried. Ren has one question for her. Who chose his burial robe?</p>
 </article>
-<div class="pair">
-<article><video aria-label="Six sword duels with the interface hidden" controls playsinline preload="none" poster="media/samurai-legends/duels.jpg" src="media/samurai-legends/duels.mp4"></video>
-<h3>The sound of steel</h3><p>Listen for the ring of a parry and watch Ren roll past a sweeping blade. These six fights were recorded in the game. Press H or pause and choose Hide interface to play this way.</p></article>
-<article><video aria-label="Ren’s eight riding coats" controls playsinline preload="none" poster="media/samurai-legends/silk.jpg" src="media/samurai-legends/silk.mp4"></video>
-<h3>Eight roads, eight riding coats</h3><p>Finish a road to earn its colours and embroidery. Choose a coat in Ren’s journal, then pause and choose Camera or press C. Drag to frame your shot and tap the scene to hide the controls.</p></article>
-<article><video aria-label="The funeral procession and first duel" controls playsinline preload="none" poster="media/samurai-legends/funeral.jpg" src="media/samurai-legends/funeral.mp4"></video>
-<h3>The Funeral Road</h3><p>Meet Nao under the red maples, then face the first patrol. Watch the guard’s arm for the moment to counter.</p></article>
-<article><video aria-label="Gameplay from all eight roads" controls playsinline preload="none" poster="media/samurai-legends/roads.jpg" src="media/samurai-legends/roads.mp4"></video>
-<h3>Eight roads to White Heron Keep</h3><p>Follow Ren from the maple gate to the shore at Glasswater, through the bamboo and the lantern market, past the monastery, kilns and rice fields to the keep.</p></article>
-</div></section>
-<section class="paper"><img src="media/samurai-legends/nao.webp" alt="Nao, the undertaker" loading="lazy"><div><h2>“I gave them the weight of you in stone.”</h2>
-<p>Nao has buried an empty coffin. Ren’s sister has struck eight villages from the army roll. To find out who killed his father, Ren must decide how many of the living he can afford to name.</p>
-<p>Meet 22 witnesses across 32 passages. Explore eight districts on foot, examine 64 clues and solve 32 connected cases. Your decisions shape the letters Ren receives after the hearing. Ask what they remember and keep their answers in Ren’s journal. Answer the night watch with bells and piece together torn prints. Hide the villagers’ supplies in 96 optional puzzles to earn letters from the people you helped.</p></div></section>
-<section class="end"><small>Free to play</small><h2>Choose your testimony</h2>
-<p>All eight roads and all three endings are free. Use the touch controls or move with WASD, inspect with E, cut with Space, guard with Q and roll with Shift. In a duel, use A and D to circle and direct your next cut. Your browser saves progress on this device.</p>
+<article>
+<video aria-label="Down to the canal — The Lantern Quarter" controls playsinline preload="none" poster="media/samurai-legends/lanterns.jpg" src="media/samurai-legends/lanterns.mp4"></video>
+<small>The Lantern Quarter · 24 seconds</small><h3>Down to the canal</h3><p>Follow the printer’s street to the quay, where a woman waits under a red parasol.</p>
+</article>
+<article>
+<video aria-label="The disappearing map — A letter from Aya" controls playsinline preload="none" poster="media/samurai-legends/salt-map.jpg" src="media/samurai-legends/salt-map.mp4"></video>
+<small>A letter from Aya · 16 seconds</small><h3>The disappearing map</h3><p>Hold the paper up in the lantern light. A flock of birds, a courtyard and a well emerge from the salt.</p>
+</article>
+<article>
+<video aria-label="Another man’s post — The first patrol" controls playsinline preload="none" poster="media/samurai-legends/patrol.jpg" src="media/samurai-legends/patrol.mp4"></video>
+<small>The first patrol · 27 seconds</small><h3>Another man’s post</h3><p>Catch the first two strokes on your blade. Roll past the third and hear what Hachi has to say.</p>
+</article>
+<article>
+<video aria-label="Under the straw hat — Portrait mode" controls playsinline preload="none" poster="media/samurai-legends/ren-camera.jpg" src="media/samurai-legends/ren-camera.mp4"></video>
+<small>Portrait mode · 17 seconds</small><h3>Under the straw hat</h3><p>Pause on the maple road and turn the camera to see the weave of Ren’s hat, the red scarf and the sword at his shoulder.</p>
+</article>
+</div><a href="#trailer">Back to the trailer ↑</a></section>
+<section class="paper"><img src="media/samurai-legends/undertaker.webp" alt="Nao, the undertaker, holding her lantern on the maple road" loading="lazy"><div><h2>“I gave them the weight of you in stone.”</h2>
+<p>Nao has buried an empty coffin. Ren’s sister has struck eight villages from the army roll. To find out who killed his father, Ren must decide how many of the living he can afford to name.</p></div></section>
+<section class="end"><small>Free browser demo</small><h2>Take the Funeral Road</h2>
+<p>The films show the game in development. The browser demo is an earlier version. Use the touch controls or move with WASD, inspect with E, cut with Space, guard with Q and roll with Shift.</p>
 <div class="buttons"><a href="play/samurai-legends/">Begin the journey</a><a href="gamesbio.html">More games</a></div>
 <a href="samurailegendsprivacy.html">Privacy and support</a></section></main>
-<script>document.querySelectorAll('video').forEach(v=>v.onplay=()=>document.querySelectorAll('video').forEach(w=>{if(w!==v)w.pause()}))</script>
+<script>
+const trailer=document.querySelector('#trailer video')
+document.querySelector('#watch').addEventListener('click',()=>trailer.play().catch(()=>trailer.focus()))
+document.addEventListener('play',e=>{for(const other of document.querySelectorAll('video'))if(other!==e.target)other.pause()},true)
+</script>
 <script src="js/jquery/jquery-2.2.4.min.js"></script><script src="js/bootstrap/popper.min.js"></script><script src="js/bootstrap/bootstrap.min.js"></script><script src="js/plugins/plugins.js"></script><script src="js/active.js?v=20261217-shared"></script>
 </body></html>

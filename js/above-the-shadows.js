@@ -29,7 +29,8 @@
   function show(link, start = 0) {
     reset()
     const token = request
-    const src = link.href + (start ? '#t=' + start : '')
+    const small = link === films[0] && (matchMedia('(max-width: 900px), (pointer: coarse)').matches || navigator.connection?.saveData)
+    const src = (small ? 'media/mobile-trailers/shadows.mp4' : link.href) + (start ? '#t=' + start : '')
     panel.querySelector('h3').textContent =
       link.dataset.title || link.querySelector('h3').textContent
     panel.querySelector('a').href = src

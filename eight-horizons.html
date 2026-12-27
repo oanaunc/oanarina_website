@@ -87,7 +87,7 @@ html{scroll-behavior:smooth}
 <div><h2>The last crossing</h2><p>The night the ferry disappeared, Lea left her ticket on the kitchen table. Her sister Mira sailed without her.</p>
 <p>Eleven years later a flare goes up in Vesper Bay. A woman in a leaking launch holds out the front door key. It’s still warm from Mira’s hand.</p>
 <p>Take the helm as Lea. Follow the voices of thirty-two passengers, recover their belongings and decide which shore will be home.</p></div></section>
-<section class="trailer playing" id="trailer" aria-label="Trailer"><video controls playsinline preload="none" poster="media/eight-horizons/trailer.jpg" src="media/eight-horizons/trailer.mp4" aria-label="Eight Horizons · Three-minute gameplay trailer"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/trailer.vtt"></video></section>
+<section class="trailer playing" id="trailer" aria-label="Trailer"><video controls playsinline preload="none" poster="media/eight-horizons/trailer.jpg" data-phone="media/mobile-trailers/eight.mp4" src="media/eight-horizons/trailer.mp4" aria-label="Eight Horizons · Three-minute gameplay trailer"><track kind="captions" srclang="en" label="English" src="media/eight-horizons/trailer.vtt"></video></section>
 <section class="voyage"><small>Field notes</small><h2>Eight seas, eight lights</h2><p>Set out in a harbor tug. Trade it for a square rigger or a catamaran when you reach another coast. Watch for black sails between islands and for a message in the water when lightning strikes.</p></section>
 <section class="places" aria-label="Sailing the eight realms">
 <article id="vesper">
@@ -222,6 +222,7 @@ html{scroll-behavior:smooth}
 </div>
 <p><a href="eighthorizonsprivacy.html">Privacy and support</a> · <a href="mailto:oanarinaldi@gmail.com">Contact Oana</a> · <a href="play/eight-horizons/credits.txt">Credits</a></p></section>
 </main>
+<script data-games src="js/films.js?v=4"></script>
 <script>
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const hero=document.querySelector('.opening video'),passage=document.querySelector('.landfall')
@@ -246,15 +247,32 @@ addEventListener('scroll',schedule,{passive:true})
 addEventListener('resize',schedule)
 hero.addEventListener('seeked',schedule)
 hero.addEventListener('loadedmetadata',schedule)
+const onscreen=new Set()
+function showClip(v){
+ if(onscreen.has(v)&&v.getAttribute('src')&&(v!==hero||!raised))v.play().catch(()=>{})
+}
 const observer=new IntersectionObserver(entries=>{
  for(const {target:v,isIntersecting} of entries){
   if(isIntersecting&&!motion.matches){
-   if(!v.src)v.src=v.dataset.src
-   if(v!==hero||!raised)v.play().catch(()=>{})
-  }else v.pause()
+   onscreen.add(v)
+   Films.open(v,v.dataset.src)
+   showClip(v)
+  }else{
+   onscreen.delete(v)
+   v.pause()
+   Films.close(v)
+  }
  }
 })
-document.querySelectorAll('video[data-src]').forEach(v=>observer.observe(v))
+document.querySelectorAll('video[data-src]').forEach(v=>{
+ v.addEventListener('filmready',()=>showClip(v))
+ observer.observe(v)
+})
+function resumeClips(){
+ if(!document.hidden)for(const v of onscreen)Films.open(v,v.dataset.src)
+}
+document.addEventListener('visibilitychange',resumeClips)
+addEventListener('pageshow',resumeClips)
 const films={plotter:'Charting Pale Reach',lamplight:'When the keepers answer',tow:'Dead air',surge:'Over the bow',orison:'Pia’s key',homeward:'The last crossing',spindrift:'Spindrift',breakers:'Waterline',deck:'From the deck',kestrel:'Kestrel',swift:'Swift',petrel:'Petrel',message:'Look below',sunset:'Copper dusk',raider:'The chase',swell:'Into the swell',plume:'The wake',mayday:'Mayday',lifeline:'The tow',waterfront:'The merchant quay',night:'After dark',voyage:'The first voyage'}
 const dialog=document.querySelector('#cinema'),player=dialog.querySelector('video')
 dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load()})
@@ -278,7 +296,8 @@ for(const [id,title] of Object.entries(films)){
 const trailers=document.querySelectorAll('video[controls]')
 for(const v of trailers)v.addEventListener('play',()=>{for(const other of trailers)if(other!==v)other.pause()})
 const trailer=document.querySelector('#trailer video')
-document.querySelector('#watch').onclick=()=>trailer.play().catch(()=>{})
+document.querySelector('#watch').onclick=()=>trailer.play().catch(()=>trailer.focus())
+trailer.addEventListener('pause',resumeClips)
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)trailer.pause()}).observe(trailer)
 </script>
     <footer class="footer-area">
