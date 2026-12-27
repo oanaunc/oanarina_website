@@ -2,6 +2,8 @@ Samurai Legends · The Book of the Drowned
 Original story and game for Oana Rinaldi.
 Portraits and landscape art created with Midjourney. Original score generated with Sound.
 Armour, figures, blades, lamps and shrine gate modelled procedurally in Blender.
+Witness heads adapted from Human Base Meshes 1.4.1 (CC0), Dan Ulrich and Blender Studio.
+https://www.blender.org/download/demo-files/
 Ground materials from Poly Haven (CC0) — monastery_stone_floor, gravelly_sand, forest_floor,
 weathered_brown_planks, brown_mud_leaves_01, cliff_side and leafy_grass.
 Trees, atlas textures, textiles and shore foam from Oana Rinaldi’s Eight Horizons and Antique Road libraries.
