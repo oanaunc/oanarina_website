@@ -3,7 +3,7 @@ Original story and game for Oana Rinaldi. Original 3D assets include the woven h
 Portraits and landscape art created with Midjourney. Original score, sword effects and five environmental sound loops generated with Sound.
 Depth samples generated locally with Depth Anything V2 Small (Apache 2.0). Model weights excluded.
 https://huggingface.co/onnx-community/depth-anything-v2-small
-Armour, figures, blades, lamps, shrine gate, temple buildings, kilns, granaries and ferries modelled procedurally in Blender.
+Armour, figures, blades, lamps, shrine gate, temple buildings, kilns, granaries, stone lanterns, arched bridges and ferries modelled procedurally in Blender.
 Fighter and witness heads adapted from Human Base Meshes 1.4.1 (CC0), Dan Ulrich and Blender Studio.
 https://www.blender.org/download/demo-files/
 Ground materials from Poly Haven (CC0) — monastery_stone_floor, gravelly_sand, forest_floor,

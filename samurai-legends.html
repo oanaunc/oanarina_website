@@ -22,10 +22,13 @@ body{background:#0b1413;color:#f9edd8}
 #legends .buttons a:hover{color:white;filter:brightness(1.3)}
 #legends .films{padding:90px var(--edge);text-align:center}
 #legends h2{font-size:clamp(44px,5vw,90px);line-height:1.04;margin:16px auto 45px}
+#legends .feature{display:grid;grid-template-columns:1.75fr 1fr;gap:4vw;text-align:left;align-items:center;margin-bottom:5vw}
+#legends .feature video{margin:0}
+#legends .feature small{display:block;margin-bottom:12px}
 #legends .pair{display:grid;grid-template-columns:1fr 1fr;gap:4vw;text-align:left}
 #legends video{display:block;width:100%;aspect-ratio:16/9;background:#080d0e;margin-bottom:26px;box-shadow:0 12px 50px #0006}
 #legends h3{font-size:clamp(30px,3vw,60px);margin-bottom:8px}
-#legends .pair p{font-size:clamp(18px,1.5vw,26px);color:#e0d4c2}
+#legends .feature p,#legends .pair p{font-size:clamp(18px,1.5vw,26px);color:#e0d4c2}
 #legends .paper{display:grid;grid-template-columns:38% auto;background:#ebdfc6;color:#242422}
 #legends .paper img{width:100%;height:100%;object-fit:cover}
 #legends .paper div{padding:7vw;align-self:center}
@@ -37,8 +40,8 @@ body{background:#0b1413;color:#f9edd8}
 @media(max-width:850px){
 #legends .hero{align-items:flex-end;min-height:100svh;padding:45vh 15px 65px;background:linear-gradient(0deg,#0b1413 23%,#0b141389 53%,transparent 75%,#0b141399),url(media/samurai-legends/ren.webp) 68% top/auto 74% no-repeat}
 #legends .intro{width:100%}#legends h1{font-size:14vw}
-#legends .pair,#legends .paper{grid-template-columns:1fr;gap:42px}
-#legends .paper{gap:0}#legends .paper img{height:48vh;object-position:center 25%}
+#legends .feature,#legends .pair,#legends .paper{grid-template-columns:1fr;gap:42px}
+#legends .feature{gap:24px;margin-bottom:42px}#legends .paper{gap:0}#legends .paper img{height:48vh;object-position:center 25%}
 #legends .buttons a{padding:13px 15px}
 }
 </style></head>
@@ -52,6 +55,10 @@ body{background:#0b1413;color:#f9edd8}
 <div class="buttons"><a href="play/samurai-legends/">Play in browser</a><a href="#films">Watch the films</a></div>
 </div></section>
 <section class="films" id="films"><small>Gameplay films</small><h2>On the road with Ren</h2>
+<article class="feature" id="gardens">
+<video aria-label="Ren crosses the garden bridge in bamboo mist, autumn rain and spring blossom" controls playsinline preload="none" poster="media/samurai-legends/gardens.jpg" src="media/samurai-legends/gardens.mp4"></video>
+<div><small>From the game · 22 seconds</small><h3>The garden bridge</h3><p>Listen for the change under Ren’s feet as he steps from stone onto cedar. At the crest, pause for a moment. Below the red railing, the carp are stirring the water.</p></div>
+</article>
 <div class="pair">
 <article><video aria-label="Six sword duels with the interface hidden" controls playsinline preload="none" poster="media/samurai-legends/duels.jpg" src="media/samurai-legends/duels.mp4"></video>
 <h3>The sound of steel</h3><p>Listen for the ring of a parry and watch Ren roll past a sweeping blade. These six fights were recorded in the game. Press H or pause and choose Hide interface to play this way.</p></article>
