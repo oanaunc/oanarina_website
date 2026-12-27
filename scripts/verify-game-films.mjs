@@ -59,6 +59,21 @@ try {
  await p.goBack({waitUntil:'domcontentloaded'})
  await p.locator('#watch').tap()
  await p.waitForFunction(()=>{const v=document.querySelector('#trailer video');return !v.paused&&v.currentTime>.6})
- assert.deepEqual(errors,[])
  console.log('Back and replay passed')
+ // WebKit can refill every previously played video if only paused.
+ // Exercise the gallery, then leave the entire strip in the same document.
+ for(const player of await p.locator('#films video').all()){
+  await player.scrollIntoViewIfNeeded()
+  await player.evaluate(v=>{v.muted=true;v.play().catch(()=>{})})
+  await p.waitForFunction(v=>v.currentTime>.2&&!v.paused,await player.elementHandle())
+ }
+ await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
+ await p.waitForFunction(()=>[...document.querySelectorAll('video')].every(v=>v.paused&&!v.buffered.length&&!v.readyState))
+ const first=p.locator('#films video').first()
+ await first.scrollIntoViewIfNeeded()
+ await p.waitForFunction(v=>!!v.getAttribute('src'),await first.elementHandle())
+ await first.evaluate(v=>{v.muted=true;v.play().catch(()=>{})})
+ await p.waitForFunction(v=>v.currentTime>.65&&!v.paused,await first.elementHandle())
+ assert.deepEqual(errors,[])
+ console.log('All gallery buffers released and first clip replayed')
 }finally{await browser.close()}

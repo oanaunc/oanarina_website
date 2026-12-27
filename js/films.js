@@ -65,6 +65,10 @@ window.Films = (() => {
   function drop(v) {
     if (v.film) return games ? park(v) : close(v);
     if (!v.currentSrc || v.preload === 'none' && !v.readyState && v.networkState !== 2) return;
+    // WebKit can refill every already-played video when load() is
+    // called with a src, even with preload="none". Detach offscreen.
+    if (games && v.controls && !screen(v)) return park(v);
+    if (games && v.controls) return;
     if (v.currentTime > 0 && !v.ended) spot.set(v, [v.currentSrc, v.currentTime]);
     v.pause(); v.preload = 'none'; v.load();
   }
@@ -131,7 +135,7 @@ window.Films = (() => {
   function returnPage() {
     if (!suspended || document.hidden) return;
     suspended = false;
-    for (const v of native.keys()) restore(v);
+    for (const v of native.keys()) if (screen(v)) restore(v);
     for (const v of previews.keys()) if (screen(v)) restore(v);
     // Let each scroll-controlled scene recompute its own orientation and time.
     window.dispatchEvent(new Event('resize'));
@@ -146,6 +150,14 @@ window.Films = (() => {
       v.dataset.full = v.getAttribute('src');
       v.src = v.dataset.phone;
     }
+    // A trailer link can be tapped before its offscreen player becomes
+    // visible. Reattach synchronously to keep the gesture on iOS.
+    document.addEventListener('click', e => {
+      if (e.target.closest('#watch, a[href="#trailer"]')) {
+        const trailer = document.querySelector('#trailer video, #film');
+        if (trailer) restore(trailer);
+      }
+    }, true);
     const visible = new IntersectionObserver(entries => {
       for (const {target: v, isIntersecting} of entries) {
         if (isIntersecting) restore(v);
