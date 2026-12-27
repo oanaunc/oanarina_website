@@ -1,0 +1,64 @@
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fonts/archivo.woff2) format('woff2')}
+body{background:#eef1f2}
+.trailer,.wall{--ink:#1b2833;--snow:#eef1f2;--soft:#485762;--red:#a03622;--side:clamp(20px,5vw,84px);font-family:Archivo,'Helvetica Neue',Arial,sans-serif;color:var(--ink)}
+.trailer :is(h1,button,a),.wall :is(h2,p,a,dl){font-family:inherit}
+.trailer h1,.wall h2{margin:0;font-weight:800;font-stretch:84%;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.wall p{margin:0;font-size:18px;line-height:1.58;color:var(--soft);max-width:58ch}
+.wall p+p{margin-top:16px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 24px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-size:17px;font-weight:650;white-space:nowrap;cursor:pointer;transition:background .2s}
+.play:is(:hover,:focus-visible){background:var(--red);color:#fff}
+.play svg{width:19px;height:19px}
+.play.plain{background:#fff;color:var(--ink)}
+.play.plain:is(:hover,:focus-visible){background:var(--red);color:#fff}
+.play.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #1b283366}
+.play.line:is(:hover,:focus-visible){background:var(--red);color:#fff;box-shadow:none}
+:is(.trailer,.wall) :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* The opening film fills the first screen; its snow carries the title. */
+.trailer{position:relative;height:100svh;min-height:440px;overflow:hidden;background:#c9d2da}
+.trailer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trailer .over{position:absolute;inset:auto 0 0;padding:160px var(--side) clamp(34px,6vh,72px);background:linear-gradient(#eef1f200,#eef1f2b3 62%,#eef1f2);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px 48px;transition:opacity .5s,visibility .5s}
+.trailer h1{font-size:clamp(46px,8.400vw,148px);line-height:.88;letter-spacing:-.035em}
+.trailer .acts{display:flex;flex-wrap:wrap;gap:12px}
+.trailer.playing{background:#0f171d}.trailer.playing video{object-fit:contain}
+.trailer.playing .over{opacity:0;visibility:hidden}
+
+.wall{background:var(--snow);overflow:clip}
+.wall h2{font-size:clamp(34px,4.600vw,74px);line-height:.98}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,110px);padding:clamp(72px,11vw,150px) var(--side) clamp(50px,7vw,100px)}
+.start p{font-size:20px}
+
+/* Each run: the line she rode, drawn in pencil, then the film of it. */
+.ride{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 clamp(24px,3.500vw,60px);align-items:end;padding:0 var(--side) clamp(56px,8vw,120px)}
+.pencil{grid-column:1/-1;display:block;width:calc(100% + 2*var(--side));margin:0 calc(-1*var(--side)) clamp(18px,2.500vw,38px);height:clamp(54px,7vw,110px);overflow:visible}
+.pencil path{fill:none;stroke:#5d6a74;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.draw .pencil{clip-path:inset(-20px 100% -20px 0);transition:clip-path 2.600s cubic-bezier(.3,.1,.3,1)}
+.draw .ride.on .pencil{clip-path:inset(-20px 0 -20px 0)}
+.reel{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#d5dce1}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.told .age{font-size:clamp(76px,9vw,150px);line-height:.8;font-weight:250;font-stretch:80%;letter-spacing:-.05em;color:var(--red);margin-bottom:22px}
+.told h2{font-size:clamp(30px,2.900vw,46px)}
+.told .place{margin:8px 0 14px;font-size:16px;color:var(--ink);font-weight:600}
+.told .place+p{margin:0}
+.sound{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border:0;border-radius:6px;cursor:pointer;background:#0f171dbf center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M4 9v6h4l6 5V4L8 9zM17 9.500l5 5m0-5-5 5'/%3E%3C/svg%3E")}
+.sound:hover{background-color:var(--red)}
+.sound[aria-pressed=true]{background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M4 9v6h4l6 5V4L8 9zM18 8.500a5 5 0 0 1 0 7M20.500 6a8.500 8.500 0 0 1 0 12'/%3E%3C/svg%3E")}
+
+.back{padding:clamp(50px,7vw,100px) var(--side) clamp(80px,11vw,160px)}
+.back h2{font-size:clamp(44px,8vw,132px);line-height:.9;letter-spacing:-.035em;margin-bottom:28px}
+.back p{font-size:20px}
+.hands{display:grid;grid-template-columns:1fr 1fr;gap:34px clamp(32px,6vw,110px);padding:clamp(72px,9vw,120px) var(--side);background:#fff}
+.hands h2,.hands>p{grid-column:1/-1}
+.hands .play{margin:28px 10px 0 0}.hands .play.line{margin-top:12px}
+.hands dl{margin:0;font-size:17px}
+.hands dl div{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-bottom:1px solid #1b283326}
+.hands dt{font-weight:400;color:var(--soft)}.hands dd{margin:0;font-weight:650;text-align:right}
+.hands>p a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:767px){
+  .trailer .over{padding-bottom:36px}.trailer .acts,.trailer .acts .play{width:100%}
+  .start,.ride,.hands{grid-template-columns:minmax(0,1fr)}
+  .ride .reel{margin-inline:calc(-1*var(--side));border-radius:0}
+  .told{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:end;padding-top:20px}
+  .told .age{grid-row:1/3;margin:0;font-size:88px;align-self:center}.told .place{margin:4px 0 0}.told p:last-child{grid-column:1/-1;margin-top:16px}
+}
+@media(max-aspect-ratio:1/1){.trailer.playing{height:auto;min-height:0;aspect-ratio:16/9;margin-top:86px}}

@@ -84,6 +84,7 @@
                 <li><a href="gamesbio.html">Games</a>
                   <ul class="dropdown games-dropdown">
                     ${item('gamesbio.html', 'Games Bio')}
+                    ${item('throughlife.html', 'Snowboarding Through Life')}
                     ${item('dragon-wings.html', 'Dragon Wings')}
                     ${item('samurai-legends.html', 'Samurai Legends')}
                     ${item('eight-horizons.html', 'Eight Horizons')}
