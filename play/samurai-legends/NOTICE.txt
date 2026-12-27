@@ -1,5 +1,5 @@
 Samurai Legends · The Book of the Drowned
-Original story and game for Oana Rinaldi.
+Original story and game for Oana Rinaldi. Original 3D assets include the woven hat, riding coat and roadside plants.
 Portraits and landscape art created with Midjourney. Original score and five environmental sound loops generated with Sound.
 Depth samples generated locally with Depth Anything V2 Small (Apache 2.0). Model weights excluded.
 https://huggingface.co/onnx-community/depth-anything-v2-small
