@@ -98,6 +98,7 @@
     background.prepend(video);
     const item = { video, ready: false, failed: false, time: 0 };
     video.addEventListener('loadeddata', () => { if (video.getAttribute('src')) { item.ready = true; schedule(); } });
+    video.addEventListener('letgo', () => { item.ready = false; video.style.opacity = '0'; });
     video.addEventListener('seeked', () => seek(item));
     video.addEventListener('error', () => {
       if (!video.getAttribute('src')) return;
@@ -139,7 +140,7 @@
     videos.forEach(item => { if (item !== active) releaseHeader(item); });
     if (active && !active.video.getAttribute('src') && !active.video.film) {
       // Buffer only the active short film where paused random seeks need later frames.
-      if (['chronicles', 'gamesbio', 'racing-speed', 'forma', 'ui-tool', 'drawings', 'artbio', 'jackets', 'purses', 'shoes', 'furniture', 'photography'].includes(name)) active.video.preload = 'auto';
+      if (['chronicles', 'samurai-legends', 'gamesbio', 'racing-speed', 'forma', 'ui-tool', 'drawings', 'artbio', 'jackets', 'purses', 'shoes', 'furniture', 'photography'].includes(name)) active.video.preload = 'auto';
       if (window.Films) { window.Films.open(active.video, active.video.dataset.src); return; } // Whole film, no cancelled downloads.
       active.video.src = active.video.dataset.src;
       active.video.load();
@@ -188,11 +189,22 @@
       }
     }
   }
+  // A controlled trailer can take the decoder while the header is still
+  // intersecting. In that case there may be no new intersection on return.
+  const margin = name === 'samurai-legends' ? 0 : 200;
+  function resumeHeader(event) {
+    if (event.target instanceof HTMLVideoElement && event.target.controls && near &&
+        wrapper.getBoundingClientRect().bottom > 0) load();
+  }
+  document.addEventListener('pause', resumeHeader, true);
+  document.addEventListener('ended', resumeHeader, true);
+  // load() during teardown can replace a pending pause event with emptied.
+  document.addEventListener('emptied', resumeHeader, true);
   const observer = new IntersectionObserver(entries => {
     near = entries[0].isIntersecting;
     load();
     schedule();
-  }, {rootMargin:'200px'}); observer.observe(wrapper);
+  }, {rootMargin:margin + 'px'}); observer.observe(wrapper);
   function applyMotion() {
     root.classList.toggle('motion-off', disabled);
     toggle.textContent = disabled ? 'Motion off' : 'Motion on'; toggle.setAttribute('aria-pressed', String(!disabled));
@@ -225,7 +237,7 @@
   }
   function resume() {
     const bounds = wrapper.getBoundingClientRect();
-    near = bounds.bottom >= -200 && bounds.top <= innerHeight + 200;
+    near = bounds.bottom >= -margin && bounds.top <= innerHeight + margin;
     if (contact) {
       const bounds = contact.getBoundingClientRect();
       contactNear = bounds.bottom >= -100 && bounds.top <= innerHeight + 100;

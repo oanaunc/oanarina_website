@@ -5,6 +5,12 @@ window.OANA_MOTION = {
     "poster": "images/games/high-wire.jpg",
     "sameImage": true
   },
+  "samurai-legends": {
+    "src": "media/samurai-legends/maple-wide.mp4",
+    "portraitSrc": "media/samurai-legends/maple-tall.mp4",
+    "poster": "media/samurai-legends/maple-wide.jpg",
+    "sameImage": true
+  },
   "chronicles": {
     "src": "media/chronicles/wide.mp4",
     "portraitSrc": "media/chronicles/tall.mp4",
