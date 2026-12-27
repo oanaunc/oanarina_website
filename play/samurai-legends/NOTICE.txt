@@ -4,6 +4,11 @@ Portraits and landscape art created with Midjourney. Original score generated wi
 Armour, figures, blades, lamps and shrine gate modelled procedurally in Blender.
 Ground materials from Poly Haven (CC0) — monastery_stone_floor, gravelly_sand, forest_floor,
 weathered_brown_planks, brown_mud_leaves_01, cliff_side and leafy_grass.
+Trees, atlas textures, textiles and shore foam from Oana Rinaldi’s Eight Horizons and Antique Road libraries.
+CC0 models and material scans from Poly Haven, including Fir Tree 01, Island Trees, Rock Moss Set 01,
+Dead Tree Trunk, Wooden Bucket 01, Wicker Basket 01, Wooden Crate 01, Planter Pot Clay, Clay Plaster,
+Clay Roof Tiles, Medieval Wood and Worn Mossy Plasterwall. https://polyhaven.com/
+Meshoptimizer decoder, Copyright (c) 2016-2026 Arseny Kapoulkine, MIT license as below.
 Native Purchases plugin distributed unmodified. Source at https://github.com/Cap-go/capacitor-native-purchases
 See package-lock.json in https://github.com/oanaunc/samurai_legends for package versions.
 
