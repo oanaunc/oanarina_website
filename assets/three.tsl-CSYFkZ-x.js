@@ -1,0 +1,1 @@
+export{Q as Fn,Xr as attribute,po as float,as as instanceIndex,wd as positionLocal,Td as positionPrevious,Od as positionWorld,Uf as sin,Wp as texture,rm as time,Rm as uv,Gm as vec3,Km as vec4}from"./three.tsl-CunT5luN.js";

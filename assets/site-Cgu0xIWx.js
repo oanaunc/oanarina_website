@@ -1,0 +1,1 @@
+var e={id:`seat`,plan:`white-seat`,name:`The White Seat`,x:3019.88,z:2687.79,yaw:-1.4601,y:87.5,rect:[-46,-92,56,104],margin:16,blend:60,road:[0,-110],clear:[[-60,-350,60,-90],[-170,-170,170,200]]};export{e as t};
