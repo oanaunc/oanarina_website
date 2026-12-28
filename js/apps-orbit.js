@@ -12,6 +12,9 @@
   const progressBar = section.querySelector('.apps-orbit-progress > span');
   const scrollCue = section.querySelector('.apps-orbit-scroll');
   const cards = [...section.querySelectorAll('.apps-orbit-card')];
+  // Small collections stay evenly spaced on one ellipse as the text shifts.
+  const singleRing = section.hasAttribute('data-single-ring');
+  const rings = singleRing ? 1 : 3;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   const smooth = (start, end, value) => { const t = clamp((value - start) / (end - start)); return t * t * (3 - 2 * t); };
@@ -44,6 +47,7 @@
     const targetY = -height * (compact ? .235 : .16);
     heading.style.transform = `translate3d(${shift * targetX}px, ${shift * targetY}px, 0) scale(${headingScale})`;
     eyebrow.style.opacity = String(1 - shift);
+    if (singleRing) heading.style.opacity = String(1 - smooth(.12, .48, progress));
     visibility(intro, 1 - smooth(.03, .31, progress));
     intro.style.transform = `translateY(${-shift * 25}px)`;
     visibility(discover, smooth(.28, .64, progress));
@@ -52,24 +56,27 @@
     scrollCue.style.opacity = String(1 - exit);
     progressBar.style.transform = `scaleX(${progress})`;
 
+    const offset = compact ? (singleRing ? 0 : shift * .34) : shift * .17;
     cards.forEach((card, index) => {
-      if (card === focusCard) {
+      // The single ring stays fully on screen, so focus can hold each card in place.
+      if (card === focusCard && !singleRing) {
         card.style.transform = `translate(-50%, -50%) translate3d(${width * .28}px, 0, 0) scale(1.12)`;
         card.style.opacity = '1';
         card.style.zIndex = '20';
         return;
       }
-      const ring = index % 3;
-      const slot = Math.floor(index / 3);
+      const ring = index % rings;
+      const slot = Math.floor(index / rings);
       const direction = ring === 1 ? -.8 : 1;
-      const ringCount = Math.ceil((cards.length - ring) / 3);
+      const ringCount = Math.ceil((cards.length - ring) / rings);
       const angle = slot / ringCount * Math.PI * 2 + ring * 1.65 + rotation * direction;
-      const rx = width * (compact ? .49 + ring * .10 : .37 + ring * .09);
-      const ry = height * (.34 + ring * .065);
+      const radius = compact ? .49 + ring * .10 : .37 + ring * .09;
+      const rx = width * (singleRing ? .38 - offset : radius);
+      const ry = height * (singleRing ? .30 : .34 + ring * .065);
       const depth = Math.sin(angle + ring * .8);
       const scale = .65 + (depth + 1) * .22;
-      const x = Math.cos(angle) * rx + shift * width * (compact ? .34 : .17);
-      const y = Math.sin(angle) * ry + Math.cos(angle) * height * (ring - 1) * .11;
+      const x = Math.cos(angle) * rx + offset * width;
+      const y = Math.sin(angle) * ry + Math.cos(angle) * height * (singleRing ? -.045 : (ring - 1) * .11);
       const bank = Math.sin(angle + ring) * 8;
       const yaw = Math.sin(angle) * 14;
       card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) perspective(900px) rotateY(${yaw.toFixed(2)}deg) rotateZ(${bank.toFixed(2)}deg) scale(${scale.toFixed(3)})`;

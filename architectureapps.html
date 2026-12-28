@@ -16,6 +16,8 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/apps-orbit.css">
+    <script defer src="js/apps-orbit.js?v=architecture"></script>
     
     <style>
 
@@ -23,6 +25,40 @@
             max-width: 760px;
             margin: 0 auto 55px;
             text-align: center;
+        }
+
+        #scrollUp { bottom: 78px; right: 22px; }
+        .single-blog-post[id] { scroll-margin-top: 100px; }
+        .architecture-orbit .apps-orbit-shade { display: none; }
+        .architecture-orbit h2 { font-size: min(9.6vw, 16svh); }
+        .architecture-orbit .apps-orbit-intro { pointer-events: none; }
+        .architecture-orbit .apps-orbit-cta { pointer-events: auto; }
+        .architecture-orbit .apps-orbit-footer { padding-right: 140px; }
+
+        @media (max-width: 767px) {
+            #scrollUp { bottom: 12px; right: 12px; }
+            html .motion-toolbar { right: auto; left: 12px; }
+            .architecture-orbit h2 { font-size: 10vw; }
+            .architecture-orbit .apps-orbit-intro > p { font-size: min(5vw, 26px); }
+            .architecture-orbit.is-animated a.apps-orbit-card { width: min(20vw, 88px); }
+            .architecture-orbit .apps-orbit-card > span { white-space: normal; }
+            .architecture-orbit .apps-orbit-discover {
+                top: 50%;
+                left: 24%;
+                width: 52%;
+                translate: 0 -50%;
+                text-align: center;
+            }
+            .architecture-orbit .apps-orbit-discover p { display: none; }
+            .architecture-orbit .apps-orbit-discover h3 { font-size: min(8vw, 42px); }
+            .architecture-orbit a.apps-orbit-cta { padding: 14px 12px; gap: 8px; font-size: 11px; }
+            .architecture-orbit .apps-orbit-footer { padding-right: 0; }
+            .architecture-orbit.is-animated .apps-orbit-footer { bottom: 60px; }
+        }
+
+        @media (max-width: 767px) and (max-height: 700px) {
+            .architecture-orbit.is-animated .apps-orbit-footer { bottom: 18px; justify-content: center; }
+            .architecture-orbit.is-animated .apps-orbit-footer > span:first-child { display: none; }
         }
 
         .apps-collage-header {
@@ -314,7 +350,7 @@
                         </div>
                     </div>
 
-                    <div class="single-blog-post mb-100 wow fadeInUp" data-wow-delay="100ms">
+                    <div id="ai-home-makeover" class="single-blog-post mb-100 wow fadeInUp" data-wow-delay="100ms">
                         <!-- Post Thumb -->
                         <div class="blog-post-thumb mt-30">
                             <a href="https://apps.apple.com/us/app/ai-home-makeover/id6797901802"
@@ -342,7 +378,7 @@
                         </div>
                     </div>
 
-                    <div class="single-blog-post mb-100 wow fadeInUp" data-wow-delay="100ms">
+                    <div id="ai-architecture-render" class="single-blog-post mb-100 wow fadeInUp" data-wow-delay="100ms">
                         <!-- Post Thumb -->
                         <div class="blog-post-thumb mt-30">
                             <a href="https://apps.apple.com/us/app/ai-architecture-render/id6799261681"
@@ -376,6 +412,37 @@
     </section>
     <!-- ##### Album Catagory Area End ##### -->
 
+    <section class="apps-orbit architecture-orbit" data-single-ring aria-labelledby="orbit-title">
+        <div class="apps-orbit-stage">
+            <div class="apps-orbit-grid" aria-hidden="true"></div>
+            <div class="apps-orbit-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+            <nav class="apps-orbit-cards" aria-label="Choose an architecture app">
+                <a class="apps-orbit-card" href="#oanarina-archi-tool"><img src="images/apps/archi-tool/icon.png" width="160" height="160" alt="" loading="lazy"><span>Archi Tool</span></a>
+                <a class="apps-orbit-card" href="#facade-architecture-design"><img src="images/apps/icons/facade-architecture-design.webp" width="160" height="160" alt="" loading="lazy"><span>Facade Design</span></a>
+                <a class="apps-orbit-card" href="#ai-architecture-plan-to-video"><img src="images/apps/icons/ai-architecture-plan-to-video.webp" width="160" height="160" alt="" loading="lazy"><span>Plan to Video</span></a>
+                <a class="apps-orbit-card" href="#ai-architecture-plan"><img src="images/apps/icons/ai-architecture-plan.webp" width="160" height="160" alt="" loading="lazy"><span>AI Plan</span></a>
+                <a class="apps-orbit-card" href="#ai-home-makeover"><img src="images/apps/icons/6797901802.jpg" width="160" height="160" alt="" loading="lazy"><span>Home Makeover</span></a>
+                <a class="apps-orbit-card" href="#ai-architecture-render"><img src="images/apps/icons/6799261681.jpg" width="160" height="160" alt="" loading="lazy"><span>AI Render</span></a>
+            </nav>
+            <div class="apps-orbit-shade" aria-hidden="true"></div>
+            <div class="apps-orbit-heading">
+                <p class="apps-orbit-eyebrow">Oana Rinaldi · Architecture</p>
+                <h2 id="orbit-title">Build in <span>3D</span></h2>
+            </div>
+            <div class="apps-orbit-intro">
+                <p>Start with a floor plan.</p>
+                <a class="apps-orbit-cta" href="archi-tool.html">Explore Archi Tool <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="apps-orbit-discover">
+                <p class="apps-orbit-eyebrow">AI Architecture Plan to Video</p>
+                <h3>Step inside<br>your sketch.</h3>
+                <p>Turn a drawing or floor plan into a short video tour of your design.</p>
+                <a class="apps-orbit-cta" href="#ai-architecture-plan-to-video">Explore Plan to Video <span aria-hidden="true">↑</span></a>
+            </div>
+            <div class="apps-orbit-footer"><span>Designed and developed by Oana Rinaldi</span><span class="apps-orbit-scroll">Scroll to explore <span aria-hidden="true">↓</span></span><span>Architecture</span></div>
+            <div class="apps-orbit-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </section>
 
     <!-- ##### Footer Area Start ##### -->
     <footer class="footer-area">
