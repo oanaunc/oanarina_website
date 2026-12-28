@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-28",
+  "slug": "test-a-room-divider-with-a-sheet",
+  "title": "Test a room divider with a sheet",
+  "category": "Interiors",
+  "description": "Use a spare sheet to see how a divider changes the view, daylight, and route through your room before you buy one.",
+  "image": "test-a-room-divider-with-a-sheet.webp",
+  "alt": "A cream linen sheet clips onto a freestanding oak rack beside a blue chair. An open passage to the right catches winter sunlight.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Decide what you want to hide",
+      "paragraphs": [
+        "Stand where you first enter the room. Pick one thing you would like to take out of that view, such as a desk covered in papers, the end of a bed, or a stack of storage boxes. Then pick something you want to keep visible, such as the window or the chair you walk toward. These two details give you a way to judge where the divider should end.",
+        "Clip a spare sheet to a sturdy freestanding clothes rack and tuck any loose fabric clear of its feet. Use a rack you already have or can borrow. Keep it well away from heaters, doors, and the path you use to leave the room. The fabric only needs to sit tall and wide enough to test the part of the view you want to change."
+      ]
+    },
+    {
+      "heading": "Look from both sides",
+      "paragraphs": [
+        "Walk the route you use most. Start at the door, then sit down where you usually read or work. Check whether the fabric hides the target from each spot and what else it takes out of view. If the screen hides your desk but also cuts off the sight of the window, try folding one side of the sheet back before moving the whole rack.",
+        "Leave a view past the edge. For example, shift the rack toward the wall until you can see a strip of floor beyond it from the doorway. Take a photo from the same spot after each change. Keep the two photos together and compare where your eye goes first."
+      ]
+    },
+    {
+      "heading": "Use the room before you decide",
+      "paragraphs": [
+        "Carry something you often carry through the room, such as a laundry basket or a tray, and notice where you have to turn or tuck in an elbow. Open the nearest drawer or cupboard all the way. Try the same position while the room is naturally bright and again after you switch on your usual lamp. The sheet gives you a rough idea of how much light a fabric screen might take away.",
+        "When one position works, measure the width of fabric you actually used and note how far the rack’s feet project. Keep the photos and those dimensions together when you shop. If a narrower panel already hides the clutter and gives your basket an easy route, look for a divider that does about that much."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "AI Architecture Render",
+    "description": "Use Render Interior to explore a light fabric screen or a freestanding timber divider from the same room photo. AI renders are visual concepts, so check the width and clearance in your room. Generation requires purchased credits, and Google Play also lists an optional personal API key billed separately.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-render/id6799261681"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitecturerender"
+      }
+    ]
+  },
+  "image_prompt": "Landscape 3:2 feature illustration for Oanarina Journal, a natural editorial interior photograph. Quiet small apartment with pale oak parquet and muted blue-green walls in winter window light. Center of composition shows a light, freestanding oak garment rack with two clearly visible feet and a single washed linen panel neatly folded and clipped to the crossbar as a temporary room divider. The linen stops well before the open passage on the right, with a reading chair and mustard cushion visible behind its left edge and a bright patch of floor beyond the right edge. Restrained indigo, cream linen, pale oak, and muted amber. Eye level from the entry, intimate, tactile, no clutter, candid design magazine photography. Compose the main rack just left of center, showing its right edge and sense of passage when center-cropped to a vertical image. No people, screens, lettering, branding or watermark. Ordinary temporary experiment, no ceiling tracks, no construction. Show a natural gap around the screen and spatially coherent floor and furniture."
+}
