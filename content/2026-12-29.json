@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-29",
+  "slug": "mark-the-door-swing-before-moving-furniture",
+  "title": "Mark the door swing before you move furniture",
+  "category": "Design Process",
+  "description": "Trace where a door opens and test a piece of furniture in tape before you carry it across the room.",
+  "image": "mark-the-door-swing-before-moving-furniture.webp",
+  "alt": "A blue door stands partly open over an oak floor. Two blue tape corners mark a possible furniture position to the right.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Find the widest part of the swing",
+      "paragraphs": [
+        "A console can look slim enough for an entry until the door meets its corner. Before you move anything, stand beside the hinge and watch the outer edge of the door as you open it. Check the space the door travels through. Include the handle in your check if it sticks out toward the spot you want to use.",
+        "With the floor clear, open the door to the position you normally use. Put short pieces of removable painter’s tape beside the door’s outer edge at roughly a quarter, halfway, and fully open. Leave the marks where you can see them and avoid putting tape in the way of the door. Test the tape on a small hidden patch if you’re unsure how the finish will react."
+      ]
+    },
+    {
+      "heading": "Give the furniture its full footprint",
+      "paragraphs": [
+        "Measure the piece at its widest and deepest points. A small cabinet might have a top that overhangs its feet, or a knob that sits forward of the front. Put tape corners on the floor to show the full footprint. Take a step back and look at the gap between the marks for the cabinet and those for the door.",
+        "Open the door again, this time while holding something you often carry through it. A grocery bag or laundry basket changes how close you walk to the wall. If you have to angle the basket around a taped corner, try shifting that corner farther from the door and test the same route again."
+      ]
+    },
+    {
+      "heading": "Check what opens on the furniture",
+      "paragraphs": [
+        "A cabinet door, drawer, or drop-down shoe compartment takes up room of its own. Measure how far it projects when open and make one more temporary mark. Stand where you would put on shoes or pull something from the drawer. Check whether that position still works with the room door open as far as you normally need it.",
+        "When you find a position that works, take one photo with the door partly open and another with it fully open. Write the furniture dimensions next to your notes. If you later shop for a different cabinet, you’ll have a useful size to compare with the listing."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "AI Architecture Plan",
+    "description": "Browse the free offline Learn library for illustrated guides on plans, furniture, and circulation. You can also import your sketch and use Sketch to Plan to explore a drafted-looking version. AI generation requires paid credits. Keep your original measurements as the reference when arranging furniture.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan/id6809520926"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitectureplan"
+      }
+    ]
+  },
+  "image_prompt": "Use case: photorealistic-natural. Landscape 3:2 feature illustration for Oanarina Journal. A quiet European apartment entry seen diagonally from a little above standing eye level, wide natural perspective. On the left, one muted blue-painted solid interior door is halfway open inward on visible hinges in its matching frame, showing a dark bronze lever and enough open bare oak plank floor to understand the motion. Near the plain cream wall to the right, two short subdued blue painter’s-tape right angles on the floor suggest the corners of a slim console table footprint, clearly outside the door's immediate path; the space is otherwise empty. A soft patch of early evening window light rakes across the boards. Tactile painted wood, neutral plaster, blue door, oak and restrained shadows, quiet high-end interiors magazine, genuine proportions. Keep open door edge and tape footprint close to center for portrait recropping. No floorplan graphic, no visible people, hands, arbitrary labels or text, no decorative clutter, logos, charts or watermarks. The floor tape is removable design layout tape, not a trailing or loose hazard.",
+  "image_refinement_prompt": "Precise-object edit of input photo, 3:2 landscape. Correct the half-open muted blue door hardware and orientation, which are currently physically impossible. Hinge the door on the left jamb at the far-left edge of the opening. The open door slab projects diagonally from the left jamb toward the middle foreground with a clearly visible free edge. A single bronze lever and small latch plate are on that free edge only, opposite the hinge jamb. No exposed hinges along the free edge, no handles on the jamb, and no duplicate hardware. Period panel molding, oak boards, cream plaster wall, warm late light and especially both right-angle blue tape corners on the right stay as in the source picture. It should be immediately clear that the tape describes furniture space just beyond the open door and what part of the floor the door travels through. Preserve photographic composition and color. No words, symbols, people or superimposed diagrams."
+}
