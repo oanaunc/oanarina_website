@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-30",
+  "slug": "roast-one-vegetable-for-two-dinners",
+  "title": "Roast one vegetable for two dinners",
+  "category": "Food",
+  "description": "Start with a tray of cauliflower and use two different dressings and pantry staples to turn it into two separate meals.",
+  "image": "roast-one-vegetable-for-two-dinners.webp",
+  "alt": "A tray of roasted cauliflower sits behind two bowls, one with chickpeas and lemon and the other with rice and scallions.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Give the tray a simple starting point",
+      "paragraphs": [
+        "When you have a whole cauliflower and only one dinner in mind, roast the rest alongside it. Cut the florets into roughly the same size, toss them with olive oil and salt, and spread them out on a sheet pan. Leave some room between pieces so you can turn them easily. Roast until the edges are browned and the stems yield when you pierce them with a fork.",
+        "Keep the tray simply seasoned and dress each meal separately. If you have a few especially small florets, move them toward the middle of the tray or pull them out as they brown. Save those crisp pieces for the bowl you’re eating first."
+      ]
+    },
+    {
+      "heading": "Make the first bowl bright",
+      "paragraphs": [
+        "For the first dinner, toss warm cauliflower with drained chickpeas, parsley, and a squeeze of lemon. Stir a spoonful of yogurt with a little lemon juice and a pinch of salt and smear it across the bottom of the bowl. Add the cauliflower and chickpeas while the edges are still crisp. A piece of toasted bread is handy for wiping up the dressing.",
+        "If you’ve got a small handful of greens, toss them in just before serving. Spinach will soften against the warm vegetables. A few leaves of arugula will keep some bite. Taste a floret and a chickpea together before adding more lemon or salt."
+      ]
+    },
+    {
+      "heading": "Take the second bowl in another direction",
+      "paragraphs": [
+        "Refrigerate the extra cauliflower for the next meal. When you’re ready to eat, warm it in a skillet and pile it over rice. Add toasted sesame seeds and sliced scallions. Stir a splash of soy sauce and a little rice vinegar together for a quick dressing, then spoon it over the bowl to taste.",
+        "Look at what you have before you decide how to finish it. A handful of shelled edamame can go into the rice bowl. A spoonful of leftover hummus can replace the yogurt in the chickpea bowl. Once the vegetable is cooked, the choice is as small as picking a base, a dressing, and one thing with crunch."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "Veggie Chef: Vegetarian Meals",
+    "description": "Search the free offline cookbook by ingredient for another way to use the cauliflower or chickpeas you already have. The optional Veggie Chef Pro subscription adds AI recipe generation with an internet connection.",
+    "links": [
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.veggiechef"
+      }
+    ]
+  },
+  "image_prompt": "Landscape 3:2 editorial food photograph for Oanarina Journal. A real home kitchen in winter, photographed obliquely from just above a dark warm timber table. A shallow worn steel roasting tray of golden cauliflower florets in the center. In front, two compact matte pottery bowls share the scene: left, crisp-edged cauliflower with chickpeas, parsley and a pale lemon-yogurt dressing; right, roasted cauliflower over rice with toasted sesame seeds and thinly sliced scallion. Put the unmistakable cauliflower tray and both bowls close together for a portrait crop. A linen napkin, a cut lemon and the soft light of a high window add quiet detail. Natural textures, realistic edible food, no steam, no people, no words, no logo. Warm cream, golden brown and deep olive palette. Modern editorial magazine, welcoming and unposed.",
+  "image_refinement_prompt": "Recompose this photo into a horizontal, wide landscape canvas, 3:2 width to height (1536 pixels wide by 1024 pixels tall). This is a desktop web article hero. Preserve the tangible food, warm dark wooden table, steel tray of roast cauliflower and natural window light. In the new wider frame put the roasting tray centered in the back and the two pottery bowls side by side in front. Left bowl cauliflower, chickpeas, parsley and lemon-yogurt dressing. Right bowl cauliflower, rice, sesame and scallions. Show the outside edge of each bowl and leave some neutral dark wood at both sides. Harmonize palette and side light. No typography or people. A horizontal cover photograph with the whole setup, not a crop of the original vertical frame."
+}
