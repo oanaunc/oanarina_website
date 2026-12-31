@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-31",
+  "slug": "follow-one-detail-through-a-room-tour",
+  "title": "Follow one detail through a room tour",
+  "category": "Design Process",
+  "description": "Use one recognizable detail to connect the wide shot, the walk across the room, and the close-up.",
+  "image": "follow-one-detail-through-a-room-tour.webp",
+  "alt": "A rust-red ceramic lamp sits on a walnut side table beside a cream sofa and tall curtains.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Give the viewer something to find",
+      "paragraphs": [
+        "Choose a detail you can recognize from across the room. A rust-red lamp beside a pale sofa works because you can pick out its silhouette and color in a wide view. A low bench with a striped cushion or a blue cabinet can do the same job. Pick one thing that also has a detail worth seeing up close, such as a glazed ridge, a woven edge, or a brass pull.",
+        "Stand where you want the tour to begin and frame enough of the room to show where the object sits. A lamp beside a low armchair and a curtain tells you more about that corner than a lamp floating against a blank wall. Leave a little space around the object so you can still see its relation to the furniture."
+      ]
+    },
+    {
+      "heading": "Keep the detail in view as you move",
+      "paragraphs": [
+        "Keep one detail visible as the room changes around it. Move a few steps closer or sideways and watch what happens at the edges of the frame. If the sofa hides the lamp for most of the move, shift your starting position slightly. Try a short path that keeps both the lamp and its table in sight for long enough to show where you’re headed.",
+        "If you shoot several clips, end one while the lamp is still easy to spot, then begin the next with it in roughly the same part of the frame. Rest the camera briefly at each end of the move. Those moments give you a choice about where to cut."
+      ]
+    },
+    {
+      "heading": "Let the close-up show something new",
+      "paragraphs": [
+        "At the end, frame the ridges in the ceramic or the light across the edge of the shade. Keep a little of the wall or table in the shot if it helps the viewer place the detail. Watch your three shots in order and see whether the last one feels like a closer look at the same corner. Trim the middle shot if the detail disappears or the camera has already shown everything you want to show."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "AI Architecture Plan to Video",
+    "description": "The free offline Learn guides cover camera movement. You can also try Animate My Render to add a gentle camera move to a finished image. AI image and video generation require an active paid subscription and credits.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-plan-to-video/id6818145793"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitectureplantovideo"
+      }
+    ]
+  },
+  "image_prompt": "Wide horizontal landscape photograph, 3:2 ratio, 1536 by 1024, an original editorial web article hero. A quiet apartment living room with one unmistakable rust-red ceramic lamp and warm ivory conical shade atop a dark walnut side table. Mid-distance eye-level view from inside the room, lamp centered and clearly seen near the curved end of a cream linen sofa, tall oatmeal curtains and one sliver of parquet floor. A single subtle rust accent in a nearby cushion, no competing focal objects. Late winter daylight softened by curtains, warm but entirely natural; lamp turned off, glazed ribs catch the light. Restrained designer editorial photograph, detailed materials and calm composition. Keep the lamp, table and edge of sofa near center so the same photo will work as a portrait crop. No visible people, cameras, signs, writing, illustrations, watermark, or text. The output must be much wider than tall."
+}
