@@ -1,0 +1,56 @@
+name: Publish Resume Builder pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - resumebuilderprivacy.html
+      - resumebuildersupport.html
+      - resumebuilderterms.html
+      - .github/workflows/resume-builder-pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: resume-builder-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch only the three pages at the triggering revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir pages
+          for name in resumebuilderprivacy.html resumebuildersupport.html resumebuilderterms.html; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$name?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "pages/$name"
+            grep -q '<title>.*Resume Builder' "pages/$name"
+          done
+      - name: Publish only Resume Builder HTML on the website host
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, os, pathlib, socket, time
+          host = os.environ["FTP_HOST"].strip().lstrip("\ufeff").removeprefix("ftp://").split("/")[0].split(":")[0]
+          for attempt in range(3):
+              try:
+                  with ftplib.FTP_TLS(timeout=60) as ftp:
+                      ftp.connect(socket.gethostbyname(host), 21)
+                      ftp.login(os.environ["FTP_USER"], os.environ["FTP_PASS"])
+                      ftp.prot_p()
+                      ftp.cwd("public_html")
+                      for page in sorted(pathlib.Path("pages").glob("resumebuilder*.html")):
+                          with page.open("rb") as stream:
+                              ftp.storbinary("STOR " + page.name, stream)
+                          print("Published " + page.name)
+                  break
+              except (OSError, ftplib.Error):
+                  if attempt == 2:
+                      raise
+                  time.sleep(8)
+          PY
