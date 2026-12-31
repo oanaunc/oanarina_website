@@ -9,7 +9,8 @@ const pages = fs.readdirSync('.').filter(name => name.endsWith('.html'));
 const standalone = new Set([
   'algorithm.html', 'algorithms.html',
   'cardscastleprivacy.html', 'cardscastlesupport.html',
-  'resumebuilderprivacy.html', 'resumebuildersupport.html', 'resumebuilderterms.html',
+  'resumebuilderprivacy.html', 'resumebuilderreview.html',
+  'resumebuildersupport.html', 'resumebuilderterms.html',
 ]);
 const tag = '<script src="js/site-menu.js"></script>';
 const write = process.argv.includes('--write');
