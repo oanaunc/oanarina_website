@@ -32,7 +32,7 @@ try {
             rel: icon.getAttribute('rel')
         }))
     })));
-    assert.equal(cards.length, 365);
+    assert.equal(cards.length, 356);
     assert.equal(new Set(cards.map(card => card.id)).size, cards.length);
     for (const card of cards) {
         assert.ok(data.artworks[card.id], card.id);
@@ -64,9 +64,9 @@ try {
     assert.equal(cards.find(card => card.id === 'burning-flame-2016').icons[0].disabled, true);
 
     const filter = page.getByRole('searchbox', { name: 'Search by project or artwork title' });
-    await filter.fill('Chromatic Innerverse');
-    await expect(page.locator('.shop-project .single-album-item:visible')).toHaveCount(9);
-    const first = page.locator('[data-artwork-id="the-architecture-of-unspoken-words-2026"]');
+    await filter.fill('2026 Sound');
+    await expect(page.locator('.shop-project .single-album-item:visible')).toHaveCount(3);
+    const first = page.locator('[data-artwork-id="the-shape-of-sound-2026"]');
     await first.scrollIntoViewIfNeeded();
     const saatchi = first.locator('.shop-store-link--saatchi');
     assert.equal(await saatchi.locator('image').evaluate(async el => {
@@ -97,7 +97,7 @@ try {
     for (const width of [390, 576, 768, 992]) {
         await page.setViewportSize({ width, height: 844 });
         await filter.scrollIntoViewIfNeeded();
-        await filter.fill('Chromatic Innerverse');
+        await filter.fill('2026 Sound');
         await page.waitForTimeout(700);
         await first.scrollIntoViewIfNeeded();
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
