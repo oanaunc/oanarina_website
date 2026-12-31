@@ -6,6 +6,9 @@ on:
       - resumebuilderprivacy.html
       - resumebuildersupport.html
       - resumebuilderterms.html
+      - resumebuilderreview.html
+      - resumebuilder-demo.mp4
+      - resumebuilder-ai.mp4
       - .github/workflows/resume-builder-pages.yml
   workflow_dispatch:
 permissions:
@@ -18,17 +21,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch only the three pages at the triggering revision
+      - name: Fetch only the app pages and review videos at the triggering revision
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir pages
-          for name in resumebuilderprivacy.html resumebuildersupport.html resumebuilderterms.html; do
+          for name in resumebuilderprivacy.html resumebuildersupport.html resumebuilderterms.html resumebuilderreview.html resumebuilder-demo.mp4 resumebuilder-ai.mp4; do
             gh api "repos/$GITHUB_REPOSITORY/contents/$name?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "pages/$name"
-            grep -q '<title>.*Resume Builder' "pages/$name"
+            if [[ "$name" == *.html ]]; then
+              grep -q '<title>.*Resume Builder' "pages/$name"
+            else
+              test "$(head -c 8 "pages/$name" | tail -c 4)" = ftyp
+            fi
           done
-      - name: Publish only Resume Builder HTML on the website host
+      - name: Publish only Resume Builder files on the website host
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USERNAME }}
@@ -44,7 +51,7 @@ jobs:
                       ftp.login(os.environ["FTP_USER"], os.environ["FTP_PASS"])
                       ftp.prot_p()
                       ftp.cwd("public_html")
-                      for page in sorted(pathlib.Path("pages").glob("resumebuilder*.html")):
+                      for page in sorted(pathlib.Path("pages").glob("resumebuilder*")):
                           with page.open("rb") as stream:
                               ftp.storbinary("STOR " + page.name, stream)
                           print("Published " + page.name)
