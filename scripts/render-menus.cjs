@@ -5,11 +5,17 @@ const siteMenu = require('../js/site-menu.js');
 const socialLinks = require('../js/apps-social.js');
 
 const pages = fs.readdirSync('.').filter(name => name.endsWith('.html'));
+// Redirects and standalone app pages have no shared navigation.
+const standalone = new Set([
+  'algorithm.html', 'algorithms.html',
+  'cardscastleprivacy.html', 'cardscastlesupport.html',
+  'resumebuilderprivacy.html', 'resumebuildersupport.html', 'resumebuilderterms.html',
+]);
 const tag = '<script src="js/site-menu.js"></script>';
 const write = process.argv.includes('--write');
 let rendered = 0;
 for (const file of pages) {
-  if (file === 'algorithm.html' || file === 'algorithms.html') continue; // Redirects
+  if (standalone.has(file)) continue;
   const html = fs.readFileSync(file, 'utf8');
   if (html.split(tag).length !== 2) throw new Error(`Expected one menu in ${file}`);
   const result = html
