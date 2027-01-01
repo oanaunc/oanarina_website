@@ -1,0 +1,49 @@
+{
+  "date": "2027-01-01",
+  "slug": "sketch-two-colorways-before-painting-sneakers",
+  "title": "Sketch two colorways before you paint your sneakers",
+  "category": "Fashion",
+  "description": "Compare two paper sketches by changing the color of a single panel, then decide where you want the eye to go.",
+  "image": "sketch-two-colorways-before-painting-sneakers.webp",
+  "alt": "Two pencil sketches show the same cream and sage sneaker. The lower sketch adds a burgundy heel patch. Matching swatches lie beside them.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Trace the panels you can see",
+      "paragraphs": [
+        "Put one sneaker on a table with its side facing you. On a scrap of paper, draw its outline and mark the seams that divide the upper into panels. The shape can be rough. You need to see where the side panel, toe and heel meet, and how much space each one takes up. Add the laces and sole so you remember how much of the finished shoe will stay the original color.",
+        "Make a second copy of the outline on another sheet. Hold the first against a window to trace it, or photograph it and print two small copies. The sketches should be the same size, so the color is the first thing you notice when you compare them."
+      ]
+    },
+    {
+      "heading": "Change one panel at a time",
+      "paragraphs": [
+        "Start with two colors and give each a job. Leave the toe and laces cream, for example, and pencil a muted sage into the side panel. Repeat that on the second sheet, then add a small burgundy patch at the heel. Set both versions down together. In the first, the large sage panel gets the attention. In the second, the small darker patch gives your eye a place to land.",
+        "If the burgundy looks too strong, lay a small piece of paper over half the patch to see the effect of using less. Try that before adding the same color to the toe. It’s easier to choose a placement when you can see what one change does on its own."
+      ]
+    },
+    {
+      "heading": "Imagine the pair in use",
+      "paragraphs": [
+        "Put the two sketches at the end of the table beside the trousers you wear most often. Look at them from a few steps away. A tiny accent may disappear from that distance, especially if a long hem will cover part of the heel. Try moving the accent to the side if you want to see it from the front.",
+        "Once you pick a version, sketch the other shoe too. You might repeat the heel accent on both or keep the same two colors and swap where they go. Make a note of each panel you plan to change. You’ll have a reference you can set beside the shoes when you’re ready to work."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "Ai Shoes Design",
+    "description": "Use the free offline studio to sketch motifs and test panel colors on each shoe. You can save the plan and export it as a PDF. Optional AI generation requires a paid subscription or credit pack.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-shoes-design/id6822050609"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aishoesdesign"
+      }
+    ]
+  },
+  "image_prompt": "Original 3:2 landscape editorial photograph for Oanarina Journal, overhead at a slight angle above a minimalist sneaker designer’s worktable. Two believable side-profile pencil sketches of the same anonymous, unbranded low-top sneaker on two separate warm off-white sheets are the main subject, both toes facing left and precisely aligned, one sketch above the other with slight parallel offsets. Each sketch has warm ivory panels and faded sage-green along the side; the only difference is the soft burgundy patch on the heel at far right of the lower sketch, while the top heel is ivory. No labels or annotations. The pair of sketches should be grouped near the center with enough context left and right for a landscape crop and enough clarity for a close portrait reframing later. A single physical unbranded cream sneaker partly enters upper left as a quiet prop, two small sage and burgundy swatches to the right, one dark graphite pencil near the lower edge. Rich warm gray painted tabletop, directional soft morning light, visible fine grain paper and colored pencil texture, relaxed design atelier atmosphere, sophisticated fashion-magazine still life. Distinct from a product ad. No people, hands, digital screens, visible text, numbers, logs, wordmarks, trademarks, shoe logos, or watermark. Horizontal 1536 by 1024 composition."
+}
