@@ -1,0 +1,48 @@
+{
+  "date": "2027-01-02",
+  "slug": "give-one-drawing-the-lead-on-your-design-board",
+  "title": "Give one drawing the lead on your design board",
+  "category": "Design Process",
+  "description": "Start with a question, make its clearest drawing the largest, and give every supporting image a specific job.",
+  "image": "give-one-drawing-the-lead-on-your-design-board.webp",
+  "alt": "A cream presentation board shows a large section through a reading room, with a small floor plan and a close-up of its window seat below.",
+  "image_caption": "AI illustration for Oanarina Journal",
+  "sections": [
+    {
+      "heading": "Decide what the board needs to explain",
+      "paragraphs": [
+        "Before you start arranging images, write down the question you want someone to answer after a quick look. For a reading room, it might be, “How does the window seat fit into the rest of the room?” If the board is for a critique about circulation, your question might be how someone gets from the door to the seat without crossing the quietest part of the room. One project can need different boards for different conversations.",
+        "Choose the drawing that answers the question. A section can show how the seat sits below the window and how the ceiling rises above it. A floor plan makes a better lead when you want to show the route from the door. Give that drawing the most space, with enough room around it for the surrounding walls or floor to make sense."
+      ]
+    },
+    {
+      "heading": "Use smaller images to finish the explanation",
+      "paragraphs": [
+        "Under the section, try a small plan that locates the seat and a close-up that shows the ledge where a reader might put a book. Each image should add something you can point to. If a second view repeats the same story about the seat and the window, set it aside for another page.",
+        "Use a short title that names the design idea. “A seat in the window” tells a reader where to look. A caption can explain one thing the image makes easy to miss, such as a low shelf that also serves as a book ledge. Keep the labels close to their drawings and align the two smaller images along a shared edge."
+      ]
+    },
+    {
+      "heading": "Check what survives at a glance",
+      "paragraphs": [
+        "Shrink the board to the size of a postcard on screen, or print a small copy. Look away, then look back. See whether your eye goes to the drawing you picked as the lead. If the smaller images compete for attention, give them a little less space or simplify a busy background. At normal size, check that each caption still sits close to the right image. If you have time, ask someone to look briefly and tell you what they remember about the room. Their first answer can help you decide what to move or enlarge."
+      ]
+    }
+  ],
+  "sources": [],
+  "app": {
+    "name": "AI Architecture Presentation",
+    "description": "Compose a board from your existing drawings using the free layouts and basic exports. Optional Studio Plus adds layouts and export options. AI generation uses paid credits or your own OpenAI API key with separate provider charges.",
+    "links": [
+      {
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/ai-architecture-presentation/id6824525108"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.oanarinaldi.aiarchitecturepresentation"
+      }
+    ]
+  },
+  "image_prompt": "Original 3:2 landscape editorial photograph for Oanarina Journal, overhead at a shallow angle over a light oak architecture studio worktable. Center a single ivory presentation board, with one large precise hand-drawn building section of a small modern reading room and its recessed window seat. Draw in pencil and fine ink with a hint of desaturated sage and warm gray wash. The section clearly shows a sloping timber ceiling, a deep window opening at left, a low seat, and an interior doorway at right. Arrange two much smaller supporting line drawings below, a simple floor plan and a close-up window seat detail, with ample white gutters. No legible writing, all graphics only. A dark green mechanical pencil and a ruler partly enter at opposite outer edges, and a small stack of paper sits in the background. Warm side-lit winter daylight, texture of cream drawing paper, quiet precise architectural magazine photography. All three drawings grouped near center so they work in a portrait reframe. No human hands, no computers, no brands, no logos, no text or watermark. Horizontal 1536 by 1024 composition."
+}
