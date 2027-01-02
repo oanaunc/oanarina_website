@@ -9,6 +9,7 @@ const pages = fs.readdirSync('.').filter(name => name.endsWith('.html'));
 const standalone = new Set([
   'algorithm.html', 'algorithms.html',
   'cardscastleprivacy.html', 'cardscastlesupport.html',
+  'swipethenewsprivacy.html', 'swipethenewssupport.html',
   'resumebuilderprivacy.html', 'resumebuilderreview.html',
   'resumebuildersupport.html', 'resumebuilderterms.html',
 ]);
